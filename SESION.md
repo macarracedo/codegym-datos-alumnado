@@ -23,7 +23,7 @@ Por parejas, con `notebooks/01_data_understanding.py` y el `data/diccionario.csv
 3. **Puesta en común** (5′): 3–4 parejas comparten un hallazgo o una duda. Las dudas van al issue
    «Preguntas sobre los datos».
 
-Recordatorio: son cribados, sin pesos y de un solo territorio.
+Recordatorio: son cribados, sin pesos, de un solo territorio y con un porcentaje reducido de registros sintéticos.
 
 ## 3 · Brainstorming (15′)
 

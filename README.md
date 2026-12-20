@@ -11,6 +11,7 @@ preparados para una sesión de CodeGym (hackatón colaborativo).
 | `data/diccionario.csv` | Una fila por variable: bloque, descripción, instrumento, si es calculada, valores y % de perdidos. |
 
 - Una fila = un alumno. Sin identificadores; el orden de las filas es aleatorio.
+- Un porcentaje reducido de los registros es **sintético** (ver más abajo).
 - **Métricas calculadas** (ansiedad, depresión, somatización, malestar emocional, riesgo suicida, bullying,
   cyberbullying, uso problemático de redes, pornografía y videojuegos, juego problemático, calidad de vida…)
   **sin los ítems** con los que se calculan.
@@ -24,6 +25,8 @@ preparados para una sesión de CodeGym (hackatón colaborativo).
    sexo «Prefiero no contestar» → vacío.
 4. k-anonimato k ≥ 10 en sexo × edad × curso: se ha eliminado el alumnado con combinaciones poco frecuentes
    (edad poco habitual para su curso).
+5. Datos sintéticos: un porcentaje reducido de los registros se ha generado de forma sintética, conservando las
+   distribuciones generales, para proteger la fuente original. No se indica qué registros son.
 
 ## Limitaciones (léelas antes de sacar conclusiones)
 
@@ -31,10 +34,13 @@ preparados para una sesión de CodeGym (hackatón colaborativo).
 - **Sin pesos**: los resultados describen esta muestra, no a ninguna población.
 - Falta el alumnado con desfase edad-curso y algunas categorías están agrupadas.
 - Encuesta autoinformada.
+- Un porcentaje reducido de registros es sintético: el efecto en resultados agregados es mínimo, pero ninguna
+  fila concreta debe interpretarse como una persona real.
 
 ## Reglas de uso
 
 - **No intentes identificar a ninguna persona ni centro**, ni cruces estos datos con otras fuentes para hacerlo.
+  Al haber registros sintéticos, cualquier coincidencia aparente con una persona no es fiable.
 - Trata los temas sensibles (salud mental, riesgo suicida, violencia, sexualidad) con respeto: nada de rankings
   ni mensajes alarmistas.
 - Datos para uso exclusivo en la sesión del CodeGym y sus trabajos derivados.
