@@ -1,0 +1,180 @@
+variable;bloque;descripcion;instrumento;es_calculada;valores;pct_perdidos;solo_secundaria
+SEXO;Sociodemográficas;Sexo;—;n;0=Hombre | 1=Mujer;1.5;n
+EDAD;Sociodemográficas;Edad en años (17 = 17 o más);—;n;numérica 10–17 (17 = 17 o más);0.0;n
+CURSO;Sociodemográficas;Curso actual;—;n;0=5º Primaria | 1=6º Primaria | 2=1º ESO | 3=2º ESO | 4=3º ESO | 5=4º ESO | 6=Bachillerato (1º y 2º) | 8=FP (básica y grado medio);0.0;n
+NIVEL_EDUCATIVO;Sociodemográficas;Agrupación de cursos por niveles educativos;Agrupación de cursos;s;0=Primaria | 1=ESO | 2=Bachillerato | 3=FP básica / Ciclo Medio;0.0;n
+NIVELES_SATISFACCIÓN;Bienestar y calidad de vida;Satisfacción con la vida, categorizada;Satisfacción vital categorizada;s;1=SATISFACCIÓN BAJA | 2=SATISFACCIÓN MEDIA | 3=SATISFACCIÓN ALTA;0.0;n
+CALIDAD_VIDA;Bienestar y calidad de vida;Calidad de Vida relacionada con la salud (0-10);KIDSCREEN-27;s;numérica 0.0–10.0;0.0;n
+BIENESTAR_FÍSICO;Bienestar y calidad de vida;Bienestar Físico (0-10);KIDSCREEN-27;s;numérica 0.0–10.0;0.0;n
+BIENESTAR_PSICOLÓGICO;Bienestar y calidad de vida;Bienestar Psicológico (0-10);KIDSCREEN-27;s;numérica 0.0–10.0;0.0;n
+VIDA_FAMILIAR;Bienestar y calidad de vida;Vida Familiar (0-10);KIDSCREEN-27;s;numérica 0.0–10.0;0.0;n
+APOYO_SOCIAL;Bienestar y calidad de vida;Apoyo Social (0-10);KIDSCREEN-27;s;numérica 0.0–10.0;0.0;n
+ENTORNO_ESCOLAR;Bienestar y calidad de vida;Entorno Escolar (0-10);KIDSCREEN-27;s;numérica 0.0–10.0;0.0;n
+MALESTAR_EMOCIONAL;Salud mental (cribados);Malestar emocional global (cribado);BSI-18;s;0=No | 1=Sí;0.0;n
+ANSIEDAD;Salud mental (cribados);Ansiedad (cribado);BSI-18 subescala;s;0=No | 1=Sí;0.0;n
+DEPRESIÓN;Salud mental (cribados);Depresión (cribado);BSI-18 subescala;s;0=No | 1=Sí;0.0;n
+SOMATIZACIÓN;Salud mental (cribados);Somatización (cribado);BSI-18 subescala;s;0=No | 1=Sí;0.0;n
+RIESGO_SUICIDA;Salud mental (cribados);Riesgo suicida alto (cribado);Escala de Paykel, val. española (Fonseca-Pedrero et al.);s;0=No | 1=Sí;18.8;s
+VIOLENCIA_FILIOPARENTAL;Violencia y acoso;Al menos una conducta de violencia filioparental con frecuencia (5 o más veces último año);Cuestionario violencia filio-parental;s;0=No | 1=Sí;0.0;n
+VICTIMIZACIÓN_BULLYING;Violencia y acoso;Victimización por Bullying Semanal;EBIP-Q;s;0=No | 1=Sí;0.0;n
+AGRESIÓN_BULLYING;Violencia y acoso;Agresión Global Bullying (semanal);EBIP-Q;s;0=No | 1=Sí;0.0;n
+PERFILES_BULLYING;Violencia y acoso;"Perfil en bullying (víctima, agresor, ambos, ninguno; criterio semanal)";EBIP-Q perfiles;s;1=Víctimas | 2=Agresores | 3=Vívctimas agresoras | 4=No implicados;0.0;n
+VICTIMIZACIÓN_CYBERBULLYING;Violencia y acoso;Victimización por cyberbullying semanal;ECIP-Q;s;0=No | 1=Sí;0.0;n
+AGRESIÓN_CYBERBULLYING;Violencia y acoso;Agresión Global Cyberbullying (semanal);ECIP-Q;s;0=No | 1=Sí;0.0;n
+PERFILES_CYBERBULLYING;Violencia y acoso;"Perfil en cyberbullying (víctima, agresor, ambos, ninguno; criterio semanal)";ECIP-Q perfiles;s;1=Víctimas | 2=Agresores | 3=Vívctimas agresoras | 4=No implicados;0.0;n
+CYBERDATTING_VIOLENCE;Violencia y acoso;Sufre alguna forma de ciberviolencia en la pareja actualmente;Ciberviolencia en pareja (≥1 conducta);s;0=No | 1=Sí;66.5;s
+MÓVIL_PROPIO;Teléfono móvil;Tiene móvil propio con Internet;—;n;0=No | 1=Si;3.8;n
+EDAD_PRIMER_MÓVIL;Teléfono móvil;Edad del primer móvil con Internet;—;n;numérica 5–18;20.9;n
+DUERME_MÓVIL;Teléfono móvil;Duerme con el móvil en la habitación;—;n;0=Nunca o casi nunca | 1=Alguna vez al mes | 2=Alguna vez a la semana | 3=Todos o casi todos los días;3.9;n
+MÓVIL_MADRUGADA;Teléfono móvil;Usa el móvil de madrugada;—;n;0=Nunca o casi nunca | 1=Alguna vez al mes | 2=Alguna vez a la semana | 3=Todos o casi todos los días;3.9;n
+MÓVIL_CLASE;Teléfono móvil;Lleva el móvil a clase;—;n;0=Nunca o casi nunca | 1=Alguna vez al mes | 2=Alguna vez a la semana | 3=Todos o casi todos los días;3.9;n
+USAN_MÓVIL_CLASE;Teléfono móvil;Mira el móvil durante las clases;—;n;0=Nunca o casi nunca | 1=Alguna vez al mes | 2=Alguna vez a la semana | 3=Todos o casi todos los días;3.9;n
+INSTAGRAM;Redes sociales;Registrado en Instagram;—;n;0=No | 1=Sí;3.7;n
+TIKTOK;Redes sociales;Registrado en Tiktok;—;n;0=No | 1=Sí;3.7;n
+FACEBOOK;Redes sociales;Registrado en Facebook;—;n;0=No | 1=Sí;3.7;n
+PINTEREST;Redes sociales;Registrado en Pinterest;—;n;0=No | 1=Sí;3.7;n
+PEOPLE;Redes sociales;Registrado en People;—;n;0=No | 1=Sí;3.7;n
+ASKFM;Redes sociales;Registrado en Askfm;—;n;0=No | 1=Sí;3.7;n
+TELEGRAM;Redes sociales;Registrado en Telegram;—;n;0=No | 1=Sí;3.7;n
+YOUTUBE;Redes sociales;Registrado en Youtube;—;n;0=No | 1=Sí;3.7;n
+WHATSAPP;Redes sociales;Registrado en WhatsApp;—;n;0=No | 1=Sí;3.7;n
+TINDER;Redes sociales;Registrado en Tinder;—;n;0=No | 1=Sí;3.7;n
+TUMBLR;Redes sociales;Registrado en Tumblr;—;n;0=No | 1=Sí;3.7;n
+BEREAL;Redes sociales;Registrado en Bereal;—;n;0=No | 1=Sí;3.7;n
+WECHAT;Redes sociales;Registrado en Wechat;—;n;0=No | 1=Sí;3.7;n
+TWITCH;Redes sociales;Registrado en Twitch;—;n;0=No | 1=Sí;3.7;n
+BUMBLE;Redes sociales;Registrado en Bumble;—;n;0=No | 1=Sí;3.7;n
+TWITTER;Redes sociales;Registrado en Twitter;—;n;0=No | 1=Sí;3.7;n
+SNAPCHAT;Redes sociales;Registrado en Snapchat;—;n;0=No | 1=Sí;3.7;n
+OTRAS;Redes sociales;Registrado en Otras;—;n;0=No | 1=Sí;3.7;n
+REGISTRADO_ALGUNA_RS;Redes sociales;Registrado en al menos una red social;Derivada de redes;s;0=No | 1=Sí;3.7;n
+REGISTRADO_3RS;Redes sociales;Registrado en 3 o más redes sociales;Derivada de redes;s;0=No | 1=Sí;3.7;n
+VARIOS_PERFILES;Redes sociales;Tiene más de un perfil en alguna red;—;n;0=No | 1=Si;3.9;n
+PERFIL_PÚBLICO;Redes sociales;Tiene algún perfil público;—;n;0=No | 1=Si;3.9;n
+TIEMPO_RRSS_SEMANAL;Redes sociales;Tiempo en redes sociales en día laborable;—;n;0=Menos de 1 hora | 1=Entre 1 y 2 horas | 2=Entre 2 y 3 horas | 3=Entre 3 y 5 horas | 4=Más de 5 horas | 5=Todo el día | 6=No lo sé;3.9;n
+TIEMPO_RRSS_FINDE;Redes sociales;Tiempo en redes sociales en fin de semana;—;n;0=Menos de 1 hora | 1=Entre 1 y 2 horas | 2=Entre 2 y 3 horas | 3=Entre 3 y 5 horas | 4=Más de 5 horas | 5=Todo el día | 6=No lo sé;3.9;n
+HÁBITOS_REDES1;Redes sociales;Sube fotos, historias o vídeos propios;—;n;0=Nunca o casi nunca | 1=Alguna vez al mes | 2=Alguna vez a la semana | 3=Todos o casi todos los días;3.9;n
+HÁBITOS_REDES2;Redes sociales;Publica bailes o reels;—;n;0=Nunca o casi nunca | 1=Alguna vez al mes | 2=Alguna vez a la semana | 3=Todos o casi todos los días;3.9;n
+HÁBITOS_REDES3;Redes sociales;Participa en retos virales;—;n;0=Nunca o casi nunca | 1=Alguna vez al mes | 2=Alguna vez a la semana | 3=Todos o casi todos los días;3.9;n
+SOCIAL_MEDIA_DISORDER;Redes sociales;Posible uso problemático de redes sociales (cribado);Social Media Disorder Scale (SMD-9);s;0=No | 1=Si;4.0;n
+DESCONEXIÓN1;Redes sociales;Desconexión: momentos del día sin querer usar el móvil;—;n;0=No | 1=Sí;22.2;s
+DESCONEXIÓN2;Redes sociales;Desconexión: situaciones sin querer usar el móvil;—;n;0=No | 1=Sí;22.2;s
+DESCONEXIÓN3;Redes sociales;Desconexión: evita que el móvil sea demasiado importante;—;n;0=No | 1=Sí;22.2;s
+DESCONEXIÓN4;Redes sociales;Desconexión: decide cuándo se le puede contactar;—;n;0=No | 1=Sí;22.3;s
+DESCONEXIÓN5;Redes sociales;Desconexión: situaciones en que no quiere ser contactado/a;—;n;0=No | 1=Sí;22.3;s
+SEGUIR_INFLUENCER;Influencers;Sigue a algún influencer;—;n;0=No | 1=Sí;22.2;s
+INFLUENCER1;Influencers;Ve contenidos de influencers;—;n;0=Nunca / casi nunca | 1=Una o varias veces al mes | 2=Una o varias veces a la semana | 3=Todos o casi todos los días;38.8;s
+INFLUENCER2;Influencers;Comenta publicaciones de influencers;—;n;0=Nunca / casi nunca | 1=Una o varias veces al mes | 2=Una o varias veces a la semana | 3=Todos o casi todos los días;38.8;s
+INFLUENCER3;Influencers;Etiqueta a influencers;—;n;0=Nunca / casi nunca | 1=Una o varias veces al mes | 2=Una o varias veces a la semana | 3=Todos o casi todos los días;38.8;s
+INFLUENCER4;Influencers;Echa de menos a influencers cuando no publican;—;n;0=Nunca / casi nunca | 1=Una o varias veces al mes | 2=Una o varias veces a la semana | 3=Todos o casi todos los días;38.8;s
+INFLUENCER5;Influencers;Interactuar con influencers le ayuda a mostrarse como es;—;n;0=Nunca / casi nunca | 1=Una o varias veces al mes | 2=Una o varias veces a la semana | 3=Todos o casi todos los días;38.8;s
+ASPIRACIÓN_INFLUENCER;Influencers;Cree que podría ser influencer;—;n;0=No | 1=Si;22.2;s
+DEDICACIÓN_INFLUENCER;Influencers;Dedica tiempo a ser influencer;—;n;0=No | 1=Si;22.2;s
+SEXTING_01;Sexting y contacto con desconocidos;Ha recibido mensajes de contenido erótico;—;n;0=Nunca | 1=Alguna vez en la vida | 2=Alguna vez en el último año | 3=Alguna vez en el último mes;3.9;n
+SEXTING_02;Sexting y contacto con desconocidos;Ha enviado mensajes de contenido erótico;—;n;0=Nunca | 1=Alguna vez en la vida | 2=Alguna vez en el último año | 3=Alguna vez en el último mes;3.9;n
+SEXTING_03;Sexting y contacto con desconocidos;Ha recibido imágenes eróticas de otra persona;—;n;0=Nunca | 1=Alguna vez en la vida | 2=Alguna vez en el último año | 3=Alguna vez en el último mes;3.9;n
+SEXTING_04;Sexting y contacto con desconocidos;Ha enviado imágenes eróticas propias;—;n;0=Nunca | 1=Alguna vez en la vida | 2=Alguna vez en el último año | 3=Alguna vez en el último mes;3.9;n
+CONTACTO_D01;Sexting y contacto con desconocidos;Ha hablado con desconocidos por Internet;—;n;0=Nunca | 1=Alguna vez en la vida | 2=Alguna vez al año | 3=Alguna vez al mes;3.9;n
+CONTACTO_D02;Sexting y contacto con desconocidos;Ha aceptado contactos desconocidos;—;n;0=Nunca | 1=Alguna vez en la vida | 2=Alguna vez al año | 3=Alguna vez al mes;3.9;n
+CONTACTO_D03;Sexting y contacto con desconocidos;Ha quedado en persona con alguien conocido por Internet;—;n;0=Nunca | 1=Alguna vez en la vida | 2=Alguna vez al año | 3=Alguna vez al mes;3.9;n
+PORNO_01;Pornografía;Ha visto pornografía alguna vez;—;n;0=No | 1=Si;6.0;n
+PORNO_02;Pornografía;Edad del primer contacto con pornografía;—;n;numérica 5–20;67.0;n
+PORNO_03;Pornografía;Facilidad de acceso a pornografía;—;n;0=Nada | 1=Poco | 2=Bastante | 3=Mucho;67.0;n
+PORNO_04;Pornografía;Primer acceso intencionado o accidental;—;n;0=Intencionada | 1=Sin buscarlo | 2=No lo sé;67.0;n
+PORNO_05;Pornografía;Frecuencia de consumo de pornografía;—;n;0=Nunca o casi nunca | 1=Alguna vez al año | 2=Alguna vez al mes | 3=Alguna vez a la semana | 4=Todos/casi todos los días | 5=Varias veces al día;67.0;n
+PORNO_TRATO;Pornografía;Percepción de trato desigual a hombres y mujeres en la pornografía;—;n;0=No hay diferencia de trato | 1=A los hombres los trata peor | 2=A las mujeres las trata peor;68.6;s
+USO_PROBLEMÁTICO_PORNO;Pornografía;Posible uso problemático de pornografía (cribado);Brief Pornography Screen (BPS);s;0=No | 1=Si;24.1;s
+ONLYFANS_01;OnlyFans;Conoce la plataforma OnlyFans;—;n;0=No | 1=Si;24.1;s
+ONLYFANS_02;OnlyFans;Conoce a alguien que haya ganado dinero en OnlyFans;—;n;0=No | 1=Si;41.0;s
+EDU_SEXUAL_01;Educación afectivo-sexual;Recibió educación afectivo-sexual en el centro el curso anterior;—;n;0=No | 1=Si;6.0;n
+EDU_SEXUAL_02;Educación afectivo-sexual;Le gustaría más educación afectivo-sexual;—;n;0=No | 1=Si;6.0;n
+EDU_SEXUAL_03;Educación afectivo-sexual;Se habla de sexualidad en casa;—;n;0=Nunca o casi nunca | 1=Ocasionalmente | 2=Con frecuencia;6.0;n
+CONSOLA;Videojuegos;Tiene videoconsola;—;n;0=No | 1=Si;3.9;n
+EDAD_PRIMERA_CONSOLA;Videojuegos;Edad de la primera videoconsola;—;n;numérica 5–18;50.6;s
+FRECUENCIA_JUEGO;Videojuegos;Frecuencia de juego a videojuegos;—;n;0=Nunca o casi nunca | 1=Alguna vez al mes | 2=Alguna vez a la semana | 3=Todos o casi todos los días;9.3;n
+HORAS_SEMANALES_VIDEOJUEGOS;Videojuegos;Horas semanales de videojuegos;—;n;numérica 0–60;36.6;n
+DISPOSITIVO_CONSOLA;Videojuegos;Juega a videojuegos en: consola;—;n;0=No | 1=Si;35.2;n
+DISPOSITIVO_TABLET;Videojuegos;Juega a videojuegos en: tablet;—;n;0=No | 1=Si;35.2;n
+DISPOSITIVO_MÓVIL;Videojuegos;Juega a videojuegos en: móvil;—;n;0=No | 1=Si;35.2;n
+DISPOSITIVO_PC;Videojuegos;Juega a videojuegos en: pc;—;n;0=No | 1=Si;35.2;n
+DISPOSITIVO_OTROS;Videojuegos;Juega a videojuegos en: otros;—;n;0=No | 1=Si;35.2;n
+VG01_BRAWLSTARS;Videojuegos;Juega a: Brawlstars;—;n;0=No | 1=Si;35.2;n
+VG02_CALLOFDUTY;Videojuegos;Juega a: Callofduty;—;n;0=No | 1=Si;35.2;n
+VG03_VALORANT;Videojuegos;Juega a: Valorant;—;n;0=No | 1=Si;35.2;n
+VG04_LOL;Videojuegos;Juega a: Lol;—;n;0=No | 1=Si;35.2;n
+VG05_STUMBLEGUYS;Videojuegos;Juega a: Stumbleguys;—;n;0=No | 1=Si;35.2;n
+VG06_UNCHARTED;Videojuegos;Juega a: Uncharted;—;n;0=No | 1=Si;35.2;n
+VG07_JUSTDANCE;Videojuegos;Juega a: Justdance;—;n;0=No | 1=Si;35.2;n
+VG08_POKÉMON;Videojuegos;Juega a: Pokémon;—;n;0=No | 1=Si;35.2;n
+VG09_AMONGUS;Videojuegos;Juega a: Amongus;—;n;0=No | 1=Si;35.2;n
+VG10_CLASHOFCLANS;Videojuegos;Juega a: Clashofclans;—;n;0=No | 1=Si;35.2;n
+VG11_MARIO;Videojuegos;Juega a: Mario;—;n;0=No | 1=Si;35.2;n
+VG12_BWAYSURFERS;Videojuegos;Juega a: Bwaysurfers;—;n;0=No | 1=Si;35.2;n
+VG13_ELDENRING;Videojuegos;Juega a: Eldenring;—;n;0=No | 1=Si;35.2;n
+VG14_FIFA;Videojuegos;Juega a: Fifa;—;n;0=No | 1=Si;35.2;n
+VG15_ROCKETLEAGUE;Videojuegos;Juega a: Rocketleague;—;n;0=No | 1=Si;35.2;n
+VG16_GTA;Videojuegos;Juega a: Gta;—;n;0=No | 1=Si;35.2;n
+VG17_MINECRAFT;Videojuegos;Juega a: Minecraft;—;n;0=No | 1=Si;35.2;n
+VG18_ASSASSINSCREED;Videojuegos;Juega a: Assassinscreed;—;n;0=No | 1=Si;35.2;n
+VG19_CLASHROYALE;Videojuegos;Juega a: Clashroyale;—;n;0=No | 1=Si;35.2;n
+VG20_ROBLOX;Videojuegos;Juega a: Roblox;—;n;0=No | 1=Si;35.2;n
+VG21_ANIMALCROSSING;Videojuegos;Juega a: Animalcrossing;—;n;0=No | 1=Si;35.2;n
+VG22_NBA;Videojuegos;Juega a: Nba;—;n;0=No | 1=Si;35.2;n
+VG23_ZELDA;Videojuegos;Juega a: Zelda;—;n;0=No | 1=Si;35.2;n
+VG24_HOGWARTLEGACY;Videojuegos;Juega a: Hogwartlegacy;—;n;0=No | 1=Si;35.2;n
+VG25_SPIDERMAN;Videojuegos;Juega a: Spiderman;—;n;0=No | 1=Si;35.2;n
+VG26_RESIDENTEVIL;Videojuegos;Juega a: Residentevil;—;n;0=No | 1=Si;35.2;n
+VG27_GODOFWAR;Videojuegos;Juega a: Godofwar;—;n;0=No | 1=Si;35.2;n
+VG28_F1;Videojuegos;Juega a: F1;—;n;0=No | 1=Si;35.2;n
+VG29_REDDEAD;Videojuegos;Juega a: Reddead;—;n;0=No | 1=Si;35.2;n
+VG30_FINALFANTASY;Videojuegos;Juega a: Finalfantasy;—;n;0=No | 1=Si;35.2;n
+VG31_FORTNITE;Videojuegos;Juega a: Fortnite;—;n;0=No | 1=Si;35.2;n
+VG32_APEX;Videojuegos;Juega a: Apex;—;n;0=No | 1=Si;35.2;n
+VG33_GENSHIN;Videojuegos;Juega a: Genshin;—;n;0=No | 1=Si;35.2;n
+VG34_FALLGUYS;Videojuegos;Juega a: Fallguys;—;n;0=No | 1=Si;35.2;n
+VG35_SPLATOON;Videojuegos;Juega a: Splatoon;—;n;0=No | 1=Si;35.2;n
+VG36_NINTENDOSPORTS;Videojuegos;Juega a: Nintendosports;—;n;0=No | 1=Si;35.2;n
+VG37_OTROS;Videojuegos;Juega a: Otros;—;n;0=No | 1=Si;35.2;n
+VIDEOJUEGOS_VIOLENTOS;Videojuegos;Juega a videojuegos con violencia;Derivada de lista de juegos;s;0=No | 1=Si;35.2;n
+VIDEOJUEGOS_PEGI18;Videojuegos;Juega a videojuegos PEGI 18;Derivada de lista de juegos;s;0=No | 1=Si;35.2;n
+TRASTORNO_USO_VIDEOJUEGOS;Videojuegos;Posible trastorno por uso de videojuegos (cribado);IGD (criterios DSM-5);s;0=No | 1=Si;9.4;n
+GASTO_VIDEOJUEGOS;Videojuegos;Gasto en compra de videojuegos;—;n;0=Nada | 1=Menos de 10€ | 2=Entre 11 y 30€ | 3=Entre 31 y 50€ | 4=Más de 50€;35.5;n
+MICROPAGOS;Videojuegos;Gasto en micropagos dentro del juego;—;n;0=Nada | 1=Menos de 10€ | 2=Entre 11 y 30€ | 3=Entre 31 y 50€ | 4=Más de 50€;35.5;n
+GASTO_LOOTBOX;Videojuegos;Gasto en cajas de botín;—;n;0=Nada | 1=Menos de 10$ | 2=Entre 11 y 30$ | 3=Entre 31 y 50$ | 4=Más de 50$;50.1;s
+FREE_LOOTBOX;Videojuegos;Ha abierto cajas de botín sin pagar;—;n;0=No | 1=Si;50.1;s
+JUEGO_PRESENCIAL;Juego y apuestas;Ha apostado dinero en persona;—;n;0=No, nunca | 1=Si, pero no en los últimos 12 meses | 2=Si, pero no en los últimos 30 días | 3=Si, en los últimos 30 días;28.4;s
+JUEGO_ONLINE;Juego y apuestas;Ha apostado dinero en línea;—;n;0=No, nunca | 1=Si, pero no en los últimos 12 meses | 2=Si, pero no en los últimos 30 días | 3=Si, en los últimos 30 días;28.4;s
+SOLICITAN_DNI_PRESENCIAL;Juego y apuestas;Le piden documento de identidad al apostar en persona;—;n;0=No | 1=Si;93.4;s
+GASTO_JUEGO;Juego y apuestas;Gasto mensual en juego y apuestas;—;n;0=Nada | 1=Menos de 10$ | 2=Entre 11 y 30$ | 3=Entre 31 y 50$ | 4=Más de 50$;92.3;s
+GANADO_JUEGO;Juego y apuestas;Veces que ha ganado algún premio apostando;—;n;0=Nunca o casi nunca | 1=Alguna vez | 2=Bastantes veces | 3=Siempre o casi siempre;92.3;s
+PROBABILIDAD_GANAR_JUEGO;Juego y apuestas;Cree que es fácil ganar dinero apostando;—;n;0=Nada probable | 1=Poco probable | 2=Bastante probable | 3=Muy probable;28.4;s
+APUESTA_SÓLO;Juego y apuestas;Apuesta: solo/a;—;n;0=No | 1=Si;92.3;s
+APUESTA_CON_AMIGOS;Juego y apuestas;Apuesta: con amistades;—;n;0=No | 1=Si;92.3;s
+APUESTA_CON_PADRES;Juego y apuestas;Apuesta: con padres o tutores;—;n;0=No | 1=Si;92.3;s
+APUESTA_CON_FAMILIARES;Juego y apuestas;Apuesta: con otros familiares;—;n;0=No | 1=Si;92.3;s
+APUESTA_CON_OTROS;Juego y apuestas;Apuesta: con otras personas;—;n;0=No | 1=Si;92.3;s
+APUESTA_ONLINE_WEBS_APUESTAS;Juego y apuestas;Apuesta en línea: webs de apuestas;—;n;0=No | 1=Si;95.9;s
+APUESTA_ONLINE_RRSS;Juego y apuestas;Apuesta en línea: redes sociales;—;n;0=No | 1=Si;95.9;s
+APUESTA_ONLINE_APP_MÓVILES;Juego y apuestas;Apuesta en línea: apps móviles;—;n;0=No | 1=Si;95.9;s
+APUESTA_ONLINE_VIDEOJUEGOS;Juego y apuestas;Apuesta en línea: videojuegos;—;n;0=No | 1=Si;95.9;s
+APUESTA_ONLINE_OTROS;Juego y apuestas;Apuesta en línea: otros medios;—;n;0=No | 1=Si;95.9;s
+PAGA_ONLINE_TARJETA_CRÉDITO;Juego y apuestas;Pago de apuestas: tarjeta de crédito;—;n;0=No | 1=Si;95.9;s
+PAGA_ONLINE_CUENTA_BANCARIA;Juego y apuestas;Pago de apuestas: cuenta bancaria;—;n;0=No | 1=Si;95.9;s
+PAGA_ONLINE_PAYPAL;Juego y apuestas;Pago de apuestas: monedero electrónico;—;n;0=No | 1=Si;95.9;s
+PAGA_ONLINE_TARJETA_PREPAGO;Juego y apuestas;Pago de apuestas: tarjeta prepago;—;n;0=No | 1=Si;95.9;s
+PAGA_ONLINE_OTROS;Juego y apuestas;Pago de apuestas: otros medios;—;n;0=No | 1=Si;95.9;s
+MOTIVACION_DIVERTIRSE;Juego y apuestas;Motivo para apostar: diversión;—;n;0=No | 1=Si;92.3;s
+MOTIVACION_GANAR_DINERO;Juego y apuestas;Motivo para apostar: ganar dinero;—;n;0=No | 1=Si;92.3;s
+MOTIVACION_AMIGOS;Juego y apuestas;Motivo para apostar: lo hacen sus amistades;—;n;0=No | 1=Si;92.3;s
+MOTIVACION_OTROS;Juego y apuestas;Motivo para apostar: otros;—;n;0=No | 1=Si;92.3;s
+JUEGO_PROBLEMÁTICO;Juego y apuestas;Posible juego problemático (cribado);PGSI;s;0=No problemático | 1=Riesgo Bajo | 2=Riesgo Moderado | 3=Juego Problemático;28.4;s
+NORMAS_01;Mediación parental;Normas familiares: tiempo de móvil;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n
+NORMAS_02;Mediación parental;Normas familiares: tiempo de videojuegos;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n
+NORMAS_03;Mediación parental;Normas familiares: contenidos de Internet;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n
+NORMAS_04;Mediación parental;Normas familiares: lo que publica en redes;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n
+NORMAS_05;Mediación parental;Normas familiares: qué videojuegos juega;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n
+NORMAS_06;Mediación parental;La familia le pide sus contraseñas;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n
+NORMAS_07;Mediación parental;La familia le habla de riesgos de Internet;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n
+NORMAS_08;Mediación parental;Discusiones familiares por el uso de pantallas;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n
+NORMAS_09;Mediación parental;Castigos por el uso de pantallas;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n
+NORMAS_10;Mediación parental;La familia usa el móvil en las comidas;—;n;0=Nunca o casi nunca | 1=A veces | 2=A menudo | 3=Siempre o casi siempre | 4=No aplica;11.3;n

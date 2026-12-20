@@ -1,0 +1,6 @@
+# Solo se publican los datos, la documentación de la sesión y las tareas
+informes_internos/
+preparar.py
+resumenes_variables.py
+publicar_github.ps1
+__pycache__/
