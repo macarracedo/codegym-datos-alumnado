@@ -42,8 +42,8 @@ function updateScores(){
   el('compare').innerHTML='<table><thead><tr><th>Indicador</th><th>Sin gasto</th><th>Con gasto</th></tr></thead><tbody>'+
     row('Estudiantes',g=>fmt(g.length))+row('Riesgo PGSI',g=>fmt(100*g.filter(i=>records[i][4]>0).length/g.length,1)+' %')+
     row('Calidad encuesta',g=>mean(g,i=>records[i][7]))+row('Calidad personalizada',g=>scores?mean(g,i=>scores[i]):'—')+'</tbody></table>'
-  el('liveStatus').textContent=scores?'Personalizada · '+fmt(scores.reduce((a,b)=>a+b)/scores.length,2)+' / 10   ·   Calidad encuesta · '+
-    fmt(records.reduce((s,r)=>s+r[7],0)/records.length,2)+' / 10':'Activa al menos un área para calcular tu nota.'
+  el('liveStatus').innerHTML=scores?'<span>Personalizada · '+fmt(scores.reduce((a,b)=>a+b)/scores.length,2)+' / 10</span><span>Calidad encuesta · '+
+    fmt(records.reduce((s,r)=>s+r[7],0)/records.length,2)+' / 10</span>':'Activa al menos un área para calcular tu nota.'
 }
 function selectCohort(){
   const choice=Number(document.querySelector('input[name=sex]:checked').value)

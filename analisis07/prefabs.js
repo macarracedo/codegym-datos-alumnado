@@ -39,7 +39,7 @@ el('remove').onclick=()=>{
 function drawChart(k,j,labels,values,scores,weights,grouping,metric){
   const rows=data[k], percent=!!indicators[j][2], rho=correlations[k][j]
   const n=rows.reduce((s,row)=>s+row.stats[j][1],0)
-  const blue='#08796d', orange='#bc552e'
+  const blue='#08796d', orange='#ca4b21'
   const text=(x,y,t,color='#163937',size=14,anchor='middle')=>
     `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}">${t}</text>`
   let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 310" width="100%" font-family="system-ui,sans-serif" role="img" aria-label="Resultados observados e índice por grupo"><rect width="1100" height="310" fill="white"/>'
@@ -59,7 +59,7 @@ function drawChart(k,j,labels,values,scores,weights,grouping,metric){
     const [sum,count]=stats[j]
     function column(center,value,label,color){
       const h=1.6*value
-      return `<rect x="${center-34}" y="${246-h}" width="68" height="${h}" rx="3" fill="${color}"/>`+
+      return `<rect x="${center-34}" y="${246-h}" width="68" height="${h}" rx="1" fill="${color}"/>`+
         text(center,239-h,label,color)
     }
     if(count)svg+=column(x-(scores.length?38:0),sum/count*(percent?100:10),values[i],blue)
