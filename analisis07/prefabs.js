@@ -206,4 +206,3 @@ document.querySelectorAll('.fold > summary').forEach((summary,i)=>addHelp(summar
 helpDialog.onclick=event=>{
   if(event.target===helpDialog)helpDialog.close()
 }
-

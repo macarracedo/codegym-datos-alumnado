@@ -431,7 +431,6 @@ helpDialog.onclick=event=>{
   if(event.target===helpDialog)helpDialog.close()
 }
 
-
 function applyPreset(){
   const [,g,m,w]=presets[preset.selectedIndex]
   group.selectedIndex=g
@@ -445,8 +444,3 @@ document.addEventListener('input',event=>{if(event.target!==preset)render()})
 applyPreset()
 </script>
 </html>
-
-
-
-
-
