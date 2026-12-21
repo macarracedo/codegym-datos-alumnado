@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guia.css">
 <title>Cajas de botín y apuestas | CodeGym 07</title>
 <style>
 *{box-sizing:border-box}
@@ -158,9 +159,10 @@ main{padding:8px}
 #suite a{font-size:22px;color:var(--ink);text-decoration:none}
 #suite h1{font-size:20px}
 main:has(#suite[hidden]){padding-top:0}
+#suite,button,summary,.switch,#matrix,#balance label,#weights label{user-select:none;-webkit-user-select:none}
 </style>
 <main>
-<header id="suite"><a href="../../index.html#07" aria-label="Todas las herramientas">☰</a><h1>Cajas de botín y apuestas</h1></header>
+<header id="suite"><a href="../../index.html#cajas-y-apuestas" aria-label="Todas las herramientas">☰</a><h1>Cajas de botín y apuestas</h1><button id="tourStart" aria-label="Iniciar tutorial interactivo" title="Tutorial interactivo"></button></header>
 <div id="livePanel">
 <div class="filters"><fieldset class="switch" aria-label="Filtrar por sexo">
 <label><input name="sex" type="radio" value="0" checked><span>Todos</span></label>
@@ -648,4 +650,5 @@ document.querySelectorAll('input[name=sex]').forEach(r=>r.onchange=selectCohort)
 selectCohort()
 
 </script>
+<script src="../guia.js"></script>
 </html>

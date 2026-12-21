@@ -1,0 +1,29 @@
+#tourStart{display:inline-flex;align-items:center;gap:6px;color:#cef35a;border:1px solid #879576;background:transparent;padding:5px 10px;margin-left:auto;font:600 14px "Segoe UI",sans-serif}
+#suite #tourStart{color:#202523}
+#tourStart svg{color:inherit}
+#tourStart:hover,#tourStart[aria-pressed=true]{color:#202523;background:#cef35a}
+header #tourStart+a{margin-left:0}
+#walk[hidden]{display:none}
+#walk{position:fixed;z-index:10000;box-sizing:border-box;width:min(345px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:14px 16px;border:1px solid #404940;border-top:4px solid #cef35a;border-radius:4px;background:#202523;color:white;box-shadow:0 6px 25px #10141240;font:15px/1.45 "Segoe UI",sans-serif;text-align:left}
+#walk .walkTop,#walk .walkButtons{display:flex;align-items:center;justify-content:space-between}
+#walk .walkTop{color:#cef35a;margin-bottom:8px;font-size:13px}
+#walk strong{font-size:17px}
+#walk p{margin:5px 0 14px;color:#e5ebe6;font-size:14px}
+#walk button{background:transparent;color:white;font:600 14px "Segoe UI",sans-serif;padding:7px 10px;border:1px solid #818b81;border-radius:3px}
+#walk button:hover{border-color:white}
+#walk .next{color:#202523;background:#cef35a}
+#walk button:disabled{opacity:.5;cursor:default}
+#walk .exit{border:0;padding:4px}
+.walkTarget{outline:3px solid #0b7269!important;outline-offset:3px;box-shadow:0 0 0 7px #c9ef5b!important;scroll-margin:20px}
+#walk button:focus-visible,#tourStart:focus-visible{outline:2px solid white;outline-offset:2px}
+#dashboard .explain{display:inline-grid;place-items:center;vertical-align:middle;border:1px solid #63948b;color:#0c615b;background:#f3fbf9;border-radius:3px;width:24px;height:24px;padding:0;margin-left:6px;font:700 15px "Segoe UI",sans-serif;cursor:help}
+#dashboard .explain:hover{color:white;background:#0c615b}
+#explanation{margin:auto;padding:0;width:min(460px,92vw);height:auto;max-height:86dvh;border-radius:5px}
+#explanation form{padding:20px}
+#explanation h2{flex:1;font-size:19px}
+#explanation p{margin-top:14px;font-size:15px;white-space:pre-line}
+.scale{display:flex;align-items:center;justify-content:space-between;gap:4px;color:#45574f;font-size:13px}
+#scaleNote p{margin:4px 0}
+#filters>[data-info]{display:flex}
+@media(max-width:850px){#tourStart span{display:none}#tourStart{padding:4px}#tourStart svg{width:22px;height:22px}}
+@media(max-width:520px){header #tourStart+a{font-size:12px;white-space:nowrap}#walk{padding:10px 12px}#walk p{margin:3px 0 8px}#filters>[data-info]{justify-self:end}}

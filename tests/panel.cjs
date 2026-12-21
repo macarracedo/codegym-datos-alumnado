@@ -21,7 +21,7 @@ const out=process.argv[2]||require('node:os').tmpdir()
  assert.match(text,/108 de 6.980/)
  async function go(hash){
    await page.click('#open')
-   await page.click('nav a[href="#'+hash+'"]')
+   await page.click('nav a[href="#'+(hash==='07'?'cajas-y-apuestas':hash)+'"]')
    await page.waitForFunction(h=>page===h,hash)
  }
  assert.equal(await page.evaluate(()=>Object.values(vars).every(v=>rows.every(r=>{
@@ -68,7 +68,7 @@ const out=process.argv[2]||require('node:os').tmpdir()
  await page.click('#edit')
  await page.waitForFunction(()=>page==='perfiles')
  await page.click('#reset')
- await page.click('#snapshot button')
+ await page.click('#snapshot button[data-key]')
  assert.equal(await page.inputValue('#y'),'CALIDAD_VIDA')
  await go('06')
  assert.match(await page.textContent('#study'),/748/)

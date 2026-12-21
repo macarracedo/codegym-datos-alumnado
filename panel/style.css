@@ -108,7 +108,8 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;padding:7px 0}
 #poster:disabled{cursor:default}
 #poster:not(:disabled):hover{outline:2px solid var(--blue)}
 #zoom{width:min(96vw,1350px);max-width:96vw;height:auto;margin:auto;padding:12px;border-radius:3px}
-#zoomImage{overflow:auto;max-height:80dvh;margin-top:8px}
+#zoomImage{overflow:auto;max-height:80dvh;margin-top:8px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+header,nav,button,summary,.checks label,#poster,.explain,#tourStart{user-select:none;-webkit-user-select:none}
 #zoomImage svg{display:block;width:100%;height:auto;min-width:780px}
 
 /* Filtros compartidos y comparación de perfiles. */

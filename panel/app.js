@@ -9,7 +9,7 @@ dictionary.forEach(([key,block,label,values],i)=>{
     const pos=v.indexOf('=')
     return [Number(v.slice(0,pos)),v.slice(pos+1).trim().replace('Vívctimas','Víctimas').replace(/^Si$/,'Sí')]
   }))
-  vars[key]={key,block,label,options,i,tenPoint:values.startsWith('numérica 0.0–10.0')}
+  vars[key]={key,block,label,values,options,i,tenPoint:values.startsWith('numérica 0.0–10.0')}
 })
 // Dos indicadores binarios completos. 1 = presencial, 2 = en línea, 3 = ambos.
 vars.SOLAPAMIENTO={key:'SOLAPAMIENTO',block:'Violencia y acoso',label:'Victimización semanal por ámbito',
@@ -43,7 +43,8 @@ const scoreBands=['Menos de 5','De 5 a menos de 10','Exactamente 10']
 function splitLabels(key,rule){
   const n=Number(rule)
   const cut=n.toLocaleString('es-ES',{maximumFractionDigits:5})
-  return ['Menos de '+cut,vars[key].tenPoint&&n===10?'Exactamente 10':cut+' o más']
+  const unit=meanUnit(key)
+  return ['Menos de '+cut+' '+unit,vars[key].tenPoint&&n===10?'Exactamente 10 puntos':cut+' '+unit+' o más']
 }
 function intervals(key,rule){
   if(vars[key].options||rule==='mean')return null
@@ -223,8 +224,22 @@ function study(list){
   }).join('')
   const note=bullying?'Los dos indicadores recogen victimización semanal. La calidad de vida se mide de 0 a 10.':'Solo alumnado que declaró haber visto pornografía e indicó la edad de primer contacto. La formación corresponde al curso anterior y puede ser posterior al primer contacto.'
   const link=bullying?'resultados/06_acoso/index.html':'resultados/08_educacion/index.html'
-  return `<section><div class="line"><h2>${title}</h2><a href="${link}" target="_blank" rel="noopener">Informe completo ↗</a></div>
-    <table><thead><tr><th>Grupo</th><th>Respuestas</th><th>Distribución</th><th>${bullying?'Calidad de vida':'Edad media (años)'}</th></tr></thead><tbody>${body}</tbody></table><p>${note}</p></section>`
+  const figures=bullying?[
+    ['resultados/06_acoso/06_bullying_solapamiento.png','Solapamiento entre acoso presencial y ciberacoso'],
+    ['resultados/06_acoso/06_calidad_vida.png','Calidad de vida según victimización'],
+    ['resultados/06_acoso/06_cruce_perfiles.png','Cruce de perfiles de acoso y ciberacoso']
+  ]:[
+    ['resultados/08_educacion/figuras/01_panorama_etapas.png','Panorama por etapas'],
+    ['resultados/08_educacion/figuras/02_trato_desigual_sexo_curso.png','Trato desigual por sexo y curso'],
+    ['resultados/08_educacion/figuras/03_forest_plot_or.png','Forest plot de odds ratios'],
+    ['resultados/08_educacion/figuras/04_combinada_y_normas07.png','Combinada y normas'],
+    ['resultados/08_educacion/complementario/grafico_01_educacion_porno.png','Educación afectivo-sexual y pornografía'],
+    ['resultados/08_educacion/complementario/grafico_02_edad_primer_contacto.png','Edad de primer contacto'],
+    ['resultados/08_educacion/complementario/grafico_03_movil_vs_porno.png','Uso de móvil frente a pornografía']
+  ]
+  const gallery=`<details style="margin-top:10px"><summary>Gráficas del estudio (${figures.length})</summary><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;margin-top:8px">${figures.map(([src,alt])=>`<a href="${src}" target="_blank" rel="noopener"><img src="${src}" alt="${alt}" loading="lazy" style="width:100%;height:auto;border:1px solid #d5dbd7;border-radius:3px"></a>`).join('')}</div></details>`
+  return `<section><div class="line"><h2>${title}<span data-info="study"></span></h2><a href="${link}" target="_blank" rel="noopener">Informe completo ↗</a></div>
+    <table><thead><tr><th>Grupo</th><th>Respuestas</th><th>Distribución</th><th>${bullying?'Calidad de vida':'Edad media (años)'}</th></tr></thead><tbody>${body}</tbody></table><p>${note}</p>${gallery}</section>`
 }
 function snapshot(list,[x,vx,y,vy],groups){
   const metrics=[
@@ -248,11 +263,11 @@ function snapshot(list,[x,vx,y,vy],groups){
     }).join('')
     items.push('<tr><th><button data-key="'+key+'" data-rule="'+rule+'">'+label+'</button></th>'+cells+'</tr>')
   }
-  return items.length?'<h3>Otros indicadores del perfil</h3><table><thead><tr><th>Ver desglose ↓</th>'+groups.map(g=>'<th>'+escapeText(g.label)+'</th>').join('')+'</tr></thead><tbody>'+items.join('')+'</tbody></table>':''
+  return items.length?'<h3>Otros indicadores del perfil<span data-info="snapshot"></span></h3><table><thead><tr><th>Ver desglose ↓</th>'+groups.map(g=>'<th>'+escapeText(g.label)+'</th>').join('')+'</tr></thead><tbody>'+items.join('')+'</tbody></table>':''
 }
 $('snapshot').onclick=e=>{
   const button=e.target.closest('button')
-  if(!button)return
+  if(!button?.dataset.key)return
   $('searchY').value=''
   search('y')
   $('y').value=button.dataset.key
@@ -268,6 +283,7 @@ function render(){
   const config=selection()
   const [x,vx,y,vy]=config
   describeSelection(config)
+  updateScales(x,y)
   $('size').innerHTML='<b>'+fmt(list.length)+'</b> estudiantes antes del cruce'
   $('study').innerHTML=study(list)
   const usable=x&&y&&vx&&vy&&x!==y
@@ -280,6 +296,7 @@ function render(){
   $('question').textContent=usable?outcomeTitle(y,vy):'Elige dos variables distintas'
   $('scope').textContent=result?'Agrupación · '+vars[x].label+' · '+fmt(result.total)+' respuestas válidas de '+fmt(list.length):
     'Faltan datos válidos para comparar ambos grupos. Cambia las variables o amplía los filtros.'
+  installHelp()
   if(!result){
     const reason=!vx||!vy?'Selecciona al menos una categoría por variable.':
       x===y?'Elige dos variables distintas.':$('scope').textContent
@@ -289,6 +306,7 @@ function render(){
   }
   if(page==='analisis'){
     drawPoster(result,config)
+    installHelp()
     return
   }
   $('baseNote').textContent=result.reading
@@ -306,21 +324,23 @@ function render(){
   $('gap').textContent=result.summary+(result.omitted?' · Grupos con base insuficiente: '+result.omitted:'')
   $('snapshot').innerHTML=snapshot(list,config,result.groups)||'<p>Sin indicadores adicionales para esta selección.</p>'
   breakdown(list,config,result)
+  installHelp()
 }
 function route(){
-  const target=location.hash.slice(1)
+  if(location.hash==='#07')location.replace('#cajas-y-apuestas')
+  const target=location.hash==='#cajas-y-apuestas'?'07':location.hash.slice(1)
   const previous=page
   page=Object.hasOwn(titles,target)?target:'perfiles'
   const analysis=page==='analisis'
   $('dashboard').classList.toggle('analysis',analysis)
-  $('current').textContent=page==='07'?'Cajas y apuestas':titles[page]
+  $('current').textContent=titles[page]
   document.querySelectorAll('.checks[open]').forEach(menu=>menu.open=false)
   $('builder').open=analysis
   document.querySelector('header a').hidden=analysis
   $('title').textContent=titles[page]
   document.title=titles[page]+' · CodeGym'
   document.querySelectorAll('nav a').forEach(a=>{
-    if(a.hash==='#'+page)a.setAttribute('aria-current','page')
+    if(a.hash===(page==='07'?'#cajas-y-apuestas':'#'+page))a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
   })
   $('loot').hidden=page!=='07'

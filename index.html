@@ -6,45 +6,46 @@
 <title>CodeGym · Análisis del alumnado</title>
 <link rel="icon" href="panel/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="panel/style.css">
+<link rel="stylesheet" href="panel/guia.css">
 </head>
 <body>
-<header><button id="open" aria-label="Abrir menú" aria-haspopup="dialog">☰</button><img src="panel/icon.svg" width="25" alt=""><b>CodeGym</b><span id="current"></span><a href="#analisis">Infografías ↗</a></header>
+<header><button id="open" aria-label="Abrir menú" aria-haspopup="dialog">☰</button><img src="panel/icon.svg" width="25" alt=""><b>CodeGym</b><span id="current"></span><button id="tourStart" aria-label="Iniciar tutorial interactivo" title="Tutorial interactivo"></button><a href="#analisis">Infografías ↗</a></header>
 <dialog id="drawer" aria-label="Herramientas"><div class="line"><strong>Herramientas</strong><button id="close" aria-label="Cerrar menú">✕</button></div>
-<nav><a href="#perfiles">Explorador de perfiles</a><a href="#06">06 · Acoso y ciberacoso</a><a href="#07">07 · Cajas de botín y apuestas</a><a href="#08">08 · Educación afectivo-sexual</a><a href="#analisis">Análisis e infografías</a></nav>
+<nav><a href="#perfiles">Explorador de perfiles</a><a href="#06">06 · Acoso y ciberacoso</a><a href="#cajas-y-apuestas">07 · Cajas de botín y apuestas</a><a href="#08">08 · Educación afectivo-sexual</a><a href="#analisis">Análisis e infografías</a></nav>
 <p>CodeGym · Encuesta anónima<br>11.435 respuestas · 179 variables</p></dialog>
 <main id="dashboard" hidden>
 <h1 id="title" class="srOnly"></h1>
 <div class="filters" id="filters">
-<div class="filter">Sexo<details class="checks" id="sex"></details></div><div class="filter">Curso<details class="checks" id="course"></details></div><div class="filter">Edad<details class="checks" id="age"></details></div><div id="size"></div><button id="reset">Restablecer</button>
+<div class="filter">Sexo<details class="checks" id="sex"></details></div><div class="filter">Curso<details class="checks" id="course"></details></div><div class="filter">Edad<details class="checks" id="age"></details></div><div id="size"></div><span data-info="filters"></span><button id="reset">Restablecer</button>
 </div>
 <section id="custom">
 <label>Partir de una comparación<select id="preset"></select></label>
-<div id="criteria"></div><details id="builder"><summary>Cambiar grupos y resultado</summary>
+<span data-info="presets"></span><div id="criteria"></div><details id="builder"><summary>Cambiar grupos y resultado</summary>
 <div class="pair">
-<div><label><strong>1 · ¿A quién comparamos?</strong><input type="search" placeholder="Buscar por nombre o tema" id="searchX"></label><select id="x" aria-label="Variable del perfil"></select><span id="xRule">Grupos de la gráfica</span><select id="vx" aria-labelledby="xRule"></select><details id="profileValues" class="checks" hidden></details><label class="sorting" hidden id="sortx">Orden de los niveles<select id="orderx"><option value="default">Del cuestionario</option><option value="reverse">Inverso</option><option value="chosen">Según los marques</option></select></label><p class="hint" id="hintx"></p></div>
-<div><label><strong>2 · ¿Qué medimos en cada grupo?</strong><input type="search" placeholder="Buscar un resultado, por ejemplo satisfacción" id="searchY"></label><select id="y" aria-label="Variable del resultado"></select><span id="yRule">Qué cuenta en el porcentaje</span><select id="vy" aria-labelledby="yRule"></select><details id="outcomeValues" class="checks" hidden></details><label class="sorting" hidden id="sorty">Orden de los niveles<select id="ordery"><option value="default">Del cuestionario</option><option value="reverse">Inverso</option><option value="chosen">Según los marques</option></select></label><p class="hint" id="hinty"></p></div>
+<div><label><strong>1 · ¿A quién comparamos?</strong><input type="search" placeholder="Buscar por nombre o tema" id="searchX"></label><div class="scale"><span id="unitx"></span><span data-info="x"></span></div><select id="x" aria-label="Variable del perfil"></select><span id="xRule">Grupos de la gráfica</span><select id="vx" aria-labelledby="xRule"></select><details id="profileValues" class="checks" hidden></details><label class="sorting" hidden id="sortx">Orden de los niveles<select id="orderx"><option value="default">Del cuestionario</option><option value="reverse">Inverso</option><option value="chosen">Según los marques</option></select></label><p class="hint" id="hintx"></p></div>
+<div><label><strong>2 · ¿Qué medimos en cada grupo?</strong><input type="search" placeholder="Buscar un resultado, por ejemplo satisfacción" id="searchY"></label><div class="scale"><span id="unity"></span><span data-info="y"></span></div><select id="y" aria-label="Variable del resultado"></select><span id="yRule">Qué cuenta en el porcentaje</span><select id="vy" aria-labelledby="yRule"></select><details id="outcomeValues" class="checks" hidden></details><label class="sorting" hidden id="sorty">Orden de los niveles<select id="ordery"><option value="default">Del cuestionario</option><option value="reverse">Inverso</option><option value="chosen">Según los marques</option></select></label><p class="hint" id="hinty"></p></div>
 </div></details>
 </section>
 
 <article id="results">
 <div class="line"><h2 id="question"></h2><button class="primary" id="make">Crear infografía ↗</button></div>
-<p id="scope"></p>
+<p id="scope"></p><div id="scaleNote"></div>
 <div id="graphs" class="pair">
-<div id="primaryColumn"><section id="pairCard"><h3>Comparación de grupos</h3><p id="baseNote"></p><div id="comparison"></div><div id="gap"></div></section><div id="study"></div></div>
+<div id="primaryColumn"><section id="pairCard"><h3>Comparación de grupos<span data-info="compare"></span></h3><p id="baseNote"></p><div id="comparison"></div><div id="gap"></div></section><div id="study"></div></div>
 <section id="snapshot"></section>
-<section><div class="line"><h3>Desglose demográfico</h3><select id="axis" aria-label="Desglosar por"><option value="CURSO">Curso</option><option value="SEXO">Sexo</option><option value="EDAD">Edad</option><option value="NIVEL_EDUCATIVO">Etapa</option></select></div><div id="breakdown"></div></section>
+<section><div class="line"><h3>Desglose demográfico<span data-info="axis"></span></h3><select id="axis" aria-label="Desglosar por"><option value="CURSO">Curso</option><option value="SEXO">Sexo</option><option value="EDAD">Edad</option><option value="NIVEL_EDUCATIVO">Etapa</option></select></div><div id="breakdown"></div></section>
 </div>
 </article>
 <div id="posters" hidden>
 <section id="previewCard">
-<div class="line"><h2>Infografía</h2><div class="actions"><button id="edit">Ver desglose</button> <button id="svg">Guardar SVG</button> <button class="primary" id="png">Guardar PNG</button></div></div>
+<div class="line"><h2>Infografía<span data-info="poster"></span></h2><div class="actions"><button id="edit">Ver desglose</button> <button id="svg">Guardar SVG</button> <button class="primary" id="png">Guardar PNG</button></div></div>
 <button id="poster" aria-label="Ampliar infografía" aria-haspopup="dialog"></button><div id="calculation" aria-live="polite"></div></section>
-<section id="library"><h2>Plantillas por estudio</h2><p>Elige una para recalcularla con tus filtros.</p><div id="gallery"></div></section>
+<section id="library"><h2>Plantillas por estudio<span data-info="library"></span></h2><p>Elige una para recalcularla con tus filtros.</p><div id="gallery"></div></section>
 </div>
 <footer>Solo respuestas válidas, sin ponderación. En este explorador se ocultan las comparaciones con grupos de menos de 10 respuestas. Las asociaciones entre grupos no predicen conductas individuales. Los cribados no son diagnósticos. La encuesta incluye una pequeña proporción de registros sintéticos.</footer>
 </main>
 <dialog id="zoom" aria-label="Infografía ampliada"><div class="line"><strong>Infografía</strong><button id="zoomClose">Cerrar ✕</button></div><div id="zoomImage"></div></dialog>
 <iframe hidden title="Cajas de botín y apuestas" id="loot"></iframe>
 <p id="loading" role="status">Preparando los datos…</p>
-<script src="panel/encuesta.js"></script><script src="panel/plantillas.js"></script><script src="panel/filtros.js"></script><script src="panel/infografias.js"></script><script src="panel/app.js"></script>
+<script src="panel/encuesta.js"></script><script src="panel/plantillas.js"></script><script src="panel/filtros.js"></script><script src="panel/infografias.js"></script><script src="panel/ayuda.js"></script><script src="panel/app.js"></script><script src="panel/guia.js"></script>
 </body></html>

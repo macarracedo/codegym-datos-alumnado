@@ -42,13 +42,14 @@ function explain(result,y){
   const base=y==='PORNO_02'?'Solo se incluye a quienes declararon haber visto pornografía e indicaron la edad de primer contacto.':
     'Los registros sin respuesta válida en cualquiera de las dos preguntas quedan fuera.'
   const selected=result.multiple?' · '+item.label:''
-  $('calculation').innerHTML='<b>Cómo leer la gráfica</b><p>'+escapeText(rule)+'</p>'+
+  $('calculation').innerHTML='<b>Cómo leer la gráfica<span data-info="calculation"></span></b><p>'+escapeText(rule)+'</p>'+
     '<div>'+escapeText(first.label+selected)+'<strong>'+equation+(result.distribution?' ≈ ':' = ')+item.text+'</strong></div>'+
     '<p>'+base+' '+result.reading+
     (result.omitted?' Grupos omitidos por falta de datos: '+result.omitted+'.':'')+'</p>'
 }
 function drawPoster(result,[x,vx,y,vy]){
   explain(result,y)
+  if(!vars[y].options){const note=document.createElement('p');note.textContent=scaleSummary(y);$('calculation').append(note)}
   const svgText=(s,left,top,size,color='#212824',weight=500)=>{
     const str=String(s)
     const fit=str.length*size*.61>1130?' textLength="1110" lengthAdjust="spacingAndGlyphs"':''
