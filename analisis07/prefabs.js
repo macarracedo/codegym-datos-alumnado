@@ -99,9 +99,22 @@ el('export').onclick=async()=>{
   statusLine.textContent='Descarga solicitada: '+file
 }
 
+let showAll=false
+const expanded=new Set()
+el('more').onclick=()=>{
+  showAll=!showAll
+  render()
+}
+el('ranking').onclick=e=>{
+  const button=e.target.closest('button[data-id]')
+  if(!button)return
+  const id=Number(button.dataset.id)
+  if(expanded.has(id))expanded.delete(id)
+  else expanded.add(id)
+  render()
+  el('ranking').querySelector('[data-id="'+id+'"]').focus({preventScroll:true})
+}
 function drawRanking(k,j,weights,grouping,metric,percent){
-  const unit=percent?' pp':' puntos'
-  const scale=percent?100:1
   const selected=weights.flatMap((w,i)=>w?[i]:[])
   selected.push(indicators.length+k)
   const list=[]
@@ -111,23 +124,86 @@ function drawRanking(k,j,weights,grouping,metric,percent){
     if(!na || !nb)continue
     const isGroup=i>=indicators.length
     const name=isGroup?grouping:indicators[i][1]
+    const limit=Number(cut.toFixed(5)).toString().replace('.',',')
     let sides=['Sí','No']
     if(isGroup && k<2)sides=['Con gasto','Sin gasto']
     else if(isGroup && k>=4)sides=['Últimos 30 días','Antes o nunca']
-    else if(!isGroup && !indicators[i][2])sides=['≥ '+fmt(cut,4),'< '+fmt(cut,4)]
-    const value=(s,n)=>fmt(scale*s/n,2)+(percent?' %':'')+' ('+(percent?fmt(s)+' / ':'n = ')+fmt(n)+')'
-    list.push({name,diff:scale*(a/na-b/nb),detail:'A · '+sides[0]+': '+value(a,na)+' &nbsp; B · '+sides[1]+': '+value(b,nb)})
+    else if(!isGroup && !indicators[i][2])sides=['≥ '+limit,'&lt; '+limit]
+    const scale=percent?100:1
+    const cell=(label,s,n)=>'<td>'+label+' · <b>'+fmt(scale*s/n,2)+(percent?' %':'')+
+      '</b></td>'
+    const base=(s,n)=>percent?fmt(s)+' casos de '+fmt(n):fmt(n)+' respuestas'
+    const detail=sides[0]+' · '+base(a,na)+' &nbsp; | &nbsp; '+sides[1]+' · '+base(b,nb)
+    list.push({i,detail,name,sides,first:fmt(scale*a/na,2),second:fmt(scale*b/nb,2),diff:scale*(a/na-b/nb),cells:cell(sides[0],a,na)+cell(sides[1],b,nb)})
   }
   list.sort((a,b)=>Math.abs(b.diff)-Math.abs(a.diff))
-  el('target').textContent=metric+' · '+(percent?'Diferencia en puntos porcentuales (pp)':'Diferencia de medias sobre 10')+' · A menos B'
+  el('target').textContent=metric+(percent?' · pp = puntos porcentuales':' · Media sobre 10')
   const max=Math.abs(list[0]?.diff||1)
-  el('ranking').innerHTML=[1,-1].map(sign=>{
-    const color=sign>0?'#9c431e':'#116781'
-    const items=list.filter(item=>item.diff*sign>0)
-    return '<div><h3 style="color:'+color+'">'+(sign>0?'↑ Mayor en A':'↓ Menor en A')+'</h3>'+
-      (items.map(({name,diff,detail})=>
-        '<article><strong style="color:'+color+'">'+(sign>0?'+':'')+fmt(diff,2)+unit+'</strong>'+
-        name+'<div class="track"><div style="background:'+color+';width:'+100*Math.abs(diff)/max+'%"></div></div>'+
-        '<span class="note">'+detail+'</span></article>').join('')||'Sin diferencias en esta dirección.')+'</div>'
+  el('more').hidden=list.length<=3
+  el('more').textContent=showAll?'Mostrar solo los 3 primeros':'Ver los '+list.length+' indicadores'
+  const rows=list.slice(0,showAll?list.length:3).map(({i,detail,name,diff,cells})=>{
+    const open=expanded.has(i)
+    const toggle='<button data-id="'+i+'" aria-expanded="'+open+'">'+(open?'▾ ':'▸ ')+name+'</button>'
+    const color=diff>0?'#9c431e':'#116781'
+    const width=50*Math.abs(diff)/max
+    const gap=(diff>0?'+':'')+fmt(diff,2)+(percent?' pp':' pts')
+    return '<tr><th scope="row">'+toggle+'</th>'+cells+'<td style="color:'+color+'"><b>'+gap+
+      '</b></td><td><div class="axis"><div style="background:'+color+';width:'+width+
+      '%;margin-left:'+(diff<0?50-width:50)+'%"></div></div></td></tr>'+(open?'<tr class="extra"><td colspan="5">'+detail+'</td></tr>':'')
   }).join('')
+  el('ranking').innerHTML=rows?'<table><thead><tr><th>Indicador</th><th>Grupo</th><th>Referencia</th>'+
+    '<th>Grupo − referencia</th><th>← Menor · Mayor →</th></tr></thead><tbody>'+rows+'</tbody></table>':
+    'Activa otro indicador para comparar.'
+  if(!list.length)return
+  const top=list[0]
+  const unit=percent?' %':' sobre 10'
+  const firstRow=' En la primera fila ('+top.name+'), '
+  const help=[
+    'Es la característica usada para dividir al alumnado en dos grupos. Pulsa una fila para consultar sus recuentos.',
+    'Es el grupo que estudiamos.'+firstRow+'«'+top.sides[0].replace('&lt;','<')+'» obtiene '+top.first+unit+'.',
+    'Es el grupo con el que comparamos el anterior.'+firstRow+'«'+top.sides[1].replace('&lt;','<')+'» obtiene '+top.second+unit+'.',
+    'Restamos el resultado de referencia al del grupo.'+firstRow+'la diferencia es '+(top.diff>0?'+':'')+fmt(top.diff,2)+(percent?' puntos porcentuales.':' puntos sobre 10.')+' Se calcula antes de redondear.',
+    'El centro marca cero. A la izquierda, el resultado del grupo es menor que el de referencia. A la derecha, es mayor. La barra más larga marca la mayor diferencia visible.'
+  ]
+  el('ranking').querySelectorAll('thead th').forEach((th,i)=>addHelp(th,help[i]))
 }
+
+
+const sectionHelp=[
+  'Elige una configuración inicial, la variable que divide la muestra y el resultado que quieres comparar. Puedes cambiar cada selección por separado.',
+  'La barra verde muestra el resultado observado. La naranja usa los pesos que elijas. Lee cada una en el eje de su color. ρ mide la asociación de Spearman y n indica cuántas respuestas válidas hay.',
+  'Cada fila compara dos grupos para el mismo resultado. Primero aparece la mayor diferencia en valor absoluto. Pulsa el nombre del indicador para ver los recuentos.',
+  'Un peso positivo incluye el indicador en el índice. Un peso de 2 le da el doble de importancia que uno de 1. El ranking usa las diferencias observadas sin multiplicarlas.',
+  'Los porcentajes se calculan dividiendo los casos entre las respuestas válidas del grupo y multiplicando por 100. Para una media se divide la suma de puntuaciones entre las respuestas válidas.',
+  'Estas gráficas resumen el estudio completo y permanecen fijas al cambiar los controles. La matriz usa las categorías originales de la encuesta.',
+  'Aquí puedes consultar a quién incluye la muestra, qué significan los cribados y qué límites tienen las comparaciones.'
+]
+const familyHelp=[
+  'Incluye el cribado de riesgo de juego y las apuestas con dinero en persona o en línea durante los últimos 30 días.',
+  'Estas escalas van de 0 a 10. En el ranking se comparan las puntuaciones iguales o superiores a la mediana con las inferiores.',
+  'El cribado señala posibles síntomas de ansiedad o malestar emocional. Un resultado positivo no equivale a un diagnóstico.',
+  'Los indicadores miden el uso del móvil de madrugada, su presencia en comidas familiares y el cribado de uso problemático de redes.'
+]
+const helpDialog=el('helpDialog')
+function addHelp(container,message){
+  const title=container.textContent.trim()
+  const button=document.createElement('button')
+  button.type='button'
+  button.className='info'
+  button.textContent='i'
+  button.setAttribute('aria-label','Información sobre '+title)
+  button.setAttribute('aria-haspopup','dialog')
+  button.onclick=event=>{
+    event.preventDefault()
+    event.stopPropagation()
+    el('helpTitle').textContent=title
+    el('helpText').textContent=message
+    helpDialog.showModal()
+  }
+  container.append(button)
+}
+document.querySelectorAll('.fold > summary').forEach((summary,i)=>addHelp(summary,sectionHelp[i]))
+helpDialog.onclick=event=>{
+  if(event.target===helpDialog)helpDialog.close()
+}
+
