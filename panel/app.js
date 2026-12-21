@@ -172,7 +172,7 @@ function study(list){
     return `<tr><th>${name}</th><td>${fmt(g.length)}</td><td>${fmt(100*g.length/total,1)} %</td><td>${fmt(avg,2)}</td></tr>`
   }).join('')
   const note=bullying?'Los dos indicadores recogen victimización semanal. La calidad de vida se mide de 0 a 10.':'Solo alumnado que declaró haber visto pornografía e indicó la edad de primer contacto. La formación corresponde al curso anterior y puede ser posterior al primer contacto.'
-  const link=bullying?'output/index.html':'notebooks/08_educacion_sexual_pornografia.md'
+  const link=bullying?'resultados/06_acoso/index.html':'resultados/08_educacion/informe.md'
   return `<section><div class="line"><h2>${title}</h2><a href="${link}" target="_blank" rel="noopener">Informe completo ↗</a></div>
     <table><thead><tr><th>Grupo</th><th>Respuestas</th><th>Distribución</th><th>${bullying?'Calidad de vida':'Edad media (años)'}</th></tr></thead><tbody>${body}</tbody></table><p>${note}</p></section>`
 }
@@ -298,7 +298,7 @@ function route(){
   $('dashboard').hidden=page==='07'
   window.scrollTo(0,0)
   if(page==='07'){
-    if(!$('loot').hasAttribute('src'))$('loot').src='analisis07/index.html'
+    if(!$('loot').hasAttribute('src'))$('loot').src='panel/07/index.html'
     return
   }
   if(previous==='07'&&page==='analisis'){

@@ -1,10 +1,10 @@
 """Gráficos para el análisis de educación afectivo-sexual y pornografía (tarea 08).
 
 Ejecutar con un entorno que tenga matplotlib:
-    /home/workwork/.venv/bin/python notebooks/08_graficos_educacion_sexual.py
+    python notebooks/08_graficos_educacion_sexual.py
 
 Reutiliza los datos y modelos de 08_educacion_sexual_pornografia.py y guarda
-4 figuras PNG (180 dpi) en notebooks/figuras/.
+4 figuras PNG (180 dpi) en resultados/08_educacion/figuras/.
 """
 
 from __future__ import annotations
@@ -19,7 +19,7 @@ import matplotlib.ticker as mticker
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-FIG_DIR = HERE / "figuras"
+FIG_DIR = HERE.parent / "resultados/08_educacion/figuras"
 MOD_PATH = HERE / "08_educacion_sexual_pornografia.py"
 
 spec = importlib.util.spec_from_file_location("edu_mod", MOD_PATH)

@@ -6,7 +6,7 @@ Ejecutar desde cualquier ruta:
 Solo usa la biblioteca estándar de Python (sin dependencias externas).
 Genera:
     - Tablas en Markdown impresas por consola.
-    - Informe esquemático en notebooks/08_educacion_sexual_pornografia.md
+    - Informe esquemático en resultados/08_educacion/informe.md
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_PATH = ROOT / "data" / "microdatos.csv"
-OUT_MD = Path(__file__).resolve().parent / "08_educacion_sexual_pornografia.md"
+OUT_MD = ROOT / "resultados/08_educacion/informe.md"
 
 NIVEL_MAP = {
     "0": "Primaria",
@@ -647,7 +647,7 @@ def build_markdown(rows: list[dict[str, str]]) -> str:
     return f"""# Educación afectivo-sexual y pornografía por etapas
 
 > Análisis generado automáticamente por `notebooks/08_educacion_sexual_pornografia.py` sobre `data/microdatos.csv` (`N = {n_tot}`).
-> Gráficos generados por `notebooks/08_graficos_educacion_sexual.py` en `notebooks/figuras/`.
+> Gráficos generados por `notebooks/08_graficos_educacion_sexual.py` en `resultados/08_educacion/figuras/`.
 
 ## Síntesis ejecutiva
 
@@ -750,6 +750,7 @@ Regresiones logísticas (`OR [IC 95%]`) y lineal (`β` en años para `PORNO_02`)
 def main() -> None:
     rows = load_rows()
     md = build_markdown(rows)
+    OUT_MD.parent.mkdir(parents=True, exist_ok=True)
     OUT_MD.write_text(md, encoding="utf-8")
     print(md)
     print(f"\n[OK] Informe guardado en: {OUT_MD}")

@@ -1,7 +1,7 @@
 # Educación afectivo-sexual y pornografía por etapas
 
 > Análisis generado automáticamente por `notebooks/08_educacion_sexual_pornografia.py` sobre `data/microdatos.csv` (`N = 11.435`).
-> Gráficos generados por `notebooks/08_graficos_educacion_sexual.py` en `notebooks/figuras/`.
+> Gráficos generados por `notebooks/08_graficos_educacion_sexual.py` en `resultados/08_educacion/figuras/`.
 
 ## Síntesis ejecutiva
 

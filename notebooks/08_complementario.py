@@ -8,8 +8,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 
 # Rutas relativas al archivo actual (funciona desde cualquier directorio)
-CARPETA_ACTUAL = Path(__file__).resolve().parent
-RAIZ_REPO = CARPETA_ACTUAL.parent
+RAIZ_REPO = Path(__file__).resolve().parents[1]
+CARPETA_ACTUAL = RAIZ_REPO / "resultados/08_educacion/complementario"
+CARPETA_ACTUAL.mkdir(parents=True, exist_ok=True)
 RUTA_DATOS = RAIZ_REPO / "data" / "microdatos.csv"
 
 # ---------------------------------------------------------------------------

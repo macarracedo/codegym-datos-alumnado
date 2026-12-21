@@ -88,8 +88,8 @@ cv = (
 print("\nCALIDAD_VIDA según solapamiento:\n", cv.to_string())
 
 # 6. Gráficas
-out_dir = Path("output")
-out_dir.mkdir(exist_ok=True)
+out_dir = Path(__file__).resolve().parents[1] / "resultados/06_acoso"
+out_dir.mkdir(parents=True, exist_ok=True)
 
 nota = "Fuente: microdatos CodeGym (n = 11.435). Cribados semanales EBIP-Q / ECIP-Q (no diagnósticos) · Sin pesos · Asociación, no causalidad."
 orden_graf = ["Ambos", "Solo bullying", "Solo cyberbullying", "Ninguno"]
