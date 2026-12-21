@@ -1,7 +1,7 @@
 // El generador inserta este módulo en el HTML junto con la función ranks.
 const areas=['Bienestar psicológico','Vida familiar','Entorno escolar','Bienestar físico','Apoyo social']
 const headings=['Gasto en cajas','Cajas gratis','Micropagos','Riesgo PGSI']
-const measures=['Riesgo PGSI','Apuestas en línea','Apuestas presenciales','Calidad original',...areas,'Calidad personalizada']
+const measures=['Riesgo PGSI','Apuestas en línea','Apuestas presenciales','Calidad encuesta',...areas,'Calidad personalizada']
 const amounts=['Sin gasto','Menos de 10 $','11 a 30 $','31 a 50 $','Más de 50 $']
 const help=[
   'Cada barra divide los casos de riesgo bajo o moderado entre todas las respuestas del tramo. No hubo casos en la categoría superior del PGSI. Es un cribado, no un diagnóstico.',
@@ -41,8 +41,8 @@ function updateScores(){
   const row=(label,get)=>'<tr><th>'+label+'</th>'+spendingGroups.map(g=>'<td>'+get(g)+'</td>').join('')+'</tr>'
   el('compare').innerHTML='<table><thead><tr><th>Indicador</th><th>Sin gasto</th><th>Con gasto</th></tr></thead><tbody>'+
     row('Estudiantes',g=>fmt(g.length))+row('Riesgo PGSI',g=>fmt(100*g.filter(i=>records[i][4]>0).length/g.length,1)+' %')+
-    row('Calidad original',g=>mean(g,i=>records[i][7]))+row('Calidad personalizada',g=>scores?mean(g,i=>scores[i]):'—')+'</tbody></table>'
-  el('liveStatus').textContent=scores?'Personalizada · '+fmt(scores.reduce((a,b)=>a+b)/scores.length,2)+' / 10   ·   Original · '+
+    row('Calidad encuesta',g=>mean(g,i=>records[i][7]))+row('Calidad personalizada',g=>scores?mean(g,i=>scores[i]):'—')+'</tbody></table>'
+  el('liveStatus').textContent=scores?'Personalizada · '+fmt(scores.reduce((a,b)=>a+b)/scores.length,2)+' / 10   ·   Calidad encuesta · '+
     fmt(records.reduce((s,r)=>s+r[7],0)/records.length,2)+' / 10':'Activa al menos un área para calcular tu nota.'
 }
 function selectCohort(){
