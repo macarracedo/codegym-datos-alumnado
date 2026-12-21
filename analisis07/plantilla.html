@@ -2,6 +2,7 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../panel/icon.svg" type="image/svg+xml">
 <title>Cajas de botín y apuestas | CodeGym 07</title>
 <style>
 *{box-sizing:border-box}
@@ -161,8 +162,10 @@ header p{grid-column:1/-1}
 #matrix td,#matrix th{font-size:11px;padding:4px 1px;overflow-wrap:anywhere}
 #matrix table{border-spacing:2px}#matrix thead th{overflow-wrap:normal}#matrix th:first-child{max-width:96px}
 }
+#suite{color:var(--ink);font-weight:600;text-decoration:none;line-height:42px}
 </style>
 <main>
+<a id="suite" href="../index.html#07">☰ &nbsp; Ver todas las herramientas</a>
 <header><svg aria-hidden="true" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="bevel"><path d="M4 17 10 8h28l6 9v23H4zM4 18h40M12 18v22m24-22v22M4 25h15m10 0h15M17 8l-3 10m17-10 3 10"/><path d="M19 21h10v10H19z" fill="currentColor"/><path d="M24 24v4" stroke="#202523"/></svg><small>CODEGYM · 07</small> <h1>Cajas de botín y riesgo de juego</h1>
 <p>¿Cómo se relaciona el gasto en videojuegos con las apuestas y la calidad de vida?</p></header>
 <div id="livePanel">
@@ -225,6 +228,7 @@ header p{grid-column:1/-1}
 <p>Las cajas de botín son recompensas aleatorias en videojuegos. Las apuestas se refieren a dinero apostado en persona o en línea. Las modalidades pueden coincidir. La conexión social se explora mediante apoyo social, vida familiar y entorno escolar. El SMD-9 es un cribado de uso problemático de redes, no una medida de tiempo en redes.</p>Fuente · Encuesta CodeGym, microdatos anonimizados con una pequeña parte sintética.</footer></details>
 </details></main><dialog id="helpDialog" aria-labelledby="helpTitle" aria-describedby="helpText"><form method="dialog"><h2 id="helpTitle"></h2><p id="helpText"></p><button autofocus>Cerrar</button></form></dialog>
 <script>
+document.getElementById('suite').hidden=window!==parent
 const {indicators,live,cohorts}=/*DATOS*/
 let {data,correlations,contrasts}=cohorts[0]
 const el=id=>document.getElementById(id)

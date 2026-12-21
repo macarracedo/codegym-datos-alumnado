@@ -3,6 +3,34 @@
 Microdatos anonimizados de una encuesta a alumnado de 5º de Primaria a FP de grado medio (10–20 años),
 preparados para una sesión de CodeGym (hackatón colaborativo).
 
+## Panel común de análisis
+
+Descarga la rama `analysis` y abre [index.html](index.html) desde la carpeta del proyecto en Edge, Chrome o Firefox actualizado. No hace falta servidor. Conserva las carpetas junto al HTML.
+
+| Menú | Qué permite hacer |
+|---|---|
+| Explorador de perfiles | Comparar dos grupos y desglosar los resultados por curso, sexo, edad o etapa. |
+| 06 · Acoso y ciberacoso | Ver el solapamiento de la victimización semanal y la calidad de vida. [Gráficos](output/index.html) |
+| 07 · Cajas de botín y apuestas | Explorar el gasto, el cribado PGSI y las correlaciones con bienestar. [Resultados](resultados/07_videojuegos/results.md) |
+| 08 · Educación afectivo-sexual | Comparar la edad del primer contacto declarado según la formación recibida. [Informe](notebooks/08_educacion_sexual_pornografia.md) |
+| Análisis e infografías | Exportar el cruce activo a PNG o SVG y descargar las [tres infografías de la sesión](resultados/infografias/). |
+
+### Cómo interpretar un perfil
+
+En el cruce inicial, 67 de 1.206 estudiantes con indicador de agresión escolar semanal declararon haber apostado en línea en los últimos 30 días (5,6 %). En el grupo de referencia fueron 108 de 6.980 (1,5 %). Ambas cifras describen grupos con las dos respuestas disponibles. No estiman la conducta de una persona ni prueban causalidad.
+
+- Los filtros demográficos se aplican antes del cruce. La edad de 17 incluye edades superiores. Las preguntas solo disponibles en secundaria dejan fuera a primaria.
+- En «Personalizar el cruce» se puede buscar cualquiera de las 179 variables. Se compara la categoría elegida con el resto de respuestas válidas, o un umbral con los valores inferiores en escalas numéricas. El resultado se expresa como porcentaje o media. Cada indicador de la tabla utiliza su propia base válida.
+- Se omiten vacíos y «No aplica». Las diferencias se calculan antes del redondeo. El explorador oculta comparaciones con menos de diez respuestas en algún grupo, una cautela de visualización que no sustituye las reglas de uso.
+- Los filtros del estudio 07 son propios. Desde 07, «Infografías» abre la comparación de gasto en cajas y riesgo de juego con el sexo elegido. Los gráficos originales conservan la muestra de sus informes.
+- Los datos comprimidos en `panel/encuesta.js` son la misma encuesta anónima del repositorio. Se procesan en el navegador. No publiques los archivos fuera de los usos autorizados.
+
+### Regeneración y pruebas
+
+Desde la raíz, ejecuta `python panel/preparar.py` para reconstruir el paquete de datos tras actualizar los CSV y `node analisis07/generar.mjs` para regenerar el estudio 07. El análisis complementario de 08 necesita SciPy además de pandas y matplotlib.
+
+Las pruebas de navegador requieren Node.js, Playwright Core y Edge instalado. Con `npm install --no-save --no-package-lock playwright-core` y `node panel/test.cjs` se comprueban navegación, filtros, datos y exportaciones. Para regenerar los SVG ejecuta `node panel/test.cjs ruta_de_salida --export` con una carpeta de pruebas existente. Los SVG quedan en `resultados/infografias/`.
+
 ## Datos
 
 | Fichero | Contenido |

@@ -651,13 +651,13 @@ def build_markdown(rows: list[dict[str, str]]) -> str:
 
 ## Síntesis ejecutiva
 
-- **Pregunta:** ¿qué relación hay entre recibir educación afectivo-sexual (`EDU_SEXUAL_01`, `EDU_SEXUAL_03`) y la relación con la pornografía a lo largo de las etapas? ¿Es realmente efectiva?
-- **Respuesta breve:** **no se observa prevención ni retraso del primer contacto**, pero **sí una asociación sólida con la mirada crítica** sobre la desigualdad de género en la pornografía y una **asociación moderada con menor uso problemático (BPS)** cuando existe conversación ocasional en casa.
+- **Pregunta:** ¿qué relación hay entre recibir educación afectivo-sexual (`EDU_SEXUAL_01`, `EDU_SEXUAL_03`) y la relación con la pornografía a lo largo de las etapas?
+- **Respuesta breve:** **la edad media declarada del primer contacto es similar en ambos grupos**, pero **sí una asociación sólida con la mirada crítica** sobre la desigualdad de género en la pornografía y una **asociación moderada con menor uso problemático (BPS)** cuando existe conversación ocasional en casa.
 - **Limitaciones clave:** encuesta transversal, autoinformada y sin pesos; registros parcialmente sintéticos; `USO_PROBLEMÁTICO_PORNO` es un **cribado (BPS), no un diagnóstico**; `EDU_SEXUAL_01` solo pregunta por el *curso anterior* (sin duración, enfoque ni calidad). **Asociación ≠ causalidad.**
 
 ```text
 ¿Qué se asocia con la educación afectivo-sexual (ajustado por curso y sexo)?
-├── Primer contacto / edad de inicio ... SIN efecto protector visible (llega tarde + sesgo de recuerdo/reactividad)
+├── Primer contacto / edad de inicio ... La encuesta no permite establecer qué ocurrió primero
 ├── Percepción crítica (peor trato muj.) SÍ, fuerte y consistente (centro OR 1,60 · casa OR 1,47–1,60)
 ├── Cribado BPS entre consumidores ..... PARCIAL (centro ns salvo 2º ESO; casa ocasional OR 0,81 en sec. / 0,75 en ESO)
 ├── Contraste digital (NORMAS_07) ...... Leve menor exposición (OR 0,89*), suma crítica (OR 1,34***), NO baja BPS
@@ -732,7 +732,7 @@ Regresiones logísticas (`OR [IC 95%]`) y lineal (`β` en años para `PORNO_02`)
 
 {t8}
 
-- **Qué aporta `NORMAS_07`:** a diferencia de `EDU_SEXUAL_*`, **no tiene sesgo positivo con OnlyFans** (`OR = 0,96` ns) y muestra una ligera asociación inversa con `PORNO_01` (`OR = 0,89*`). Suma percepción crítica (`OR = 1,34***`), pero **no reduce el cribado BPS** entre consumidores (`OR = 1,24*`, compatible con reacción familiar ante uso problemático). El efecto protector específico en BPS sigue apareciendo en **hablar ocasionalmente de sexualidad en casa** (`OR = 0,73**` en sec.; `0,67**` en ESO).
+- **Qué aporta `NORMAS_07`:** a diferencia de `EDU_SEXUAL_*`, **no tiene sesgo positivo con OnlyFans** (`OR = 0,96` ns) y muestra una ligera asociación inversa con `PORNO_01` (`OR = 0,89*`). Suma percepción crítica (`OR = 1,34***`), pero **no se asocia a menor frecuencia de cribado positivo BPS** entre consumidores (`OR = 1,24*`, compatible con reacción familiar ante uso problemático). Una menor frecuencia de cribado positivo BPS sigue asociada con **hablar ocasionalmente de sexualidad en casa** (`OR = 0,73**` en sec.; `0,67**` en ESO).
 
 ![Efecto combinado en ESO y contraste con NORMAS_07](figuras/04_combinada_y_normas07.png)
 
@@ -741,7 +741,7 @@ Regresiones logísticas (`OR [IC 95%]`) y lineal (`β` en años para `PORNO_02`)
 ## Conclusiones operativas
 
 1. **Timing:** adelantar la educación afectivo-sexual y digital antes de 1º–2º ESO (en 5º–6º de Primaria ya hay contacto mayoritariamente accidental).
-2. **Lo que sí funciona:** la formación en el centro y el diálogo familiar se asocian claramente con una **actitud crítica** frente a la desigualdad en la pornografía (especialmente en chicos de 3º–4º ESO y FP).
+2. **Asociaciones observadas:** la formación en el centro y el diálogo familiar se asocian claramente con una **actitud crítica** frente a la desigualdad en la pornografía (especialmente en chicos de 3º–4º ESO y FP).
 3. **Alianza escuela–familia:** hablar **ocasionalmente** de sexualidad en casa se asocia a menor cribado BPS entre consumidores incluso tras controlar por `NORMAS_07`; la mediación genérica sobre riesgos de Internet no sustituye ese diálogo.
 4. **Demanda del alumnado:** la formación actual no sobra; dos de cada tres consumidores piden **más educación afectivo-sexual**.
 """
