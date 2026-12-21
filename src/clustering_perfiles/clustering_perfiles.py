@@ -1,6 +1,6 @@
 """Issue #18 · Clustering no supervisado de perfiles de hábitos digitales.
 
-Agrupa al alumnado de `data/microdatos.csv` (11.435 registros) en 4 perfiles
+Agrupa al alumnado de `data/microdatos.csv` (11.435 registros) en 5 perfiles
 interpretables usando exclusivamente 9 dimensiones equilibradas de hábitos
 digitales (comunes a Primaria y Secundaria), sin incluir variables de
 bienestar, salud mental ni sociodemográficas para evitar circularidad.
@@ -65,6 +65,7 @@ DIM_LABELS = {
 
 PERFIL_ORDER = [
     "Uso digital moderado",
+    "Uso moderado con conflicto familiar",
     "Uso social intensivo en redes",
     "Perfil gamer con gasto elevado",
     "Alta exposición y uso nocturno",
@@ -218,7 +219,7 @@ def silhouette_sample(
 def etiquetar_y_ordenar_perfiles(
     centers: np.ndarray, labels: np.ndarray, dim_names: list[str]
 ) -> tuple[np.ndarray, np.ndarray, list[str]]:
-    """Asigna nombres de forma determinista por firma de centroide y reordena 0..3."""
+    """Asigna nombres de forma determinista por firma de centroide y reordena 0..4."""
     idx_map = {name: i for i, name in enumerate(dim_names)}
     remaining = set(range(len(centers)))
     name_to_raw: dict[str, int] = {}
@@ -228,7 +229,12 @@ def etiquetar_y_ordenar_perfiles(
     name_to_raw["Perfil gamer con gasto elevado"] = c_gamer
     remaining.remove(c_gamer)
 
-    # 2. Mayor sexting + pornografía (de los restantes)
+    # 2. Mayor conflicto familiar (de los restantes)
+    c_conf = max(remaining, key=lambda c: centers[c, idx_map["conflicto_familiar"]])
+    name_to_raw["Uso moderado con conflicto familiar"] = c_conf
+    remaining.remove(c_conf)
+
+    # 3. Mayor sexting + pornografía (de los restantes)
     c_exp = max(
         remaining,
         key=lambda c: centers[c, idx_map["sexting_desconocidos"]]
@@ -237,16 +243,16 @@ def etiquetar_y_ordenar_perfiles(
     name_to_raw["Alta exposición y uso nocturno"] = c_exp
     remaining.remove(c_exp)
 
-    # 3. Menor media global de las 9 dimensiones (de los restantes)
+    # 4. Menor media global de las 9 dimensiones (de los restantes)
     c_mod = min(remaining, key=lambda c: centers[c].mean())
     name_to_raw["Uso digital moderado"] = c_mod
     remaining.remove(c_mod)
 
-    # 4. Restante
+    # 5. Restante
     c_soc = remaining.pop()
     name_to_raw["Uso social intensivo en redes"] = c_soc
 
-    # Reordenar 0..3 según PERFIL_ORDER
+    # Reordenar 0..4 según PERFIL_ORDER
     ordered_raw = [name_to_raw[name] for name in PERFIL_ORDER]
     raw_to_new = {raw: new for new, raw in enumerate(ordered_raw)}
 
@@ -313,8 +319,8 @@ def graficar_heatmap_perfiles(
     n_total: int,
     path: Path,
 ) -> None:
-    """Genera el mapa de calor de los centroides z-score (4 perfiles × 9 dimensiones)."""
-    fig, ax = plt.subplots(figsize=(13.0, 5.2))
+    """Genera el mapa de calor de los centroides z-score (5 perfiles × 9 dimensiones)."""
+    fig, ax = plt.subplots(figsize=(13.0, 5.8))
     vmax = float(np.ceil(np.max(np.abs(centers)) * 2) / 2)
     im = ax.imshow(centers, cmap="RdBu_r", vmin=-vmax, vmax=vmax, aspect="auto")
 
@@ -348,7 +354,7 @@ def graficar_heatmap_perfiles(
     cbar.set_label("Media estandarizada (z-score respecto al conjunto analizado)", fontsize=9)
 
     ax.set_title(
-        "Perfiles de hábitos digitales (centroides z-score · K-Means++ con k = 4)",
+        "Perfiles de hábitos digitales (centroides z-score · K-Means++ con k = 5)",
         fontsize=13,
         fontweight="bold",
         pad=14,
@@ -397,7 +403,7 @@ def main() -> None:
     stds = X_df.std(ddof=0)
     X = ((X_df - medias) / stds).values
 
-    # Evaluación de k = 3..6 (solo en consola para justificar k = 4 en el README)
+    # Evaluación de k = 3..6 (solo en consola para justificar k = 5 en el README)
     print("\nEvaluación de k (K-Means++, n_init=15, max_iter=150):")
     resultados_k = {}
     for k in (3, 4, 5, 6):
@@ -409,8 +415,8 @@ def main() -> None:
             f"  k={k} | inercia={inertia_k:8.0f} | silhouette={sil_k:.3f} | tamaños={sizes_k}"
         )
 
-    # Modelo final con k = 4
-    k_final = 4
+    # Modelo final con k = 5
+    k_final = 5
     raw_labels, raw_centers, final_inertia, final_sil = resultados_k[k_final]
     labels, centers, perfil_names = etiquetar_y_ordenar_perfiles(
         raw_centers, raw_labels, dim_names
@@ -502,7 +508,7 @@ def main() -> None:
         json.dumps(modelo, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # Generar el mapa de calor de los 4 perfiles con sus valores z-score
+    # Generar el mapa de calor de los 5 perfiles con sus valores z-score
     graficar_heatmap_perfiles(
         centers, dim_names, perfil_names, counts, n_valid, OUT_DIR / "perfiles_heatmap.png"
     )
