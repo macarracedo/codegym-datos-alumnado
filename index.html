@@ -13,12 +13,12 @@
 <nav><a href="#perfiles">Explorador de perfiles</a><a href="#06">06 · Acoso y ciberacoso</a><a href="#07">07 · Cajas de botín y apuestas</a><a href="#08">08 · Educación afectivo-sexual</a><a href="#analisis">Análisis e infografías</a></nav>
 <p>CodeGym · Encuesta anónima<br>11.435 respuestas · 179 variables</p></dialog>
 <main id="dashboard" hidden>
-<div class="line"><h1 id="title"></h1><button id="reset">Restablecer</button></div>
-<div class="filters">
+<div class="line" id="heading"><h1 id="title"></h1><button id="reset">Restablecer</button></div>
+<div class="filters" id="filters">
 <label>Sexo<select id="sex"></select></label><label>Curso<select id="course"></select></label><label>Edad<select id="age"></select></label><div id="size"></div>
 </div>
 <section id="custom">
-<label>Comparación inicial<select id="preset"></select></label>
+<h2 class="editorTitle">Configurar el cruce</h2><label>Comparación inicial<select id="preset"></select></label>
 <details id="builder"><summary>Personalizar el cruce · 179 variables</summary>
 <div class="pair">
 <div><label>Indicador del perfil<input type="search" placeholder="Buscar por nombre o tema" id="searchX"></label><select id="x" aria-label="Variable del perfil"></select><label id="xRule">Grupo seleccionado</label><select id="vx" aria-labelledby="xRule"></select></div>
@@ -35,12 +35,14 @@
 </div>
 </article>
 <div id="posters" hidden>
-<div class="line"><h2>Infografía del cruce actual</h2><div><button id="edit">Editar perfil</button> <button id="svg">Guardar SVG</button> <button class="primary" id="png">Guardar PNG</button></div></div>
-<div id="poster"></div>
-<h2>Gráficos originales · Muestra completa</h2><div class="gallery" id="gallery"></div>
+<section id="previewCard">
+<div class="line"><h2>Vista previa</h2><div class="actions"><button id="edit">Editar perfil</button> <button id="svg">Guardar SVG</button> <button class="primary" id="png">Guardar PNG</button></div></div>
+<button id="poster" aria-label="Ampliar infografía" aria-haspopup="dialog"></button></section>
+<section id="library"><h2>Infografías de los estudios</h2><p>Muestra completa · Descargar SVG</p><div id="gallery"></div></section>
 </div>
 <footer>Solo respuestas válidas, sin ponderación. En este explorador se ocultan las comparaciones con grupos de menos de 10 respuestas. Las asociaciones entre grupos no predicen conductas individuales. Los cribados no son diagnósticos. La encuesta incluye una pequeña proporción de registros sintéticos.</footer>
 </main>
+<dialog id="zoom" aria-label="Infografía ampliada"><div class="line"><strong>Infografía</strong><button id="zoomClose">Cerrar ✕</button></div><div id="zoomImage"></div></dialog>
 <iframe hidden title="Cajas de botín y apuestas" id="loot"></iframe>
 <p id="loading" role="status">Preparando los datos…</p>
 <script src="panel/encuesta.js"></script><script src="panel/app.js"></script>

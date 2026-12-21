@@ -219,7 +219,7 @@ function render(){
   const result=usable?compare(list,config):null
   $('graphs').hidden=!result
   $('make').disabled=!result
-  $('svg').disabled=$('png').disabled=!result
+  $('poster').disabled=$('svg').disabled=$('png').disabled=!result
   $('question').textContent=usable?vars[y].label+' · '+describe(y,vy):'Elige dos variables distintas'
   $('scope').textContent=result?'Agrupación · '+vars[x].label+' · '+fmt(result.groups[0].n+result.groups[1].n)+' respuestas válidas de '+fmt(list.length):
     'Faltan datos válidos para comparar ambos grupos. Cambia las variables o amplía los filtros.'
@@ -281,7 +281,13 @@ function route(){
   const target=location.hash.slice(1)
   const previous=page
   page=Object.hasOwn(titles,target)?target:'perfiles'
-  $('current').textContent=page==='07'?'Cajas y apuestas':''
+  const analysis=page==='analisis'
+  $('dashboard').classList.toggle('analysis',analysis)
+  $('current').textContent=page==='07'?'Cajas y apuestas':analysis?'Análisis e infografías':''
+  $('heading').hidden=analysis
+  $(analysis?'filters':'heading').append($('reset'))
+  $('builder').open=false
+  document.querySelector('header a').hidden=analysis
   $('title').textContent=titles[page]
   document.title=titles[page]+' · CodeGym'
   document.querySelectorAll('nav a').forEach(a=>{
@@ -303,9 +309,9 @@ function route(){
   $('results').hidden=page==='analisis'
   $('posters').hidden=page!=='analisis'
   if(page!=='analisis' && !editRequested){
-    $('builder').open=false
     choose(page==='06'?1:page==='08'?4:0)
   }
+  if(editRequested)$('builder').open=true
   editRequested=false
   render()
 }
@@ -347,15 +353,20 @@ async function init(){
   $('edit').onclick=()=>{
     editRequested=true
     location.hash='perfiles'
-    $('builder').open=true
   }
+  $('poster').onclick=()=>{
+    $('zoomImage').innerHTML=posterSVG
+    $('zoom').showModal()
+    $('zoomImage').scrollLeft=0
+  }
+  $('zoomClose').onclick=()=>$('zoom').close()
   $('svg').onclick=()=>download('svg')
   $('png').onclick=()=>download('png')
   $('gallery').innerHTML=[
     ['06','resultados/infografias/06.svg','Victimización en ambos ámbitos'],
     ['07','resultados/infografias/07.svg','Gasto y riesgo de juego'],
     ['08','resultados/infografias/08.svg','Educación y primer contacto']
-  ].map(([id,path,label])=>`<a href="${path}" download><img loading="lazy" src="${path}" alt="">↓ ${id} · ${label}</a>`).join('')
+  ].map(([id,path,label])=>`<a href="${path}" download><img loading="lazy" src="${path}" alt=""><span>${id} · ${label}</span><b aria-hidden="true">↓</b></a>`).join('')
   choose(0)
   window.onhashchange=route
   $('loading').hidden=true

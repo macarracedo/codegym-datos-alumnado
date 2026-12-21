@@ -34,15 +34,10 @@ label select,input,#builder select{display:block;width:100%;font-size:15px;font-
 input{cursor:text}
 #size{font-size:15px;padding:8px}
 #size b{display:block;font-size:23px}
-section,.gallery a{background:white;border:1px solid var(--line);border-radius:4px;padding:18px;min-width:0}
-#custom,#study:not(:empty),#graphs,.gallery{margin:12px 0}
+section{background:white;border:1px solid var(--line);border-radius:4px;padding:18px;min-width:0}
+#custom,#study:not(:empty),#graphs{margin:12px 0}
 summary{cursor:pointer;color:var(--blue);font-weight:600;padding:7px 0}
-.pair,.gallery,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
-.gallery img{width:100%;height:190px;object-fit:contain;display:block;margin-bottom:12px}
-.stats{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:15px 0}
-.stat{border-left:4px solid var(--blue);padding-left:12px}
-.stat b{font-size:26px;display:block}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 #scope{margin-top:5px}
 #gap{background:#eef6d6;padding:12px;font-weight:600;margin-top:18px}
 .bar{margin-top:18px}
@@ -56,13 +51,12 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;padding:7px 0}
 .split{display:grid;grid-template-columns:105px 1fr 1fr;gap:12px;border-top:1px solid #e1e6e2;padding:6px 0;font-size:14px;align-items:center}
 .split .track{height:6px}
 .split small{font-size:12px}
-#poster{max-width:980px;margin:12px auto}
 #poster svg{width:100%;height:auto;display:block}
 #study table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}
 #study th,#study td{padding:7px;border-bottom:1px solid var(--line)}
 #study th:first-child,#study td:first-child{text-align:left}
 #study section{overflow:auto}
-@media(max-width:850px){.pair,.gallery{grid-template-columns:1fr}header span{padding-left:8px;font-size:13px}header:has(span:not(:empty)) b{display:none}.filters{display:grid;grid-template-columns:1fr 1fr}.filters label{min-width:0}.split{grid-template-columns:76px 1fr 1fr;gap:6px}.line{gap:7px}.stats{grid-template-columns:1fr 1fr}section{padding:12px}#size{padding:0}header{gap:9px}header b{font-size:18px}}
+@media(max-width:850px){.pair{grid-template-columns:1fr}header span{padding-left:8px;font-size:13px}header:has(span:not(:empty)) b{display:none}.filters{display:grid;grid-template-columns:1fr 1fr}.filters label{min-width:0}.split{grid-template-columns:76px 1fr 1fr;gap:6px}.line{gap:7px}.stats{grid-template-columns:1fr 1fr}section{padding:12px}#size{padding:0}header{gap:9px}header b{font-size:18px}}
 #snapshot{margin-top:20px;overflow:auto}
 #snapshot table{width:100%;border-collapse:collapse;font-size:14px}
 #snapshot th,#snapshot td{text-align:right;border-bottom:1px solid var(--line);padding:5px}
@@ -74,3 +68,63 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;padding:7px 0}
 #breakdown .split small{display:block}
 #question{scroll-margin:20px}
 @media(max-width:500px){#snapshot th,#snapshot td{font-size:13px;padding:3px}#snapshot small{font-size:11px}}
+
+/* El editor reutiliza los filtros del explorador. */
+.editorTitle{display:none}
+.analysis{width:min(96%,1650px);margin:12px auto;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(390px,1fr);grid-template-areas:"filters filters" "preview config" "preview library" "foot foot";gap:14px;grid-template-rows:auto auto 1fr auto}
+.analysis #study{display:none}
+.analysis #posters{display:contents}
+.analysis .filters{grid-area:filters;margin:0;padding:0;background:transparent;gap:14px}
+.analysis .filters label{display:flex;align-items:center;gap:8px;min-width:0}
+.analysis .filters select{margin:0;min-width:0}
+.analysis #size{padding:0;font-size:13px}
+.analysis #size b{display:inline;font-size:15px}
+.analysis section{padding:16px}
+.analysis h2{font-size:19px;letter-spacing:-.3px}
+.analysis h2:before{display:inline-block;background:var(--lime);font-size:13px;font-weight:700;vertical-align:2px;line-height:24px;padding:0 7px;margin-right:8px;border-radius:2px}
+#previewCard{grid-area:preview;align-self:start;position:sticky;top:10px}
+#previewCard h2:before{content:"1"}
+.actions{display:flex;gap:6px;flex-wrap:wrap}
+.actions button{padding:8px 10px}
+#poster{margin-top:14px;border:1px solid var(--line);overflow:auto}
+#poster:not(:has(svg)){padding:30px 16px}
+.analysis #custom{grid-area:config;margin:0}
+.analysis .editorTitle{display:block;margin-bottom:12px}
+.editorTitle:before{content:"2"}
+.analysis #builder summary{padding-bottom:0}
+.analysis #builder[open] summary{margin-bottom:10px}
+.analysis #builder .pair{display:flex;flex-direction:column}
+.analysis #builder .pair>div{min-width:0}
+#library{grid-area:library;align-self:start}
+#library h2:before{content:"3"}
+#library p{margin:4px 0 10px}
+#gallery a{display:grid;grid-template-columns:clamp(72px,6.6vw,112px) 1fr 30px;gap:12px;align-items:center;padding:9px 0;border-top:1px solid var(--line);font-size:15px;color:var(--ink)}
+#gallery a:hover{background:#f1f7e3}
+#gallery b{font-size:21px;text-align:center}
+#gallery img{width:100%;aspect-ratio:1200/716;border:1px solid var(--line)}
+.analysis footer{grid-area:foot;padding:0 0 10px}
+@media(min-width:1001px) and (max-width:1220px){.analysis #size{max-width:135px}.analysis h2{font-size:17px}.actions button{padding:7px}.analysis .filters{gap:9px}}
+@media(max-width:1000px){
+.analysis{grid-template-columns:minmax(0,1fr);grid-template-areas:"filters" "preview" "config" "library" "foot";gap:10px}
+#previewCard{position:static}
+.analysis .filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.analysis .filters label{display:block}
+.analysis #size{grid-column:span 2}
+.analysis section{padding:12px}
+}
+@media(max-width:560px){
+.analysis .filters{grid-template-columns:repeat(2,minmax(0,1fr))}
+.analysis .filters select{padding:7px}
+.analysis #size{grid-column:auto}
+.analysis #reset{grid-column:1/-1;justify-self:start;padding:4px 8px}
+.actions{width:100%}
+.actions button{flex:1;padding:8px 2px;font-size:13px}
+#poster svg{min-width:0}
+#gallery a{font-size:14px}
+}
+#poster{display:block;width:100%;padding:0;cursor:zoom-in;text-align:left;font-weight:400;border-radius:1px}
+#poster:disabled{cursor:default}
+#poster:not(:disabled):hover{outline:2px solid var(--blue)}
+#zoom{width:min(96vw,1350px);max-width:96vw;height:auto;margin:auto;padding:12px;border-radius:3px}
+#zoomImage{overflow:auto;max-height:80dvh;margin-top:8px}
+#zoomImage svg{display:block;width:100%;height:auto;min-width:780px}
