@@ -87,5 +87,6 @@ Desde la raíz del repositorio:
 .venv/bin/python src/clustering_perfiles/clustering_perfiles.py
 ```
 
-Archivo generado en `src/clustering_perfiles/output/`:
+Archivos generados en `src/clustering_perfiles/output/`:
 - [`modelo_clustering.json`](output/modelo_clustering.json): medianas, medias, desviaciones, centroides (*z-score*) y validación externa de los 4 perfiles.
+- [`perfiles_heatmap.png`](output/perfiles_heatmap.png): mapa de calor de los 4 perfiles × 9 dimensiones con los números (*z-score*).

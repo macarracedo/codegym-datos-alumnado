@@ -6,7 +6,7 @@ digitales (comunes a Primaria y Secundaria), sin incluir variables de
 bienestar, salud mental ni sociodemográficas para evitar circularidad.
 
 Implementación de K-Means++ y Silhouette en NumPy puro (sin dependencias
-adicionales a pandas y numpy).
+adicionales a pandas, numpy y matplotlib).
 
 Nota ética: los indicadores externos cruzados son cribados, no diagnósticos;
 los datos carecen de pesos poblacionales y contienen un pequeño porcentaje de
@@ -20,6 +20,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -46,6 +50,18 @@ RRSS_COLS = [
     "SNAPCHAT",
     "OTRAS",
 ]
+
+DIM_LABELS = {
+    "movil_nocturno_clase": "Móvil nocturno\ny en clase",
+    "tiempo_rrss": "Tiempo en\nredes sociales",
+    "num_rrss": "Nº de redes\nsociales",
+    "exposicion_rrss": "Exposición y\npublic. RRSS",
+    "sexting_desconocidos": "Sexting y\ndesconocidos",
+    "pornografia": "Exposición a\npornografía",
+    "videojuegos_intensidad": "Intensidad\nvideojuegos",
+    "videojuegos_gasto": "Gasto en\nvideojuegos",
+    "conflicto_familiar": "Conflicto y\nejemplo fam.",
+}
 
 PERFIL_ORDER = [
     "Uso digital moderado",
@@ -277,7 +293,83 @@ def asignar_perfil(valores_dimensiones: dict, modelo: dict) -> dict:
     }
 
 
+def _configurar_estilo() -> None:
+    plt.rcParams.update(
+        {
+            "font.family": "DejaVu Sans",
+            "axes.edgecolor": "#CCCCCC",
+            "axes.linewidth": 0.8,
+            "figure.facecolor": "white",
+            "axes.facecolor": "white",
+        }
+    )
+
+
+def graficar_heatmap_perfiles(
+    centers: np.ndarray,
+    dim_names: list[str],
+    perfil_names: list[str],
+    counts: list[int],
+    n_total: int,
+    path: Path,
+) -> None:
+    """Genera el mapa de calor de los centroides z-score (4 perfiles × 9 dimensiones)."""
+    fig, ax = plt.subplots(figsize=(13.0, 5.2))
+    vmax = float(np.ceil(np.max(np.abs(centers)) * 2) / 2)
+    im = ax.imshow(centers, cmap="RdBu_r", vmin=-vmax, vmax=vmax, aspect="auto")
+
+    xlabels = [DIM_LABELS[d] for d in dim_names]
+    ylabels = [
+        f"{p}\n(n = {c:,} · {100 * c / n_total:.1f}%)".replace(",", ".")
+        for p, c in zip(perfil_names, counts)
+    ]
+
+    ax.set_xticks(np.arange(len(dim_names)))
+    ax.set_xticklabels(xlabels, fontsize=8.8)
+    ax.set_yticks(np.arange(len(perfil_names)))
+    ax.set_yticklabels(ylabels, fontsize=9.5)
+
+    for i in range(centers.shape[0]):
+        for j in range(centers.shape[1]):
+            val = centers[i, j]
+            text_color = "white" if abs(val) > vmax * 0.55 else "#111111"
+            ax.text(
+                j,
+                i,
+                f"{val:+.2f}",
+                ha="center",
+                va="center",
+                color=text_color,
+                fontsize=9.5,
+                fontweight="bold" if abs(val) >= 0.75 else "normal",
+            )
+
+    cbar = fig.colorbar(im, ax=ax, fraction=0.025, pad=0.02)
+    cbar.set_label("Media estandarizada (z-score respecto al conjunto analizado)", fontsize=9)
+
+    ax.set_title(
+        "Perfiles de hábitos digitales (centroides z-score · K-Means++ con k = 4)",
+        fontsize=13,
+        fontweight="bold",
+        pad=14,
+    )
+    fig.text(
+        0.5,
+        0.015,
+        f"Fuente: microdatos CodeGym (n = {n_total:,}). Solo hábitos digitales (sin bienestar ni sociodemográficas). Cribados, no diagnósticos · Sin pesos · Asociación, no causalidad.".replace(
+            ",", "."
+        ),
+        ha="center",
+        fontsize=8,
+        color="#555555",
+    )
+    fig.tight_layout(rect=[0, 0.05, 1, 0.98])
+    fig.savefig(path, dpi=160)
+    plt.close(fig)
+
+
 def main() -> None:
+    _configurar_estilo()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
 
     df = pd.read_csv(DATA_PATH, sep=";")
@@ -408,6 +500,11 @@ def main() -> None:
     json_path = OUT_DIR / "modelo_clustering.json"
     json_path.write_text(
         json.dumps(modelo, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    # Generar el mapa de calor de los 4 perfiles con sus valores z-score
+    graficar_heatmap_perfiles(
+        centers, dim_names, perfil_names, counts, n_valid, OUT_DIR / "perfiles_heatmap.png"
     )
 
     # Demostración rápida de inferencia para un usuario nuevo
