@@ -84,46 +84,61 @@ dialog::backdrop{background:#09292c70}
 dialog form{padding:22px}
 dialog p{margin:14px 0 20px}
 dialog button{display:block;margin-left:auto;background:#125b53;color:white;padding:7px 18px}
-.overview{display:grid;grid-template-columns:0.72fr 1fr 1.28fr;gap:14px;margin:16px 0}
-.overview h2{font-size:19px;line-height:1.3}
-.overview section{padding:20px}
-.summary{background:#dff1e8;display:flex;flex-direction:column;justify-content:center}
-.big{font-size:clamp(48px,4.6vw,84px);font-weight:750;color:#09685d;line-height:1.2;margin:14px 0}
-.big span{font-size:22px;font-weight:500}
-.area,.relation,.band{display:grid;align-items:center;font-size:15px;gap:12px}
-.area{grid-template-columns:1fr auto;border-top:1px solid #e6eeeb;padding:6px 0}
-.relation{grid-template-columns:minmax(155px,1.3fr) 1fr auto;margin:15px 0}
-.risk{grid-column:1/-1}
-.comparison{display:grid;grid-template-columns:1fr 1.25fr;gap:4%;margin-top:16px}
-.comparison td,.comparison th{font-size:15px;padding:8px 4px;white-space:normal}
-.comparison tbody th{text-align:left}
-.band{grid-template-columns:110px 1fr 60px 100px;margin:11px 0}
-.band .track div{background:#b85125}
-.band b,.band em{text-align:right}
+
 #advanced>summary{background:#163937;color:white;border-radius:10px;padding:13px 18px}
-@media(max-width:1100px){.overview{grid-template-columns:1fr 1fr}.summary{grid-column:1/-1}.comparison{grid-template-columns:1fr;gap:12px}}
-@media(max-width:760px){.overview{grid-template-columns:1fr}.overview section{padding:14px}.band{grid-template-columns:94px 1fr 55px;gap:4px}.band em{grid-column:1/-1;text-align:left}.relation,.band,.comparison td,.comparison th{font-size:13px}}
-#heat{margin-bottom:10px;border-radius:12px;background:white;border:1px solid #d5e0dc}
-#heat summary{padding:12px 18px}
-#heat section{border:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:10px 24px;align-content:start;grid-template-rows:auto auto auto 1fr}
-#heat img{width:100%;grid-column:1;grid-row:1/5}
-#heat section>:not(img){grid-column:2}
 .figures{display:block}
-.figures>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.figures section{margin:0!important}
-@media(max-width:850px){#heat section,.figures>div{display:block}#heat section{padding:10px}#heat h2{margin-bottom:10px}}
+.figures>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}
+.filters,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filters{justify-content:space-between;margin:12px 0}
+.switch{border:0;padding:0;margin:0}
+.switch label{cursor:pointer}
+.switch input{position:absolute;opacity:0;width:1px}
+.switch span{display:inline-block;border:1px solid #aac2b9;border-radius:9px;padding:7px 14px;background:white}
+.switch input:checked+span{background:#09695e;color:white}
+.switch input:focus-visible+span{outline:3px solid orange}
+.liveGrid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin:14px 0}
+.liveGrid section{padding:16px}
+.liveGrid h2{font-size:19px}
+#bands .row{grid-template-columns:105px 1fr 65px 115px;margin:9px 0}
+#bands .track div{background:#bc552e}
+#bands em{text-align:right}
+#compare{overflow:auto}
+#compare th,#compare td{padding:7px 4px;white-space:normal}
+#balance label{display:grid;grid-template-columns:1.25fr 1fr 52px;gap:12px;align-items:center;padding:8px 0;font-size:14px}
+#balance input{accent-color:#08796d}
+#matrix{overflow:auto;margin-top:8px}
+#matrix table{border-spacing:3px;border-collapse:separate}
+#matrix td,#matrix th{padding:5px;text-align:center;white-space:normal}
+#matrix th:first-child{text-align:left}
+#matrix td{font-weight:bold;border:0;border-radius:4px}
+#matrix .custom th{color:#08796d}
+#balance output{color:#08796d}
+#liveStatus{background:#e5f4ed;padding:10px;border-radius:8px}
+@media(max-width:1000px){.liveGrid{grid-template-columns:1fr}}
+@media(max-width:580px){#bands .row{grid-template-columns:90px 1fr 56px;gap:5px}#bands em{grid-column:1/-1;text-align:left}#matrix td,#matrix th{font-size:12px;padding:3px}#balance label{grid-template-columns:1.25fr 1fr 42px;gap:5px}.liveGrid section{padding:10px}}
 </style>
 <main>
-<header><small>CODEGYM &nbsp; / &nbsp; ESTUDIO 07</small>
-<h1>Calidad de vida, cajas de botín y apuestas</h1>
-</header>
-<!--RESUMEN-->
-<details id='heat'><summary>Ver mapa de calor · Correlaciones entre indicadores</summary>
-<section><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l7-8 4 4 7-10 M15 4h6v6"/></svg> Correlaciones entre respuestas</h2>
-<img src="correlaciones.png" alt="Matriz de correlaciones de Spearman entre gasto, apuestas, redes y bienestar">
-<p><b>Gasto en cajas.</b> La asociación con las apuestas en línea (ρ = 0,24) es mayor que con la calidad de vida (ρ = −0,01).</p>
-<p class="note">ρ va de −1 a 1. Cerca de cero hay poca relación monotónica. Las apuestas se ordenan de nunca a más recientes. Redes indica cribado positivo. La raya marca el cruce de una variable consigo misma.</p>
-<p class="note">Cada cruce usa todas sus respuestas válidas, sin ponderar. El número de estudiantes puede variar respecto a los 5.592 de la portada. El tamaño de cada cruce se recoge en spearman.csv.</p></section></details>
+<header><small>CODEGYM · 07</small> <h1>Cajas de botín y riesgo de juego</h1>
+<p>¿Cómo se relaciona el gasto en videojuegos con las apuestas y la calidad de vida?</p></header>
+<div id="livePanel">
+<div class="filters"><fieldset class="switch" aria-label="Filtrar por sexo">
+<label><input name="sex" type="radio" value="0" checked><span>Todos</span></label>
+<label><input name="sex" type="radio" value="1"><span>Hombres</span></label>
+<label><input name="sex" type="radio" value="2"><span>Mujeres</span></label>
+</fieldset><b id="population" aria-live="polite"></b></div>
+<div class="liveGrid">
+<section><h2>Riesgo de juego por gasto en cajas de botín</h2>
+<div id="bands"></div><p class="note">Porcentaje con riesgo bajo o moderado en el cribado PGSI. Los tramos con pocas respuestas son menos precisos.</p></section>
+<section><h2>¿Qué cambia al comprar cajas?</h2>
+<div id="compare"></div><p class="note">Con gasto incluye cualquier importe. La encuesta mide gasto, sin registrar cuántas cajas se abrieron.</p></section>
+<section><h2>Mapa de calor · Correlaciones en directo</h2>
+<div id="matrix"></div>
+<p class="note">ρ de Spearman · <b style="color:#a63d22">−1 inversa</b> · 0 sin tendencia clara · <b style="color:#155a89">+1 directa</b>. Una asociación no demuestra causalidad.</p></section>
+<section><div class="heading"><h2>Define tu calidad de vida</h2><button id="equal">Pesos iguales</button></div>
+<p class="note">Ajusta cuánto cuenta cada área. Los porcentajes suman el 100 % antes del redondeo.</p>
+<div id="balance"></div><p id="liveStatus" aria-live="polite"></p>
+<p class="note">La nota personalizada es una media ponderada de las cinco áreas. La nota original de la encuesta se conserva. El diccionario no detalla sus pesos.</p></section>
+</div></div>
 <details id="advanced"><summary>Explorar otros indicadores, ajustar pesos y exportar gráficas</summary><details class="fold" open><summary>1 · Elegir la comparación</summary><nav><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6m4 0h8M3 18h11m4 0h3M9 3h4v6H9z M14 15h4v6h-4z"/></svg> Relación inicial · preset<select id="preset"></select></label><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg> Comparar por · grupos<select id="group"><option>Gasto en cajas de botín ($)</option><option>Micropagos en videojuegos (€)</option><option>Apertura de cajas gratis</option><option>Cribado de redes positivo (SMD-9)</option><option>Última apuesta en línea</option><option>Última apuesta presencial</option></select></label><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Medir en cada grupo<select id="measure"></select></label></nav></details>
 <details class="fold" open><summary>2 · Ver la gráfica y exportar</summary><section style="margin-top:12px;padding:12px">
 <div class="heading"><h2>Gráfica en directo</h2>
@@ -131,7 +146,7 @@ dialog button{display:block;margin-left:auto;background:#125b53;color:white;padd
 <button id="folder">Elegir carpeta</button> <button id="export">↓ Exportar SVG</button></div></div>
 <div id="status" role="status" class="note"></div>
 <div style="overflow:auto"><div id="preview" style="min-width:720px;max-width:1320px;margin:auto"></div></div>
-<p class="note">La correlación usa las respuestas individuales y el criterio seleccionado. La matriz de correlaciones usa el código original completo. Los pesos solo cambian la serie naranja.</p>
+<p class="note">La correlación usa las respuestas individuales y el criterio seleccionado. La matriz usa las categorías originales y una muestra común. Los pesos solo cambian la serie naranja.</p>
 </section></details>
 <details class="fold" open><summary>3 · Mayores diferencias</summary><p id="target"></p>
 <div id="ranking" aria-live="polite"></div>
@@ -153,7 +168,7 @@ dialog button{display:block;margin-left:auto;background:#125b53;color:white;padd
 <div id="observed"></div>
 <p id="reading" aria-live="polite"></p>
 </section></div></details>
-<details class="fold"><summary>6 · Gráficas de gasto y bienestar</summary><div class="figures">
+<details class="fold"><summary>6 · Gráficas fijas de la muestra completa</summary><div class="figures">
 <div><section><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Gasto y riesgo bajo o superior</h2>
 <img src="gasto_y_juego_problematico.png" alt="Con algún riesgo en PGSI, del 4,9 % sin gasto al 37,5 % en el tramo superior de cajas">
 <p class="note">5.592 respuestas válidas en cada cruce. Solo 72 en el tramo superior de cajas.</p></section>
@@ -165,7 +180,8 @@ dialog button{display:block;margin-left:auto;background:#125b53;color:white;padd
 <p>Las cajas de botín son recompensas aleatorias en videojuegos. Las apuestas se refieren a dinero apostado en persona o en línea. Las modalidades pueden coincidir. La conexión social se explora mediante apoyo social, vida familiar y entorno escolar. El SMD-9 es un cribado de uso problemático de redes, no una medida de tiempo en redes.</p>Fuente · Encuesta CodeGym, microdatos anonimizados con una pequeña parte sintética.</footer></details>
 </details></main><dialog id="helpDialog" aria-labelledby="helpTitle" aria-describedby="helpText"><form method="dialog"><h2 id="helpTitle"></h2><p id="helpText"></p><button autofocus>Cerrar</button></form></dialog>
 <script>
-const {indicators,data,correlations,contrasts}=/*DATOS*/
+const {indicators,live,cohorts}=/*DATOS*/
+let {data,correlations,contrasts}=cohorts[0]
 const el=id=>document.getElementById(id)
 const fmt=(x,d=0)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true})
 // Cada preset elige agrupación, indicador visible y multiplicadores iniciales.
@@ -263,7 +279,8 @@ function applyPreset(){
 }
 preset.onchange=applyPreset
 el('reset').onclick=applyPreset
-document.addEventListener('input',event=>{if(event.target!==preset)render()})
+document.addEventListener('input',event=>{if(event.target!==preset && !event.target.closest('#livePanel'))render()})
 applyPreset()
+/*LIVE*/
 </script>
 </html>

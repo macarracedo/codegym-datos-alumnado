@@ -44,6 +44,7 @@ function drawChart(k,j,labels,values,scores,weights,grouping,metric){
     `<text x="${x}" y="${y}" fill="${color}" font-size="${size}" text-anchor="${anchor}">${t}</text>`
   let svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 310" width="100%" font-family="system-ui,sans-serif" role="img" aria-label="Resultados observados e índice por grupo"><rect width="1100" height="310" fill="white"/>'
   svg+=text(15,24,grouping+' → '+metric,blue,18,'start')
+  svg+=text(1080,50,document.querySelector('input[name=sex]:checked + span').textContent,blue,15,'end')
   svg+=text(1080,24,'ρ = '+(rho===null?'—':fmt(rho,3))+'   ·   n = '+fmt(n),blue,18,'end')
   svg+=text(15,50,percent?'● Observado (%)':'● Media observada (0–10)',blue,15,'start')
   svg+=text(290,50,scores.length?'● Índice exploratorio (0–100)':'Índice desactivado',orange,15,'start')
@@ -206,11 +207,3 @@ document.querySelectorAll('.fold > summary').forEach((summary,i)=>addHelp(summar
 helpDialog.onclick=event=>{
   if(event.target===helpDialog)helpDialog.close()
 }
-const overviewHelp=[
-  'Incluimos alumnado de ESO, Bachillerato y FP con respuestas válidas en gasto, cribado de juego y bienestar. La calidad de vida ya viene calculada en el fichero.',
-  'Cada cifra es la media de un área en la misma muestra. La media simple de las cinco áreas no reproduce la nota original.',
-  'La correlación de Spearman va de −1 a 1. Un valor de 0,83 indica una asociación positiva fuerte. No significa que esa dimensión aporte el 83 % de la nota.',
-  'Con gasto agrupa todos los importes superiores a cero. Las barras muestran el porcentaje con riesgo bajo o moderado dentro de cada tramo. La encuesta mide gasto, sin registrar la frecuencia de apertura.'
-]
-document.querySelectorAll('.overview h2').forEach((heading,i)=>addHelp(heading,overviewHelp[i]))
-addHelp(document.querySelector('#heat summary'),'Busca una variable en la columna y otra en la fila. El azul indica que ambas tienden a aumentar juntas. El rojo indica que una tiende a disminuir cuando la otra aumenta. Cerca de cero la relación es débil. La matriz usa las categorías originales de la encuesta.')

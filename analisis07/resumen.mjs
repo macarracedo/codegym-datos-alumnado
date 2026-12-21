@@ -1,63 +1,68 @@
-// La portada mantiene la misma muestra para calidad de vida y riesgo de juego.
-export function overview(sample, indicators, spearman) {
-  const pos = name => indicators.findIndex(([key]) => key === name)
-  const quality = pos('CALIDAD_VIDA')
-  const spend = indicators.length // primer código de agrupación: GASTO_LOOTBOX
-  const risk = indicators.flatMap(([key], i) => key === 'JUEGO_PROBLEMÁTICO' ? [i] : [])
-  const dimensions = [
-    ['BIENESTAR_PSICOLÓGICO','Cómo se siente'],
-    ['VIDA_FAMILIAR','Relación con la familia'],
-    ['ENTORNO_ESCOLAR','Experiencia en el centro'],
-    ['BIENESTAR_FÍSICO','Energía y actividad'],
-    ['APOYO_SOCIAL','Apoyo de amistades']
-  ]
-  const fields = [quality, spend, ...risk, ...dimensions.map(([key]) => pos(key))]
-  const rows = sample.filter(row => fields.every(i => row[i] != null))
-  const fmt = (n,d=0) => n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true})
-  const mean = (subset,i) => fmt(subset.reduce((s,row)=>s+row[i],0)/subset.length,2)
-  const areas = dimensions.map(([key,hint]) => {
-    const i = pos(key)
-    return {name:indicators[i][1],hint,score:mean(rows,i),
-      rho:spearman(rows.map(row=>[row[quality],row[i]]))}
-  }).sort((a,b)=>b.rho-a.rho)
-  const summarize = subset => {
-    const cases = subset.filter(row=>risk.some(i=>row[i])).length
-    return {n:subset.length,score:mean(subset,quality),cases,rate:100*cases/subset.length}
-  }
-  const none = summarize(rows.filter(row=>row[spend]===0))
-  const paid = summarize(rows.filter(row=>row[spend]>0))
-  const levels = ['Sin gasto','Menos de 10 $','11 a 30 $','31 a 50 $','Más de 50 $']
-  const bands = levels.map((label,i)=>({label,...summarize(rows.filter(row=>row[spend]===i))}))
-  return `<div class="overview">
-    <section class="summary">
-      <h2>Calidad de vida media</h2>
-      <div class="big">${mean(rows,quality)} <span>/ 10</span></div>
-      <p>Nota original de la encuesta · ${fmt(rows.length)} estudiantes</p>
-      <p class="note">Una puntuación más alta indica mejor calidad de vida. Los ajustes del panel avanzado no cambian esta nota.</p>
-    </section>
-    <section>
-      <h2>1 · ¿Qué áreas se evalúan?</h2>
-      <p class="note">Cinco áreas de KIDSCREEN-27 · Medias sobre 10</p>
-      ${areas.map(a=>`<div class="area"><div>${a.name}<em>${a.hint}</em></div><b>${a.score}</b></div>`).join('')}
-    </section>
-    <section>
-      <h2>2 · ¿Qué áreas se relacionan más con la nota?</h2>
-      ${areas.map(a=>`<div class="relation"><span>${a.name}</span><div class="track"><div style="width:${100*a.rho}%"></div></div><b>${fmt(a.rho,2)}</b></div>`).join('')}
-      <p class="note">Cuanto más cerca de 1, más tienden a subir juntas ambas notas. El diccionario no especifica cuánto pesa cada área en la nota final.</p>
-    </section>
-    <section class="risk">
-      <h2>3 · ¿Qué cambia al gastar en cajas de botín?</h2>
-      <div class="comparison"><div>
-        <table><thead><tr><th>Indicador</th><th>Sin gasto</th><th>Con gasto</th></tr></thead>
-        <tbody><tr><th>Estudiantes</th><td>${fmt(none.n)}</td><td>${fmt(paid.n)}</td></tr>
-        <tr><th>Calidad de vida / 10</th><td>${none.score}</td><td>${paid.score}</td></tr>
-        <tr><th>Riesgo de juego</th><td>${fmt(none.rate,1)} %</td><td>${fmt(paid.rate,1)} %</td></tr></tbody></table>
-        <p><b>La calidad de vida media es similar.</b> El riesgo de juego aparece con más frecuencia entre quienes gastan.</p>
-      </div><div>
-        <b>Riesgo bajo o moderado según el gasto</b>
-        ${bands.map(b=>`<div class="band"><span>${b.label}</span><div class="track"><div style="width:${b.rate}%"></div></div><b>${fmt(b.rate,1)} %</b><em>${fmt(b.cases)} de ${fmt(b.n)}</em></div>`).join('')}
-      </div></div>
-      <p class="note">El cribado de juego (PGSI) detecta señales de riesgo. No es un diagnóstico. Solo ${bands.at(-1).n} estudiantes declararon gastar más de 50 $. La comparación no demuestra que gastar cause el riesgo.</p>
-    </section>
-  </div>`
+// El generador inserta este módulo en el HTML junto con la función ranks.
+const areas=['Bienestar psicológico','Vida familiar','Entorno escolar','Bienestar físico','Apoyo social']
+const headings=['Gasto en cajas','Cajas gratis','Micropagos','Riesgo PGSI']
+const measures=['Riesgo PGSI','Apuestas en línea','Apuestas presenciales','Calidad original',...areas,'Calidad personalizada']
+const amounts=['Sin gasto','Menos de 10 $','11 a 30 $','31 a 50 $','Más de 50 $']
+const help=[
+  'Cada barra divide los casos de riesgo bajo o moderado entre todas las respuestas del tramo. No hubo casos en la categoría superior del PGSI. Es un cribado, no un diagnóstico.',
+  'La portada usa las mismas personas en todas sus comparaciones. Todos incluye también las respuestas sin sexo declarado. Los análisis avanzados usan los pares válidos de cada cruce.',
+  'Cada celda compara la fila con la columna. El gasto se ordena por tramos, las apuestas por lo recientes que son y las cajas gratis por apertura sí o no. El PGSI usa todos los niveles. La última fila cambia con tus pesos. La raya indica una comparación consigo misma o sin variación.',
+  'Cada estudiante recibe una media de sus cinco notas multiplicadas por los pesos y divididas por la suma de pesos. Con un único peso activo, tu nota coincide con esa dimensión. La correlación se recalcula con los rangos de las nuevas notas.'
+]
+document.querySelectorAll('#livePanel h2').forEach((h,i)=>addHelp(h,help[i]))
+el('balance').innerHTML=areas.map(name=>`<label>${name}<input type="range" min="0" max="10" value="5"><output></output></label>`).join('')
+const controls=[...el('balance').querySelectorAll('input')]
+let records, fixedRanks, spendingGroups
+function unitRanks(values){
+  const r=ranks(values)
+  const norm=Math.sqrt(r.reduce((s,v)=>s+v*v,0))
+  return norm?r.map(v=>v/norm):null
 }
+function heatCell(x,y){
+  if(!x||!y||x===y)return '<td>—</td>'
+  const rho=x.reduce((s,v,i)=>s+v*y[i],0)
+  const alpha=Math.min(1,Math.abs(rho)*1.6)
+  const color=rho<0?'171,57,24':'16,82,137'
+  return `<td style="background:rgba(${color},${alpha});color:${alpha>.64?'white':'#152f38'}">${rho>.005?'+':''}${fmt(Math.abs(rho)<.005?0:rho,2)}</td>`
+}
+function updateScores(){
+  const weights=controls.map(c=>Number(c.value))
+  const total=weights.reduce((a,b)=>a+b)
+  controls.forEach((c,i)=>c.nextElementSibling.textContent=total?fmt(weights[i]*100/total)+' %':'—')
+  // Las cinco notas tienen como máximo tres decimales. Sumar en milésimas conserva empates.
+  const scores=total?records.map(row=>weights.reduce((s,w,i)=>s+w*Math.round(row[8+i]*1000),0)/(1000*total)):null
+  const custom=scores?unitRanks(scores):null
+  const all=[...fixedRanks,custom]
+  el('matrix').innerHTML='<table><thead><tr><th>Indicador</th>'+headings.map(h=>'<th>'+h+'</th>').join('')+
+    '</tr></thead><tbody>'+measures.map((label,i)=>
+      '<tr class="'+(i===measures.length-1?'custom':'')+'"><th scope="row">'+label+'</th>'+
+      fixedRanks.slice(0,4).map(x=>heatCell(x,all[i+3])).join('')+'</tr>').join('')+'</tbody></table>'
+  const mean=(indices,get)=>fmt(indices.reduce((s,i)=>s+get(i),0)/indices.length,2)
+  const row=(label,get)=>'<tr><th>'+label+'</th>'+spendingGroups.map(g=>'<td>'+get(g)+'</td>').join('')+'</tr>'
+  el('compare').innerHTML='<table><thead><tr><th>Indicador</th><th>Sin gasto</th><th>Con gasto</th></tr></thead><tbody>'+
+    row('Estudiantes',g=>fmt(g.length))+row('Riesgo PGSI',g=>fmt(100*g.filter(i=>records[i][4]>0).length/g.length,1)+' %')+
+    row('Calidad original',g=>mean(g,i=>records[i][7]))+row('Calidad personalizada',g=>scores?mean(g,i=>scores[i]):'—')+'</tbody></table>'
+  el('liveStatus').textContent=scores?'Personalizada · '+fmt(scores.reduce((a,b)=>a+b)/scores.length,2)+' / 10   ·   Original · '+
+    fmt(records.reduce((s,r)=>s+r[7],0)/records.length,2)+' / 10':'Activa al menos un área para calcular tu nota.'
+}
+function selectCohort(){
+  const choice=Number(document.querySelector('input[name=sex]:checked').value)
+  records=live.filter(r=>!choice||r[0]===choice-1)
+  fixedRanks=records[0].slice(1).map((_,i)=>unitRanks(records.map(r=>r[i+1])))
+  spendingGroups=[[],[]]
+  records.forEach((r,i)=>spendingGroups[Number(r[1]>0)].push(i))
+  el('population').textContent=fmt(records.length)+' estudiantes · '+['Todos ('+fmt(live.filter(r=>r[0]===null).length)+' sin sexo declarado)','Hombres','Mujeres'][choice]
+  el('bands').innerHTML=amounts.map((label,i)=>{
+    const subset=records.filter(r=>r[1]===i)
+    const cases=subset.filter(r=>r[4]>0).length
+    const rate=100*cases/subset.length
+    return `<div class="row"><span>${label}</span><div class="track"><div style="width:${rate}%"></div></div><b>${fmt(rate,1)} %</b><em>${fmt(cases)} de ${fmt(subset.length)}</em></div>`
+  }).join('')
+  ;({data,correlations,contrasts}=cohorts[choice])
+  updateScores()
+  render()
+}
+el('balance').oninput=updateScores
+el('equal').onclick=()=>{controls.forEach(c=>c.value=5);updateScores()}
+document.querySelectorAll('input[name=sex]').forEach(r=>r.onchange=selectCohort)
+selectCohort()
