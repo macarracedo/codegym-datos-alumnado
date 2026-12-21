@@ -58,11 +58,11 @@ function drawPoster(result,[x,vx,y,vy]){
   const cols=result.multiple&&result.groups.length>1?2:1
   const heightPerGroup=66+70*result.groups[0].series.length
   const showStack=!result.mean&&(result.distribution||result.multiple||result.groups[0].series.length===1)
-  const stackBlockHeight=showStack?56+result.groups.length*48:0
-  const stackTop=258+heightPerGroup*Math.ceil(result.groups.length/cols)
+  const stackBlockHeight=showStack?74+result.groups.length*48:0
+  const stackTop=258+heightPerGroup*Math.ceil(result.groups.length/cols)+18
   const bottom=stackTop+stackBlockHeight
   const height=bottom+166
-  const stackSVG=showStack?svgText('Vista proporcional · suma 100 % por grupo',44,stackTop+28,22,'#202523',700)+result.groups.map((g,i)=>{
+  const stackSVG=showStack?`<line x1="44" y1="${stackTop-6}" x2="1156" y2="${stackTop-6}" stroke="#d5dbd7" stroke-width="1"/>`+svgText('Vista proporcional · suma 100 % por grupo',44,stackTop+28,22,'#202523',700)+result.groups.map((g,i)=>{
     const yRow=stackTop+46+i*48
     const left=44,width=1112
     const items=result.multiple||result.distribution?g.series:[g.series[0],{label:'Resto',sum:Math.max(0,g.n-g.series[0].sum),width:Math.max(0,100-g.series[0].width)}]
@@ -70,7 +70,7 @@ function drawPoster(result,[x,vx,y,vy]){
     let cursor=left
     const rects=items.map((it,k)=>{
       const w=width*(it.sum/total)
-      const fill=k===1&&!result.multiple&&!result.distribution?'#d5dbd7':color(k)
+      const fill=k===1&&!result.multiple&&!result.distribution?'#d5dbd7':color(result.multiple||result.distribution?k:i)
       const rect=`<rect x="${cursor.toFixed(2)}" y="${yRow+18}" width="${w.toFixed(2)}" height="20" fill="${fill}"/>`
       cursor+=w
       return rect

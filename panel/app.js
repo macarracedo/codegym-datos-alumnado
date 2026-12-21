@@ -322,7 +322,7 @@ function render(){
     return '<div class="bar"><b>'+escapeText(g.label)+'</b>'+stack+items+'</div>'
   }).join('')
   if(!result.mean && !result.distribution){
-    const extra=result.groups.map(g=>{
+    const extra=result.groups.map((g,i)=>{
       if(result.multiple){
         const total=g.series.reduce((s,item)=>s+item.sum,0)
         const segs=total?g.series.map((item,k)=>{
@@ -335,10 +335,11 @@ function render(){
       const item=g.series[0]
       const pct=Math.max(0,Math.min(100,item.width))
       const rest=100-pct
+      const shade=color(i)
       return '<div class="bar"><b>'+escapeText(g.label)+'</b><div class="stack" aria-hidden="true">'+
-        '<i title="Cumple: '+fmt(pct,1)+' %" style="width:'+pct.toFixed(2)+'%;background:'+color(0)+'"></i>'+
+        '<i title="Cumple: '+fmt(pct,1)+' %" style="width:'+pct.toFixed(2)+'%;background:'+shade+'"></i>'+
         '<i title="Resto: '+fmt(rest,1)+' %" style="width:'+rest.toFixed(2)+'%;background:#d5dbd7"></i></div>'+
-        '<small><b class="swatch" style="background:'+color(0)+'"></b>'+escapeText(item.label)+' · '+fmt(pct,1)+' % &nbsp; <b class="swatch" style="background:#d5dbd7"></b>Resto · '+fmt(rest,1)+' %</small></div>'
+        '<small><b class="swatch" style="background:'+shade+'"></b>'+escapeText(item.label)+' · '+fmt(pct,1)+' % &nbsp; <b class="swatch" style="background:#d5dbd7"></b>Resto · '+fmt(rest,1)+' %</small></div>'
     }).join('')
     $('comparison').innerHTML+='<div class="extraStack"><h3>Vista proporcional (suma 100 % por grupo)</h3><p class="hint">Cada barra escala al 100 % para facilitar la comparación visual entre grupos.</p>'+extra+'</div>'
   }
