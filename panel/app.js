@@ -11,18 +11,16 @@ dictionary.forEach(([key,block,label,values],i)=>{
   }))
   vars[key]={key,block,label,options,i}
 })
-const presets=[
-  ['Agresión escolar y apuestas en línea','AGRESIÓN_BULLYING',1,'JUEGO_ONLINE',3],
-  ['06 · Victimización escolar y ciberacoso','VICTIMIZACIÓN_BULLYING',1,'VICTIMIZACIÓN_CYBERBULLYING',1],
-  ['06 · Victimización escolar y calidad de vida','VICTIMIZACIÓN_BULLYING',1,'CALIDAD_VIDA','mean'],
-  ['07 · Gasto en cajas y riesgo de juego','GASTO_LOOTBOX','positive','JUEGO_PROBLEMÁTICO','positive'],
-  ['08 · Educación en el centro y edad del primer contacto','EDU_SEXUAL_01',1,'PORNO_02','mean'],
-  ['08 · Educación en el centro y demanda de formación','EDU_SEXUAL_01',1,'EDU_SEXUAL_02',1]
-]
+// Dos indicadores binarios completos. 1 = presencial, 2 = en línea, 3 = ambos.
+vars.SOLAPAMIENTO={key:'SOLAPAMIENTO',block:'Violencia y acoso',label:'Victimización semanal por ámbito',
+  options:{0:'Ningún ámbito',1:'Solo presencial',2:'Solo en línea',3:'Ambos ámbitos'}}
 const titles={perfiles:'Explorador de perfiles','06':'Acoso escolar y ciberacoso','07':'Cajas de botín y apuestas','08':'Educación afectivo-sexual y pornografía',analisis:'Análisis e infografías'}
 const filters={sex:'SEXO',course:'CURSO',age:'EDAD'}
 const normal=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
-const value=(row,key)=>row[vars[key].i]
+function value(row,key){
+  if(key==='SOLAPAMIENTO')return row[vars.VICTIMIZACIÓN_BULLYING.i]+2*row[vars.VICTIMIZACIÓN_CYBERBULLYING.i]
+  return row[vars[key].i]
+}
 const valid=(v,key)=>Number.isFinite(v)&&vars[key].options?.[v]!=='No aplica'
 let rows,page,posterSVG
 let editRequested=false
@@ -31,7 +29,7 @@ window.addEventListener('message',event=>{
   if(event.source===$('loot').contentWindow&&event.data?.type==='cg07-filter'
     &&['','0','1'].includes(event.data.sex))lootSex=event.data.sex
 })
-const selection=()=>[$('x').value,$('vx').value,$('y').value,$('vy').value]
+const selection=()=>[$('x').value,criterion('x'),$('y').value,criterion('y')]
 function fill(node,items){
   node.replaceChildren(...items.map(([id,label])=>new Option(label,id)))
 }
@@ -43,7 +41,7 @@ function choices(key){
 function rules(axis){
   const key=$(axis).value
   const out=$('v'+axis)
-  if(!key){out.replaceChildren();return}
+  if(!key){out.replaceChildren();configureCategories(axis);return}
   let items=choices(key)
   if(!vars[key].options){
     items=items.map(([n,label])=>[n,key==='EDAD'&&n===17?label:'≥ '+label])
@@ -51,9 +49,12 @@ function rules(axis){
   }else if(['GASTO_LOOTBOX','MICROPAGOS','JUEGO_PROBLEMÁTICO','JUEGO_ONLINE','JUEGO_PRESENCIAL'].includes(key)){
     items.unshift(['positive',key==='JUEGO_PROBLEMÁTICO'?'Algún riesgo':key.startsWith('JUEGO')?'Alguna vez':'Con gasto'])
   }
-  fill(out,items)
+  if(axis==='x')$('xRule').textContent=!vars[key].options?'Umbral para dividir los grupos':items.length===2?'Primer grupo · se compara con el otro':'Grupos que se muestran por separado'
+  else $('yRule').textContent=vars[key].options?'Respuestas que se cuentan en cada grupo':'Media o porcentaje por encima de un umbral'
+  fill(out,items.map(([id,label])=>[id,answerLabel(key,id,label)]))
   if(!vars[key].options && axis==='x')out.selectedIndex=Math.floor(items.length/2)
   if(vars[key].options && items.length===2 && items[0][0]==='0')out.selectedIndex=1
+  configureCategories(axis)
 }
 function search(axis,query=''){
   const node=$(axis)
@@ -67,7 +68,7 @@ function search(axis,query=''){
       blocks.set(v.block,opt)
       node.append(opt)
     }
-    blocks.get(v.block).append(new Option(v.label+' · '+v.key,v.key))
+    blocks.get(v.block).append(new Option(v.label,v.key))
   }
   rules(axis)
 }
@@ -79,6 +80,7 @@ function choose(index){
     $(axis).value=key
     rules(axis)
     $('v'+axis).value=criterion
+    configureCategories(axis,criterion)
   }
   $('preset').value=index
 }
@@ -91,68 +93,82 @@ function meanUnit(key){
   return key==='HORAS_SEMANALES_VIDEOJUEGOS'?'horas':'puntos'
 }
 function describe(key,rule){
+  if(rule.includes('|'))return 'Distribución por respuesta'
   if(rule==='positive')return key==='JUEGO_PROBLEMÁTICO'?'Algún riesgo':key.startsWith('JUEGO')?'Alguna vez':'Con gasto'
   if(rule==='mean')return 'Media ('+meanUnit(key)+')'
   if(key==='EDAD'&&rule==='17')return '17 o más'
-  return vars[key].options?.[rule]??'≥ '+fmt(Number(rule),Number.isInteger(+rule)?0:3)
+  return vars[key].options?answerLabel(key,rule,vars[key].options[rule]):'≥ '+fmt(Number(rule),Number.isInteger(+rule)?0:3)
 }
 function describeOther(key,rule){
   if(rule==='positive')return key==='JUEGO_PROBLEMÁTICO'?'Sin riesgo':key.startsWith('JUEGO')?'Nunca':'Sin gasto'
   if(key==='EDAD'&&rule==='17')return 'Menos de 17'
   if(!vars[key].options)return describe(key,rule).replace('≥','<')
-  const rest=choices(key).filter(([id])=>id!==rule)
-  return rest.length===1?rest[0][1]:'Resto de respuestas'
+  const rest=choices(key).filter(([id])=>!rule.split('|').includes(id))
+  return rest.length===1?answerLabel(key,...rest[0]):'Resto de respuestas'
 }
-const groupNames={
-  AGRESIÓN_BULLYING:['Sin agresión semanal','Con agresión semanal'],
-  VICTIMIZACIÓN_BULLYING:['Sin victimización semanal','Con victimización semanal'],
-  EDU_SEXUAL_01:['Sin formación en el centro','Con formación en el centro']
-}
-function compare(list,config){
-  const [x,vx,y,vy]=config
+// Las categorías seleccionadas en X son grupos distintos. En Y comparten denominador.
+function compare(list,[x,vx,y,vy]){
   const mean=vy==='mean'
-  const groups=[{label:describe(x,vx),n:0,sum:0},{label:describeOther(x,vx),n:0,sum:0}]
-  if(groupNames[x]){
-    groups[0].label=groupNames[x][+vx]
-    groups[1].label=groupNames[x][1-vx]
-  }
+  const outcomes=vy.split('|')
+  const separate=vx.startsWith('set:')
+  const codes=separate?vx.slice(4).split('|'):null
+  const labels=separate?codes.map(code=>describe(x,code)):
+    [describe(x,vx),describeOther(x,vx)]
+  const groups=labels.map(label=>({label,n:0,series:outcomes.map(rule=>({label:describe(y,rule),sum:0}))}))
   for(const row of list){
     const a=value(row,x),b=value(row,y)
     if(!valid(a,x)||!valid(b,y))continue
     if(y==='PORNO_02' && value(row,'PORNO_01')!==1)continue
-    const g=groups[matches(a,x,vx)?0:1]
-    g.n++
-    g.sum+=mean?b:Number(matches(b,y,vy))
+    const index=separate?codes.indexOf(String(a)):Number(!matches(a,x,vx))
+    if(index<0)continue
+    const group=groups[index]
+    group.n++
+    outcomes.forEach((rule,i)=>group.series[i].sum+=mean?b:Number(matches(b,y,rule)))
   }
-  if(groups.some(g=>g.n<minimum))return null
-  const max=mean?vars[y].levels.at(-1):100
-  for(const g of groups){
-    g.score=g.sum/g.n*(mean?1:100)
-    g.width=100*g.score/max
-    g.text=fmt(g.score,mean?2:1)+(mean?'':' %')
-    g.base=mean?'n = '+fmt(g.n):fmt(g.sum)+' de '+fmt(g.n)
+  if(!separate&&groups.some(g=>g.n<minimum))return null
+  const visible=groups.filter(g=>g.n>=minimum)
+  if(!visible.length)return null
+  for(const g of visible){
+    for(const item of g.series){
+      item.score=item.sum/g.n*(mean?1:100)
+      item.width=mean?100*item.score/vars[y].levels.at(-1):item.score
+      item.text=fmt(item.score,mean?2:1)+(mean?'':' %')
+      item.base=mean?'n = '+fmt(g.n):fmt(item.sum)+' de '+fmt(g.n)
+    }
+    const {score,width,text,base}=g.series[0]
+    Object.assign(g,{score,width,text,base})
   }
-  const diff=groups[0].score-groups[1].score
-  const unit=mean?meanUnit(y):'puntos porcentuales'
-  const gap=diff!==0&&Math.abs(diff)<0.01?'menos de 0,01 '+unit:
-    (diff>0?'+':'')+fmt(diff,2)+' '+unit
-  return {groups,gap,mean}
+  const multiple=outcomes.length>1
+  const total=visible.reduce((n,g)=>n+g.n,0)
+  const omitted=groups.length-visible.length
+  let gap=''
+  if(!multiple&&visible.length===2){
+    const diff=visible[0].score-visible[1].score
+    const unit=mean?meanUnit(y):'puntos porcentuales'
+    gap=diff!==0&&Math.abs(diff)<0.01?'menos de 0,01 '+unit:(diff>0?'+':'')+fmt(diff,2)+' '+unit
+  }
+  const summary=gap?'Primer grupo − segundo grupo · '+gap:fmt(total)+' respuestas válidas'+
+    (multiple?' · Porcentajes dentro de cada grupo':'')
+  return {groups:visible,mean,multiple,total,gap,summary,omitted}
 }
-function population(){
-  return rows.filter(r=>Object.entries(filters).every(([id,key])=>$(id).value===''||value(r,key)===+$(id).value))
-}
-function filterTitle(){
-  return Object.keys(filters).filter(id=>$(id).value!=='').map(id=>(id==='age'?'Edad · ':'')+$(id).selectedOptions[0].text).join(' · ')||'Sin filtros demográficos'
-}
+const palette=['#17677a','#ae461e','#7551a0','#397537','#854463','#62572e']
+const color=i=>palette[i%palette.length]
 function breakdown(list,config,result){
   const axis=$('axis').value
   const bars=choices(axis).map(([code,label])=>{
     const pair=compare(list.filter(r=>value(r,axis)===+code),config)
     if(!pair)return ''
-    return '<div class="split"><b>'+escapeText(label)+'</b>'+pair.groups.map((g,i)=>
-      `<div class="${i?'ref':''}"><b>${g.text}</b> <small>${g.base}</small><div class="track"><i style="width:${g.width}%"></i></div></div>`).join('')+'</div>'
+    const cells=result.groups.map((group,i)=>{
+      const g=pair.groups.find(item=>item.label===group.label)
+      if(!g)return '<td>—</td>'
+      return '<td>'+g.series.map((item,k)=>
+        `<div>${result.multiple?escapeText(item.label)+' · ':''}<b>${item.text}</b> <small>${item.base}</small><div class="track"><i style="width:${item.width}%;background:${color(result.multiple?k:i)}"></i></div></div>`).join('')+'</td>'
+    }).join('')
+    return '<tr><th>'+escapeText(label)+'</th>'+cells+'</tr>'
   }).join('')
-  $('breakdown').innerHTML=bars?'<div class="legend">'+result.groups.map(g=>'<span>'+escapeText(g.label)+'</span>').join('')+'</div>'+bars:'<p>Sin pares suficientes. Prueba otro desglose o amplía los filtros.</p>'
+  $('breakdown').innerHTML=bars?'<table><thead><tr><th>'+escapeText($('axis').selectedOptions[0].text)+'</th>'+
+    result.groups.map(g=>'<th>'+escapeText(g.label)+'</th>').join('')+'</tr></thead><tbody>'+bars+'</tbody></table>':
+    '<p>Sin grupos suficientes. Prueba otro desglose o amplía los filtros.</p>'
 }
 function study(list){
   if(page!=='06'&&page!=='08')return ''
@@ -172,11 +188,11 @@ function study(list){
     return `<tr><th>${name}</th><td>${fmt(g.length)}</td><td>${fmt(100*g.length/total,1)} %</td><td>${fmt(avg,2)}</td></tr>`
   }).join('')
   const note=bullying?'Los dos indicadores recogen victimización semanal. La calidad de vida se mide de 0 a 10.':'Solo alumnado que declaró haber visto pornografía e indicó la edad de primer contacto. La formación corresponde al curso anterior y puede ser posterior al primer contacto.'
-  const link=bullying?'resultados/06_acoso/index.html':'resultados/08_educacion/informe.md'
+  const link=bullying?'resultados/06_acoso/index.html':'resultados/08_educacion/index.html'
   return `<section><div class="line"><h2>${title}</h2><a href="${link}" target="_blank" rel="noopener">Informe completo ↗</a></div>
     <table><thead><tr><th>Grupo</th><th>Respuestas</th><th>Distribución</th><th>${bullying?'Calidad de vida':'Edad media (años)'}</th></tr></thead><tbody>${body}</tbody></table><p>${note}</p></section>`
 }
-function snapshot(list,[x,vx,y,vy]){
+function snapshot(list,[x,vx,y,vy],groups){
   const metrics=[
     ['CALIDAD_VIDA','mean','Calidad encuesta / 10'],
     ['VIDA_FAMILIAR','mean','Vida familiar / 10'],
@@ -192,10 +208,13 @@ function snapshot(list,[x,vx,y,vy]){
     if(key===x||key===y&&rule===vy)continue
     const result=compare(list,[x,vx,key,rule])
     if(!result)continue
-    const cells=result.groups.map(g=>'<td>'+g.text+'<small>'+g.base+'</small></td>').join('')
+    const cells=groups.map(({label})=>{
+      const g=result.groups.find(item=>item.label===label)
+      return g?'<td>'+g.text+'<small>'+g.base+'</small></td>':'<td>—</td>'
+    }).join('')
     items.push('<tr><th><button data-key="'+key+'" data-rule="'+rule+'">'+label+'</button></th>'+cells+'</tr>')
   }
-  return items.length?'<h3>Otros indicadores del perfil</h3><table><thead><tr><th>Ver desglose ↓</th><th>Grupo</th><th>Referencia</th></tr></thead><tbody>'+items.join('')+'</tbody></table>':''
+  return items.length?'<h3>Otros indicadores del perfil</h3><table><thead><tr><th>Ver desglose ↓</th>'+groups.map(g=>'<th>'+escapeText(g.label)+'</th>').join('')+'</tr></thead><tbody>'+items.join('')+'</tbody></table>':''
 }
 $('snapshot').onclick=e=>{
   const button=e.target.closest('button')
@@ -205,6 +224,7 @@ $('snapshot').onclick=e=>{
   $('y').value=button.dataset.key
   rules('y')
   $('vy').value=button.dataset.rule
+  configureCategories('y',button.dataset.rule)
   $('preset').value='custom'
   render()
   $('question').scrollIntoView({block:'start'})
@@ -213,69 +233,38 @@ function render(){
   const list=population()
   const config=selection()
   const [x,vx,y,vy]=config
+  describeSelection(config)
   $('size').innerHTML='<b>'+fmt(list.length)+'</b> estudiantes antes del cruce'
   $('study').innerHTML=study(list)
   const usable=x&&y&&vx&&vy&&x!==y
   const result=usable?compare(list,config):null
   $('graphs').hidden=!result
+  if(!result)$('results').append($('study'))
+  else $('primaryColumn').append($('study'))
   $('make').disabled=!result
   $('poster').disabled=$('svg').disabled=$('png').disabled=!result
-  $('question').textContent=usable?vars[y].label+' · '+describe(y,vy):'Elige dos variables distintas'
-  $('scope').textContent=result?'Agrupación · '+vars[x].label+' · '+fmt(result.groups[0].n+result.groups[1].n)+' respuestas válidas de '+fmt(list.length):
+  $('question').textContent=usable?outcomeTitle(y,vy):'Elige dos variables distintas'
+  $('scope').textContent=result?'Agrupación · '+vars[x].label+' · '+fmt(result.total)+' respuestas válidas de '+fmt(list.length):
     'Faltan datos válidos para comparar ambos grupos. Cambia las variables o amplía los filtros.'
-  if(!result){$('poster').textContent=$('scope').textContent;return}
-  $('comparison').innerHTML=result.groups.map((g,i)=>`<div class="bar ${i?'ref':''}"><div class="line"><b>${escapeText(g.label)}</b><strong>${g.text}</strong></div><div class="track"><i style="width:${g.width}%"></i></div><small>${g.base}</small></div>`).join('')
-  $('gap').textContent='Diferencia entre grupos · '+result.gap
-  $('snapshot').innerHTML=snapshot(list,config)
-  breakdown(list,config,result)
-  if(page==='analisis')drawPoster(result,config)
-}
-function drawPoster(result,[x,vx,y,vy]){
-  const svgText=(s,left,top,size,color='#212824',weight=500)=>{
-    const str=String(s)
-    const fit=str.length*size*.61>1130?' textLength="1110" lengthAdjust="spacingAndGlyphs"':''
-    return `<text x="${left}" y="${top}" font-size="${size}" font-weight="${weight}" fill="${color}"${fit}>${escapeText(str)}</text>`
+  if(!result){
+    const reason=!vx||!vy?'Selecciona al menos una categoría por variable.':
+      x===y?'Elige dos variables distintas.':$('scope').textContent
+    $('calculation').replaceChildren()
+    $('scope').textContent=$('poster').textContent=reason
+    return
   }
-  const lines=result.groups.map((g,i)=>{
-    const top=292+i*143
-    const color=i?'#ae461e':'#17677a'
-    return svgText(g.label,44,top,24,color,700)+svgText(g.text,963,top+47,42,color,700)+
-      `<rect x="44" y="${top+18}" width="884" height="32" fill="#e1e6e2"/><rect x="44" y="${top+18}" width="${8.84*g.width}" height="32" fill="${color}"/>`+
-      svgText(g.base,44,top+81,21)
-  }).join('')
-  posterSVG=`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="716" viewBox="0 0 1200 716" role="img" aria-label="Comparación de grupos" font-family="Segoe UI,Arial,sans-serif">
-  <rect width="1200" height="716" fill="white"/><rect width="1200" height="165" fill="#202523"/>
-  ${svgText('CODEGYM    /    '+filterTitle(),44,47,24,'#cef35a',700)}
-  ${svgText(vars[y].label,44,99,36,'white',700)}
-  ${svgText(describe(y,vy),44,140,24,'white')}
-  ${svgText('Grupos según · '+vars[x].label,44,223,27,'#202523',700)}
-  ${lines}<rect x="44" y="550" width="1112" height="66" fill="#e5f4c7"/>
-  ${svgText('Diferencia entre grupos · '+result.gap,63,593,28,'#202523',700)}
-  ${svgText('Fuente · Encuesta CodeGym. Respuestas válidas sin ponderar. Incluye registros sintéticos.',44,655,20)}
-  ${svgText('Asociación descriptiva entre grupos. No predice casos individuales ni demuestra causalidad.',44,687,20)}
-  </svg>`
-  $('poster').innerHTML=posterSVG
-}
-function save(blob,name){
-  const a=document.createElement('a')
-  a.href=URL.createObjectURL(blob)
-  a.download=name
-  a.click()
-  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-}
-async function download(format){
-  const file='CodeGym-'+$('x').value+'-'+$('y').value
-  const blob=new Blob([posterSVG],{type:'image/svg+xml;charset=utf-8'})
-  if(format==='svg')return save(blob,file+'.svg')
-  const img=new Image()
-  img.src=URL.createObjectURL(blob)
-  await img.decode()
-  const canvas=document.createElement('canvas')
-  canvas.width=2400
-  canvas.height=1432
-  canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
-  URL.revokeObjectURL(img.src)
-  canvas.toBlob(png=>save(png,file+'.png'))
+  if(page==='analisis'){
+    drawPoster(result,config)
+    return
+  }
+  $('comparison').innerHTML=result.groups.map((g,i)=>
+    '<div class="bar"><b>'+escapeText(g.label)+'</b>'+g.series.map((item,k)=>
+      '<div class="line"><span>'+(result.multiple?escapeText(item.label):'')+'</span><strong>'+item.text+'</strong></div>'+
+      '<div class="track"><i style="width:'+item.width+'%;background:'+color(result.multiple?k:i)+'"></i></div><small>'+item.base+'</small>').join('')+'</div>'
+  ).join('')
+  $('gap').textContent=result.summary+(result.omitted?' · Grupos con base insuficiente: '+result.omitted:'')
+  $('snapshot').innerHTML=snapshot(list,config,result.groups)||'<p>Sin indicadores adicionales para esta selección.</p>'
+  breakdown(list,config,result)
 }
 function route(){
   const target=location.hash.slice(1)
@@ -283,10 +272,9 @@ function route(){
   page=Object.hasOwn(titles,target)?target:'perfiles'
   const analysis=page==='analisis'
   $('dashboard').classList.toggle('analysis',analysis)
-  $('current').textContent=page==='07'?'Cajas y apuestas':analysis?'Análisis e infografías':''
-  $('heading').hidden=analysis
-  $(analysis?'filters':'heading').append($('reset'))
-  $('builder').open=false
+  $('current').textContent=page==='07'?'Cajas y apuestas':titles[page]
+  document.querySelectorAll('.checks[open]').forEach(menu=>menu.open=false)
+  $('builder').open=analysis
   document.querySelector('header a').hidden=analysis
   $('title').textContent=titles[page]
   document.title=titles[page]+' · CodeGym'
@@ -303,8 +291,9 @@ function route(){
   }
   if(previous==='07'&&page==='analisis'){
     choose(3)
-    $('sex').value=lootSex
-    $('age').value=$('course').value=''
+    setChecks('sex',lootSex===''?[]:[lootSex])
+    setChecks('age',[])
+    setChecks('course',[])
   }
   $('results').hidden=page==='analisis'
   $('posters').hidden=page!=='analisis'
@@ -324,13 +313,12 @@ async function init(){
     if(!v.options)v.levels=[...new Set(rows.map(r=>r[v.i]).filter(Number.isFinite))].sort((a,b)=>a-b)
   }
   for(const [id,key] of Object.entries(filters)){
-    fill($(id),[['','Todos'],...choices(key)])
-    $(id).onchange=render
+    buildChecks(id,choices(key))
   }
-  fill($('preset'),[...presets.map(([label],i)=>[i,label]),['custom','Cruce personalizado']])
+  fillCatalog()
   $('preset').onchange=()=>{
     if($('preset').value==='custom')$('builder').open=true
-    else choose(+$('preset').value)
+    else {choose(+$('preset').value);if(+$('preset').value>=6)$('builder').open=true}
     render()
   }
   for(const axis of ['x','y']){
@@ -338,10 +326,11 @@ async function init(){
     $('search'+axis.toUpperCase()).oninput=e=>{search(axis,e.target.value);custom()}
     $(axis).onchange=()=>{rules(axis);custom()}
     $('v'+axis).onchange=custom
+    $('order'+axis).onchange=custom
   }
   $('axis').onchange=render
   $('reset').onclick=()=>{
-    Object.keys(filters).forEach(id=>$(id).value='')
+    Object.keys(filters).forEach(id=>setChecks(id,[]))
     $('axis').value='CURSO'
     choose(page==='06'?1:page==='08'?4:0)
     render()
@@ -358,15 +347,16 @@ async function init(){
     $('zoomImage').innerHTML=posterSVG
     $('zoom').showModal()
     $('zoomImage').scrollLeft=0
+    $('zoomImage').scrollTop=0
   }
   $('zoomClose').onclick=()=>$('zoom').close()
+  $('zoom').onclick=event=>{
+    if(event.target.closest('svg,button'))return
+    $('zoom').close()
+  }
   $('svg').onclick=()=>download('svg')
   $('png').onclick=()=>download('png')
-  $('gallery').innerHTML=[
-    ['06','resultados/infografias/06.svg','Victimización en ambos ámbitos'],
-    ['07','resultados/infografias/07.svg','Gasto y riesgo de juego'],
-    ['08','resultados/infografias/08.svg','Educación y primer contacto']
-  ].map(([id,path,label])=>`<a href="${path}" download><img loading="lazy" src="${path}" alt=""><span>${id} · ${label}</span><b aria-hidden="true">↓</b></a>`).join('')
+  showLibrary()
   choose(0)
   window.onhashchange=route
   $('loading').hidden=true
