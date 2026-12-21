@@ -321,6 +321,27 @@ function render(){
     }).join('')
     return '<div class="bar"><b>'+escapeText(g.label)+'</b>'+stack+items+'</div>'
   }).join('')
+  if(!result.mean && !result.distribution){
+    const extra=result.groups.map(g=>{
+      if(result.multiple){
+        const total=g.series.reduce((s,item)=>s+item.sum,0)
+        const segs=total?g.series.map((item,k)=>{
+          const pct=item.sum*100/total
+          return '<i title="'+escapeText(item.label)+': '+fmt(pct,1)+' %" style="width:'+pct.toFixed(2)+'%;background:'+color(k)+'"></i>'
+        }).join(''):''
+        const legend=total?g.series.map((item,k)=>'<span><b class="swatch" style="background:'+color(k)+'"></b>'+escapeText(item.label)+' · '+fmt(item.sum*100/total,1)+' %</span>').join(' '):'Sin casos en el grupo'
+        return '<div class="bar"><b>'+escapeText(g.label)+'</b><div class="stack" aria-hidden="true">'+segs+'</div><small>'+legend+'</small></div>'
+      }
+      const item=g.series[0]
+      const pct=Math.max(0,Math.min(100,item.width))
+      const rest=100-pct
+      return '<div class="bar"><b>'+escapeText(g.label)+'</b><div class="stack" aria-hidden="true">'+
+        '<i title="Cumple: '+fmt(pct,1)+' %" style="width:'+pct.toFixed(2)+'%;background:'+color(0)+'"></i>'+
+        '<i title="Resto: '+fmt(rest,1)+' %" style="width:'+rest.toFixed(2)+'%;background:#d5dbd7"></i></div>'+
+        '<small><b class="swatch" style="background:'+color(0)+'"></b>'+escapeText(item.label)+' · '+fmt(pct,1)+' % &nbsp; <b class="swatch" style="background:#d5dbd7"></b>Resto · '+fmt(rest,1)+' %</small></div>'
+    }).join('')
+    $('comparison').innerHTML+='<div class="extraStack"><h3>Vista proporcional (suma 100 % por grupo)</h3><p class="hint">Cada barra escala al 100 % para facilitar la comparación visual entre grupos.</p>'+extra+'</div>'
+  }
   $('gap').textContent=result.summary+(result.omitted?' · Grupos con base insuficiente: '+result.omitted:'')
   $('snapshot').innerHTML=snapshot(list,config,result.groups)||'<p>Sin indicadores adicionales para esta selección.</p>'
   breakdown(list,config,result)

@@ -57,8 +57,26 @@ function drawPoster(result,[x,vx,y,vy]){
   }
   const cols=result.multiple&&result.groups.length>1?2:1
   const heightPerGroup=66+70*result.groups[0].series.length
-  const bottom=258+heightPerGroup*Math.ceil(result.groups.length/cols)
+  const showStack=!result.mean&&(result.distribution||result.multiple||result.groups[0].series.length===1)
+  const stackBlockHeight=showStack?56+result.groups.length*48:0
+  const stackTop=258+heightPerGroup*Math.ceil(result.groups.length/cols)
+  const bottom=stackTop+stackBlockHeight
   const height=bottom+166
+  const stackSVG=showStack?svgText('Vista proporcional · suma 100 % por grupo',44,stackTop+28,22,'#202523',700)+result.groups.map((g,i)=>{
+    const yRow=stackTop+46+i*48
+    const left=44,width=1112
+    const items=result.multiple||result.distribution?g.series:[g.series[0],{label:'Resto',sum:Math.max(0,g.n-g.series[0].sum),width:Math.max(0,100-g.series[0].width)}]
+    const total=items.reduce((s,it)=>s+it.sum,0)||1
+    let cursor=left
+    const rects=items.map((it,k)=>{
+      const w=width*(it.sum/total)
+      const fill=k===1&&!result.multiple&&!result.distribution?'#d5dbd7':color(k)
+      const rect=`<rect x="${cursor.toFixed(2)}" y="${yRow+18}" width="${w.toFixed(2)}" height="20" fill="${fill}"/>`
+      cursor+=w
+      return rect
+    }).join('')
+    return svgText(g.label,left,yRow+12,17,'#202523',600)+rects
+  }).join(''):''
   const lines=result.groups.map((g,i)=>{
     const top=288+Math.floor(i/cols)*heightPerGroup
     const left=44+(i%cols)*570
@@ -79,7 +97,7 @@ function drawPoster(result,[x,vx,y,vy]){
   ${svgText(outcomeTitle(y,vy),44,99,34,'white',700)}
   ${svgText(result.distribution?'Distribución · 100 % de las respuestas válidas de cada grupo':result.mean?'Media en '+meanUnit(y)+' entre quienes respondieron en cada grupo':'Porcentaje de respuestas válidas dentro de cada grupo',44,140,22,'white')}
   ${svgText('Comparamos por · '+vars[x].label,44,223,25,'#202523',700)}
-  ${lines}<rect x="44" y="${bottom}" width="1112" height="66" fill="#e5f4c7"/>
+  ${lines}${stackSVG}<rect x="44" y="${bottom}" width="1112" height="66" fill="#e5f4c7"/>
   ${svgText(result.summary,63,bottom+43,26,'#202523',700)}
   ${svgText('Fuente · Encuesta CodeGym. Respuestas válidas sin ponderar. Incluye registros sintéticos.',44,bottom+105,20)}
   ${svgText('Asociación descriptiva entre grupos. No predice casos individuales ni demuestra causalidad.',44,bottom+137,20)}
