@@ -6,7 +6,7 @@ const amounts=['Sin gasto','Menos de 10 $','11 a 30 $','31 a 50 $','Más de 50 $
 const help=[
   'Cada barra divide los casos de riesgo bajo o moderado entre todas las respuestas del tramo. No hubo casos en la categoría superior del PGSI. Es un cribado, no un diagnóstico.',
   'La portada usa las mismas personas en todas sus comparaciones. Todos incluye también las respuestas sin sexo declarado. Los análisis avanzados usan los pares válidos de cada cruce.',
-  'Cada celda compara la fila con la columna. El gasto se ordena por tramos, las apuestas por lo recientes que son y las cajas gratis por apertura sí o no. El PGSI usa todos los niveles. La última fila cambia con tus pesos. La raya indica una comparación consigo misma o sin variación.',
+  'Cada celda compara la fila con la columna. Pulsa para fijar ambas o vuelve a pulsar para soltar. El gasto se ordena por tramos, las apuestas por lo recientes que son y las cajas gratis por apertura sí o no. El PGSI usa todos los niveles. La última fila cambia con tus pesos. La raya indica una comparación consigo misma o sin variación.',
   'Cada estudiante recibe una media de sus cinco notas multiplicadas por los pesos y divididas por la suma de pesos. Con un único peso activo, tu nota coincide con esa dimensión. La correlación se recalcula con los rangos de las nuevas notas.'
 ]
 document.querySelectorAll('#livePanel h2').forEach((h,i)=>addHelp(h,help[i]))
@@ -25,6 +25,38 @@ function heatCell(x,y){
   const color=rho<0?'171,57,24':'16,82,137'
   return `<td style="background:rgba(${color},${alpha});color:${alpha>.64?'white':'#152f38'}">${rho>.005?'+':''}${fmt(Math.abs(rho)<.005?0:rho,2)}</td>`
 }
+const matrix=el('matrix')
+let pinned=null
+function highlight(cell){
+  matrix.querySelectorAll('.guide,.crossing').forEach(item=>item.classList.remove('guide','crossing'))
+  if(!cell)return
+  const row=cell.parentElement
+  for(const tr of matrix.querySelectorAll('tr')){
+    tr.cells[cell.cellIndex].classList.add('guide')
+  }
+  for(const item of row.cells)item.classList.add('guide')
+  cell.classList.add('crossing')
+}
+function restoreHighlight(){
+  highlight(pinned?matrix.querySelector('table').rows[pinned[0]].cells[pinned[1]]:null)
+}
+matrix.onpointerover=e=>{
+  if(e.pointerType==='mouse')highlight(e.target.closest('td'))
+}
+matrix.onpointerleave=restoreHighlight
+matrix.onfocusin=e=>highlight(e.target.closest('td'))
+matrix.onfocusout=restoreHighlight
+matrix.onclick=e=>{
+  const cell=e.target.closest('td')
+  if(!cell)return
+  const r=cell.parentElement.rowIndex,c=cell.cellIndex
+  pinned=pinned && pinned[0]===r && pinned[1]===c?null:[r,c]
+  restoreHighlight()
+}
+matrix.onkeydown=e=>{
+  if(e.key==='Escape'){pinned=null;restoreHighlight()}
+  if(e.key==='Enter'||e.key===' '){e.preventDefault();e.target.click()}
+}
 function updateScores(){
   const weights=controls.map(c=>Number(c.value))
   const total=weights.reduce((a,b)=>a+b)
@@ -37,6 +69,8 @@ function updateScores(){
     '</tr></thead><tbody>'+measures.map((label,i)=>
       '<tr class="'+(i===measures.length-1?'custom':'')+'"><th scope="row">'+label+'</th>'+
       fixedRanks.slice(0,4).map(x=>heatCell(x,all[i+3])).join('')+'</tr>').join('')+'</tbody></table>'
+  matrix.querySelectorAll('td').forEach(cell=>cell.tabIndex=0)
+  restoreHighlight()
   const mean=(indices,get)=>fmt(indices.reduce((s,i)=>s+get(i),0)/indices.length,2)
   const row=(label,get)=>'<tr><th>'+label+'</th>'+spendingGroups.map(g=>'<td>'+get(g)+'</td>').join('')+'</tr>'
   el('compare').innerHTML='<table><thead><tr><th>Indicador</th><th>Sin gasto</th><th>Con gasto</th></tr></thead><tbody>'+
