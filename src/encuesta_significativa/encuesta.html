@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Encuesta sobre uso de pantallas</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #f3f6f9; color: #2b2f36; margin: 0; line-height: 1.5; }
+  main { max-width: 680px; margin: 2em auto; padding: 0 1em; }
+  h1 { font-size: 1.6em; margin-bottom: .2em; }
+  .intro { color: #555; }
+  .progreso { background: #dde4ec; border-radius: 99px; height: 8px; margin: 1.5em 0 .4em; }
+  .progreso div { background: #4a90c2; height: 100%; border-radius: 99px; width: 0; transition: width .3s; }
+  .paso { font-size: .85em; color: #777; }
+  fieldset { background: #fff; border: none; border-radius: 12px; padding: 1.2em 1.5em;
+             box-shadow: 0 2px 8px rgba(0,0,0,.06); margin: .8em 0 1.2em; }
+  legend { font-size: 1.15em; font-weight: bold; color: #2f6f9f; padding: 0; float: left; width: 100%; margin-bottom: .5em; }
+  .q { margin: 1.2em 0; clear: both; }
+  .q p { margin: 0 0 .4em; font-weight: 600; }
+  .nota { font-size: .85em; color: #888; font-weight: normal; }
+  label { display: block; padding: .35em .6em; border-radius: 6px; cursor: pointer; }
+  label:hover { background: #eef4fa; }
+  input[type=radio] { accent-color: #4a90c2; margin-right: .4em; }
+  .nav { display: flex; justify-content: space-between; }
+  button { font: inherit; padding: .6em 1.4em; border-radius: 8px; border: none; cursor: pointer;
+           background: #4a90c2; color: #fff; }
+  button.sec { background: #dde4ec; color: #2b2f36; }
+  button[hidden] { display: none; }
+  .sub { clear: both; font-size: 1em; color: #2f6f9f; border-top: 1px solid #e3e8ee; padding-top: 1em; margin: 1.5em 0 0; }
+  .gracias { text-align: center; padding: 3em 1em; }
+</style>
+</head>
+<body>
+
+<main>
+<h1>Encuesta sobre uso de pantallas</h1>
+<p class="intro">Es <strong>anónima</strong> y dura unos 5 minutos. No hay respuestas correctas o incorrectas, y puedes dejar en blanco cualquier pregunta.</p>
+
+<div class="progreso"><div id="barra"></div></div>
+<div class="paso" id="paso"></div>
+
+<form id="encuesta">
+
+<fieldset>
+<legend>1. Sobre ti</legend>
+<div class="q"><p>1. Curso actual</p>
+  <label><input type="radio" name="curso" value="0"> 5º Primaria</label>
+  <label><input type="radio" name="curso" value="1"> 6º Primaria</label>
+  <label><input type="radio" name="curso" value="2"> 1º ESO</label>
+  <label><input type="radio" name="curso" value="3"> 2º ESO</label>
+  <label><input type="radio" name="curso" value="4"> 3º ESO</label>
+  <label><input type="radio" name="curso" value="5"> 4º ESO</label>
+  <label><input type="radio" name="curso" value="6"> Bachillerato</label>
+  <label><input type="radio" name="curso" value="8"> FP</label>
+</div>
+<div class="q"><p>2. Sexo</p>
+  <label><input type="radio" name="sexo" value="0"> Hombre</label>
+  <label><input type="radio" name="sexo" value="1"> Mujer</label>
+  <label><input type="radio" name="sexo" value="9"> Prefiero no contestar</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>2. Uso del teléfono móvil</legend>
+<div class="q"><p>3. ¿Tienes teléfono móvil propio con acceso a Internet?</p>
+  <label><input type="radio" name="movil_propio" value="1"> Sí</label>
+  <label><input type="radio" name="movil_propio" value="0"> No</label>
+</div>
+<div class="q"><p>4. ¿Duermes con el móvil en tu habitación?</p>
+  <label><input type="radio" name="duerme_movil" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="duerme_movil" value="1"> Alguna vez al mes</label>
+  <label><input type="radio" name="duerme_movil" value="2"> Alguna vez a la semana</label>
+  <label><input type="radio" name="duerme_movil" value="3"> Todos o casi todos los días</label>
+</div>
+<div class="q"><p>5. ¿Usas el móvil de madrugada (cuando ya deberías estar durmiendo)?</p>
+  <label><input type="radio" name="movil_madrugada" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="movil_madrugada" value="1"> Alguna vez al mes</label>
+  <label><input type="radio" name="movil_madrugada" value="2"> Alguna vez a la semana</label>
+  <label><input type="radio" name="movil_madrugada" value="3"> Todos o casi todos los días</label>
+</div>
+<div class="q"><p>6. ¿Miras o usas el móvil durante las clases?</p>
+  <label><input type="radio" name="usan_movil_clase" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="usan_movil_clase" value="1"> Alguna vez al mes</label>
+  <label><input type="radio" name="usan_movil_clase" value="2"> Alguna vez a la semana</label>
+  <label><input type="radio" name="usan_movil_clase" value="3"> Todos o casi todos los días</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>3. Redes sociales e influencers</legend>
+<div class="q"><p>7. ¿Cuánto tiempo al día sueles pasar en redes sociales de media?</p>
+  <label><input type="radio" name="tiempo_rrss" value="9"> No uso redes sociales</label>
+  <label><input type="radio" name="tiempo_rrss" value="0"> Menos de 1 hora</label>
+  <label><input type="radio" name="tiempo_rrss" value="1"> Entre 1 y 2 horas</label>
+  <label><input type="radio" name="tiempo_rrss" value="2"> Entre 2 y 3 horas</label>
+  <label><input type="radio" name="tiempo_rrss" value="3"> Entre 3 y 5 horas</label>
+  <label><input type="radio" name="tiempo_rrss" value="4"> Más de 5 horas</label>
+</div>
+<div class="q"><p>8. ¿Tienes más de un perfil o cuenta en alguna red social?</p>
+  <label><input type="radio" name="varios_perfiles" value="1"> Sí</label>
+  <label><input type="radio" name="varios_perfiles" value="0"> No</label>
+</div>
+<div class="q"><p>9. ¿Tienes algún perfil público (visible para cualquier persona)?</p>
+  <label><input type="radio" name="perfil_publico" value="1"> Sí</label>
+  <label><input type="radio" name="perfil_publico" value="0"> No</label>
+</div>
+<div class="q"><p>10. ¿Participas en retos virales o subes contenidos propios buscando interacción?</p>
+  <label><input type="radio" name="habitos_redes" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="habitos_redes" value="1"> Alguna vez al mes</label>
+  <label><input type="radio" name="habitos_redes" value="2"> Alguna vez a la semana</label>
+  <label><input type="radio" name="habitos_redes" value="3"> Todos o casi todos los días</label>
+</div>
+<div class="q"><p>11. ¿Evitas que el móvil se vuelva demasiado importante en tu día a día? <span class="nota">(Solo Secundaria)</span></p>
+  <label><input type="radio" name="desconexion3" value="1"> Sí</label>
+  <label><input type="radio" name="desconexion3" value="0"> No</label>
+</div>
+<div class="q"><p>12. ¿Sientes que decides tú cuándo te pueden contactar por el móvil? <span class="nota">(Solo Secundaria)</span></p>
+  <label><input type="radio" name="desconexion4" value="1"> Sí</label>
+  <label><input type="radio" name="desconexion4" value="0"> No</label>
+</div>
+<h3 class="sub">Influencers <span class="nota">(Solo Secundaria)</span></h3>
+<div class="q"><p>13. ¿Echas de menos a algún/a influencer cuando deja de publicar?</p>
+  <label><input type="radio" name="influencer4" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="influencer4" value="1"> Alguna vez al mes</label>
+  <label><input type="radio" name="influencer4" value="2"> Alguna vez a la semana</label>
+  <label><input type="radio" name="influencer4" value="3"> Todos o casi todos los días</label>
+</div>
+<div class="q"><p>14. ¿Interactuar con influencers (comentar, etiquetar o seguirles) te ayuda a mostrarte como eres?</p>
+  <label><input type="radio" name="influencer_identidad" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="influencer_identidad" value="1"> Alguna vez al mes</label>
+  <label><input type="radio" name="influencer_identidad" value="2"> Alguna vez a la semana</label>
+  <label><input type="radio" name="influencer_identidad" value="3"> Todos o casi todos los días</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>4. Contacto con desconocidos, sexting y pornografía</legend>
+<div class="q"><p>15. ¿Has hablado o aceptado solicitudes de personas desconocidas por Internet?</p>
+  <label><input type="radio" name="contacto_desconocidos" value="0"> Nunca</label>
+  <label><input type="radio" name="contacto_desconocidos" value="1"> Alguna vez en la vida</label>
+  <label><input type="radio" name="contacto_desconocidos" value="2"> En el último año</label>
+  <label><input type="radio" name="contacto_desconocidos" value="3"> En el último mes</label>
+</div>
+<div class="q"><p>16. ¿Has quedado en persona con alguien que conociste por Internet?</p>
+  <label><input type="radio" name="contacto_d03" value="0"> Nunca</label>
+  <label><input type="radio" name="contacto_d03" value="1"> Alguna vez en la vida</label>
+  <label><input type="radio" name="contacto_d03" value="2"> En el último año</label>
+  <label><input type="radio" name="contacto_d03" value="3"> En el último mes</label>
+</div>
+<div class="q"><p>17. ¿Has recibido mensajes o imágenes de contenido erótico o sexual?</p>
+  <label><input type="radio" name="sexting_recibir" value="0"> Nunca</label>
+  <label><input type="radio" name="sexting_recibir" value="1"> Alguna vez en la vida</label>
+  <label><input type="radio" name="sexting_recibir" value="2"> En el último año</label>
+  <label><input type="radio" name="sexting_recibir" value="3"> En el último mes</label>
+</div>
+<div class="q"><p>18. ¿Has enviado mensajes o imágenes propias de contenido erótico o sexual?</p>
+  <label><input type="radio" name="sexting_enviar" value="0"> Nunca</label>
+  <label><input type="radio" name="sexting_enviar" value="1"> Alguna vez en la vida</label>
+  <label><input type="radio" name="sexting_enviar" value="2"> En el último año</label>
+  <label><input type="radio" name="sexting_enviar" value="3"> En el último mes</label>
+</div>
+<h3 class="sub">Pornografía</h3>
+<div class="q"><p>19. ¿Has visto pornografía alguna vez?</p>
+  <label><input type="radio" name="porno_01" value="1"> Sí</label>
+  <label><input type="radio" name="porno_01" value="0"> No</label>
+</div>
+<div class="q"><p>20. ¿Con qué frecuencia consumes pornografía? <span class="nota">(Solo si respondiste «Sí» en la 19)</span></p>
+  <label><input type="radio" name="porno_05" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="porno_05" value="1"> Alguna vez al año</label>
+  <label><input type="radio" name="porno_05" value="2"> Alguna vez al mes</label>
+  <label><input type="radio" name="porno_05" value="3"> Alguna vez a la semana</label>
+  <label><input type="radio" name="porno_05" value="4"> Casi todos los días o más</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>5. Videojuegos</legend>
+<div class="q"><p>21. ¿Con qué frecuencia juegas a videojuegos?</p>
+  <label><input type="radio" name="frecuencia_juego" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="frecuencia_juego" value="1"> Alguna vez al mes</label>
+  <label><input type="radio" name="frecuencia_juego" value="2"> Alguna vez a la semana</label>
+  <label><input type="radio" name="frecuencia_juego" value="3"> Todos o casi todos los días</label>
+</div>
+<div class="q"><p>22. ¿Sueles jugar a videojuegos con contenido violento o clasificados PEGI 18? <span class="nota">(Solo si juegas)</span></p>
+  <label><input type="radio" name="vj_violentos_pegi18" value="1"> Sí</label>
+  <label><input type="radio" name="vj_violentos_pegi18" value="0"> No</label>
+</div>
+<div class="q"><p>23. ¿Cuánto dinero gastas al mes en micropagos dentro de videojuegos (skins, monedas, pases)? <span class="nota">(Solo si juegas)</span></p>
+  <label><input type="radio" name="micropagos" value="0"> Nada</label>
+  <label><input type="radio" name="micropagos" value="1"> Menos de 10 €</label>
+  <label><input type="radio" name="micropagos" value="2"> 11–30 €</label>
+  <label><input type="radio" name="micropagos" value="3"> 31–50 €</label>
+  <label><input type="radio" name="micropagos" value="4"> Más de 50 €</label>
+</div>
+<div class="q"><p>24. ¿Cuánto dinero gastas al mes en cajas de botín (loot boxes)? <span class="nota">(Solo Secundaria, si juegas)</span></p>
+  <label><input type="radio" name="gasto_lootbox" value="0"> Nada</label>
+  <label><input type="radio" name="gasto_lootbox" value="1"> Menos de 10 €</label>
+  <label><input type="radio" name="gasto_lootbox" value="2"> 11–30 €</label>
+  <label><input type="radio" name="gasto_lootbox" value="3"> 31–50 €</label>
+  <label><input type="radio" name="gasto_lootbox" value="4"> Más de 50 €</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>6. Juego y apuestas <span class="nota">(Solo Secundaria)</span></legend>
+<div class="q"><p>25. ¿Has apostado dinero de forma presencial o por Internet (casas de apuestas, apps, videojuegos, etc.)?</p>
+  <label><input type="radio" name="apuestas" value="0"> No, nunca</label>
+  <label><input type="radio" name="apuestas" value="1"> Sí, hace más de un año</label>
+  <label><input type="radio" name="apuestas" value="2"> Sí, en el último año</label>
+  <label><input type="radio" name="apuestas" value="3"> Sí, en los últimos 30 días</label>
+</div>
+<div class="q"><p>26. ¿Crees que es fácil ganar dinero apostando?</p>
+  <label><input type="radio" name="probabilidad_ganar" value="0"> Nada probable</label>
+  <label><input type="radio" name="probabilidad_ganar" value="1"> Poco probable</label>
+  <label><input type="radio" name="probabilidad_ganar" value="2"> Bastante probable</label>
+  <label><input type="radio" name="probabilidad_ganar" value="3"> Muy probable</label>
+</div>
+<div class="q"><p>27. ¿Cuánto dinero gastas al mes en apuestas? <span class="nota">(Solo si has apostado)</span></p>
+  <label><input type="radio" name="gasto_juego" value="0"> Nada</label>
+  <label><input type="radio" name="gasto_juego" value="1"> Menos de 10 €</label>
+  <label><input type="radio" name="gasto_juego" value="2"> 11–30 €</label>
+  <label><input type="radio" name="gasto_juego" value="3"> 31–50 €</label>
+  <label><input type="radio" name="gasto_juego" value="4"> Más de 50 €</label>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>7. En casa</legend>
+<div class="q"><p>28. ¿Con qué frecuencia hay discusiones en casa por el uso de pantallas?</p>
+  <label><input type="radio" name="normas_08" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="normas_08" value="1"> A veces</label>
+  <label><input type="radio" name="normas_08" value="2"> A menudo</label>
+  <label><input type="radio" name="normas_08" value="3"> Siempre o casi siempre</label>
+</div>
+<div class="q"><p>29. ¿Con qué frecuencia recibes castigos relacionados con el uso de pantallas?</p>
+  <label><input type="radio" name="normas_09" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="normas_09" value="1"> A veces</label>
+  <label><input type="radio" name="normas_09" value="2"> A menudo</label>
+  <label><input type="radio" name="normas_09" value="3"> Siempre o casi siempre</label>
+</div>
+<div class="q"><p>30. ¿Con qué frecuencia tu familia usa el móvil durante las comidas?</p>
+  <label><input type="radio" name="normas_10" value="0"> Nunca o casi nunca</label>
+  <label><input type="radio" name="normas_10" value="1"> A veces</label>
+  <label><input type="radio" name="normas_10" value="2"> A menudo</label>
+  <label><input type="radio" name="normas_10" value="3"> Siempre o casi siempre</label>
+</div>
+</fieldset>
+
+<div class="nav">
+  <button type="button" class="sec" id="atras">← Atrás</button>
+  <button type="button" id="siguiente">Siguiente →</button>
+  <button type="submit" id="enviar">Enviar</button>
+</div>
+</form>
+
+<div class="gracias" id="gracias" hidden>
+  <h2>¡Gracias por participar! 🙌</h2>
+  <p>Tus respuestas nos ayudan a entender mejor cómo usamos las pantallas.</p>
+</div>
+</main>
+
+<script>
+  const bloques = document.querySelectorAll("fieldset");
+  const atras = document.getElementById("atras"), sig = document.getElementById("siguiente"),
+        enviar = document.getElementById("enviar");
+  let i = 0;
+
+  function mostrar() {
+    bloques.forEach((b, n) => b.hidden = n !== i);
+    atras.style.visibility = i === 0 ? "hidden" : "visible";
+    sig.hidden = i === bloques.length - 1;
+    enviar.hidden = !sig.hidden;
+    document.getElementById("barra").style.width = ((i + 1) / bloques.length * 100) + "%";
+    document.getElementById("paso").textContent = `Bloque ${i + 1} de ${bloques.length}`;
+    window.scrollTo(0, 0);
+  }
+  sig.onclick = () => { i++; mostrar(); };
+  atras.onclick = () => { i--; mostrar(); };
+  document.getElementById("encuesta").onsubmit = async e => {
+    e.preventDefault();
+    const datos = {};
+    new FormData(e.target).forEach((v, k) => datos[k] = Number(v));
+    try {
+      const r = await fetch("/api/respuestas", {
+        method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(datos)
+      });
+      if (!r.ok) throw new Error(await r.text());
+    } catch (err) {
+      alert("No se han podido enviar las respuestas. Inténtalo de nuevo.");
+      return;
+    }
+    e.target.hidden = true;
+    document.querySelector(".progreso").hidden = true;
+    document.getElementById("paso").hidden = true;
+    document.getElementById("gracias").hidden = false;
+  };
+  mostrar();
+</script>
+</body>
+</html>
