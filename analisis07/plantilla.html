@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cajas de botín y apuestas | CodeGym 07</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#202523;--line:#c6cbc7;--accent:#d2f260;--sans:"Google Sans","Google Sans Text","Segoe UI Variable","Segoe UI",Roboto,Arial,sans-serif}
+body{margin:0;background:#e8ebe7;color:var(--ink);font:16px/1.45 var(--sans);font-variant-numeric:tabular-nums}
+main{max-width:1720px;margin:auto;padding:16px 2%}
+header{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;background:var(--ink);color:white;padding:18px 22px;border-radius:3px}
+header svg{grid-row:1/3;color:var(--accent)}
+small{grid-area:1/3/3/4;font:600 14px var(--sans);letter-spacing:.3px;color:var(--accent);border:1px solid #788076;padding:7px 10px}
+h1{font-weight:600;font-size:clamp(23px,2.1vw,34px);line-height:1.15;letter-spacing:-.6px;margin:0}
+p{margin:10px 0}
+header p{margin:0;color:#d0d5d0;font-size:14px}
+select,button{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:3px;padding:9px;max-width:100%}
+button{cursor:pointer}
+nav,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{margin:24px 0}nav label{font-weight:700}
+section{background:white;border:1px solid var(--line);border-radius:3px;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+h2{font-size:21px;margin:0}
+.row{display:grid;grid-template-columns:100px 1fr 76px;align-items:center;margin:15px 0;font-size:14px;gap:8px}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+em{display:block;color:#565e59;font:12px var(--sans)}
+.track{background:#e5e9e5;height:14px;border-radius:1px;overflow:hidden}
+.track div{background:#08796d;height:100%}
+#mix .track div{background:#ca4b21}
+.note,footer{color:#515954;font-size:14px}
+#weights label{display:grid;grid-template-columns:1fr 110px 48px;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid #eef2ef;font-size:14px}
+input{width:100%;accent-color:#b44d26}
+output{text-align:right;font-weight:bold}
+#measure{width:100%;margin-top:12px}
+#reading{background:#e5f4ed;padding:12px;border-radius:3px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}section{padding:16px}#weights label{grid-template-columns:1fr 78px 40px}}
+.figures{margin:12px 0}
+.figures section{padding:12px;border-radius:3px}
+.figures img{width:100%;display:block}
+.figures h2{font-size:18px}
+.figures p{margin:5px 0;font-size:14px}
+nav{display:inline-flex;margin:8px 10px 8px 0}
+.controls{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:12px;margin:10px 0;align-items:start}
+.controls .grid{display:contents}
+.controls section{padding:14px}
+@media(max-width:1150px){.controls{grid-template-columns:1fr 1fr}.controls section:last-child{grid-column:1/-1}}
+@media(max-width:950px){.figures,.controls{grid-template-columns:1fr}}
+svg{vertical-align:-4px;color:#08796d}
+nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:12px 0}
+nav select,#measure{display:block;width:100%;margin-top:5px;font-weight:400}
+.formula{background:#dcefe9;padding:12px;border-radius:3px;display:flex;align-items:center;gap:12px;font-size:14px}
+.formula svg{flex:none}#count{margin-left:auto;font-size:13px}
+@media(max-width:850px){nav{grid-template-columns:1fr}.formula{display:block}#count{display:block}}
+#formula{flex:1;min-width:0;display:block;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:4px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+#ranking{overflow:auto}
+#ranking th:first-child{white-space:normal;min-width:145px}
+#ranking th:last-child{text-align:center;width:22%}
+.axis{min-width:130px;background:linear-gradient(to right,#edf1ef 49.6%,#6e8685 49.6% 50.4%,#edf1ef 50.4%)}
+.axis div{height:10px}
+
+.fold{margin-top:10px;background:white;border:1px solid var(--line);border-radius:3px;padding:0 16px}
+.fold[open]{padding-bottom:10px}
+summary{cursor:pointer;font-size:17px;font-weight:600;padding:11px 0;color:#155951}
+summary:hover{color:#08796d}
+.fold>section,.controls section{border:0;padding:0!important;margin:0!important}
+.controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));gap:24px}
+.controls section:last-child{grid-column:auto}
+#weights summary{font-size:15px;background:#eff5f3;padding:8px;margin-top:5px;border-radius:3px}
+#ranking button,#more{font-size:14px;color:#116357;border:0;text-align:left;padding:5px}
+#ranking button:hover,#more:hover{text-decoration:underline}
+#ranking .extra td{text-align:left;background:#eff5f3;white-space:normal}
+#more{margin-top:6px}
+#target{margin:0 0 6px}
+@media(max-width:700px){.fold{padding:0 8px}#ranking th:last-child,#ranking td:last-child:not([colspan]){display:none}#ranking th:first-child{min-width:105px}#ranking td,#ranking th{padding:4px}}
+button.info,#ranking button.info{display:inline-grid;place-items:center;vertical-align:middle;margin-left:7px;padding:0;width:23px;height:23px;border:1px solid #5b998e;border-radius:3px;font:bold 14px var(--sans);color:#125b53;background:#eff8f5}
+button.info:hover,#ranking button.info:hover{background:#125b53;color:white;text-decoration:none}
+button.info:focus-visible{outline:3px solid #ce752b}
+dialog{border:none;border-radius:3px;padding:0;color:var(--ink);width:min(420px,90vw);box-shadow:0 10px 60px #102e3033}
+dialog::backdrop{background:#09292c70}
+dialog form{padding:22px}
+dialog p{margin:14px 0 20px}
+dialog button{display:block;margin-left:auto;background:#125b53;color:white;padding:7px 18px}
+
+#advanced>summary{background:var(--ink);color:white;border-radius:3px;padding:13px 18px}
+.figures{display:block}
+.figures>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:12px}
+.filters,.switch{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.filters{justify-content:space-between;margin:12px 0}
+.switch{border:1px solid #989f99;padding:0;margin:0;gap:0;border-radius:3px;overflow:hidden}
+.switch label{cursor:pointer}
+.switch input{position:absolute;opacity:0;width:1px}
+.switch span{display:inline-block;border-left:1px solid #989f99;padding:10px 20px;background:#fafbf9;font:700 14px/20px var(--sans)}
+.switch label:first-child span{border:0}
+.switch label:hover span{background:#e1e9d8}
+.switch input:checked+span{background:var(--ink);color:var(--accent);box-shadow:inset 0 -3px var(--accent)}
+.switch input:focus-visible+span{outline:3px solid #f58b36;outline-offset:-3px}
+.liveGrid{display:grid;grid-template-columns:1.55fr 1fr;gap:14px;margin:14px 0}
+.liveGrid section{padding:16px}
+.liveGrid h2{font-size:19px}
+#bands .row{grid-template-columns:105px 1fr 65px 115px;margin:9px 0}
+#bands .track div{background:#bc552e}
+#bands em{text-align:right}
+#compare{overflow:auto}
+#compare th,#compare td{padding:7px 4px;white-space:normal}
+#balance label{display:grid;grid-template-columns:1.25fr 1fr 52px;gap:12px;align-items:center;padding:8px 0;font-size:14px}
+#balance input{accent-color:#08796d}
+#matrix{overflow:auto;margin-top:8px}
+#matrix table{border-spacing:3px;border-collapse:separate}
+#matrix td,#matrix th{padding:5px;text-align:center;white-space:normal}
+#matrix th:first-child{text-align:left}
+#matrix td{font-weight:500;border:0;border-radius:1px}
+#matrix .custom th{color:#08796d}
+#balance output{color:#08796d}
+#liveStatus{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;font-size:14px;background:#edf5d6;border-left:4px solid #87a832;padding:10px;border-radius:3px}
+@media(max-width:1000px){.liveGrid{grid-template-columns:1fr}}
+@media(max-width:580px){#bands .row{grid-template-columns:90px 1fr 56px;gap:5px}#bands em{grid-column:1/-1;text-align:left}#matrix td,#matrix th{font-size:12px;padding:3px}#balance label{grid-template-columns:1.25fr 1fr 42px;gap:5px}.liveGrid section{padding:10px}}
+
+#population{font:600 14px var(--sans)}
+.liveGrid{counter-reset:panel}
+.liveGrid section{counter-increment:panel;box-shadow:0 2px 0 #2025230a}
+.liveGrid h2{letter-spacing:-.35px;font-weight:600}
+.liveGrid h2:before{content:counter(panel);display:inline-block;background:var(--accent);font:700 13px/24px var(--sans);letter-spacing:0;padding:0 6px;vertical-align:2px;margin-right:8px;border-radius:2px}
+#bands .row{padding:4px 0}
+#bands .row b,#compare td,#matrix td,output,#liveStatus{font-family:var(--sans)}
+#compare thead,#matrix thead{background:#f0f2ef}
+#compare{margin-top:10px}
+
+#matrix th{font-weight:600}
+#matrix td{cursor:crosshair}
+#matrix th.guide{background:var(--accent);color:var(--ink)}
+#matrix td.crossing{outline:2px solid var(--ink);outline-offset:1px;font-weight:700}
+#matrix td:focus-visible{outline:3px solid #e57427}
+
+
+#matrix .custom th{background:var(--accent);color:var(--ink)}
+#balance label{border-bottom:1px solid #e4e6e3}
+#balance output{color:var(--ink)}
+#equal{font-size:13px;font-weight:600;background:#f1f3ef}
+#equal:hover{background:var(--accent)}
+input[type=range]{appearance:none;cursor:pointer;height:30px;margin:0;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:5px;background:#cbd2ca}
+input[type=range]::-moz-range-track{height:5px;background:#cbd2ca}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:15px;height:23px;margin-top:-9px;background:var(--ink);border:0;border-radius:2px;box-shadow:inset 0 -4px #a4ca34}
+input[type=range]::-moz-range-thumb{width:15px;height:23px;background:var(--ink);border:0;border-radius:2px;box-shadow:inset 0 -4px #a4ca34}
+#advanced>summary::marker{color:var(--accent)}
+@media(max-width:720px){
+main{padding:8px}
+header{padding:14px;grid-template-columns:34px 1fr;gap:8px}
+header svg{width:34px;height:34px;grid-row:auto}
+header small{display:none}
+header p{grid-column:1/-1}
+.liveGrid{gap:9px}
+.liveGrid h2{font-size:17px}
+#population{font-size:12px}
+.switch{width:100%}.switch label{flex:1;text-align:center}.switch span{width:100%;padding:10px 5px}
+#bands .row{grid-template-columns:92px 1fr 57px;margin:4px 0}
+#bands em{grid-column:2/4;text-align:right}
+#matrix td,#matrix th{font-size:11px;padding:4px 1px;overflow-wrap:anywhere}
+#matrix table{border-spacing:2px}#matrix thead th{overflow-wrap:normal}#matrix th:first-child{max-width:96px}
+}
+</style>
+<main>
+<header><svg aria-hidden="true" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="bevel"><path d="M4 17 10 8h28l6 9v23H4zM4 18h40M12 18v22m24-22v22M4 25h15m10 0h15M17 8l-3 10m17-10 3 10"/><path d="M19 21h10v10H19z" fill="currentColor"/><path d="M24 24v4" stroke="#202523"/></svg><small>CODEGYM · 07</small> <h1>Cajas de botín y riesgo de juego</h1>
+<p>¿Cómo se relaciona el gasto en videojuegos con las apuestas y la calidad de vida?</p></header>
+<div id="livePanel">
+<div class="filters"><fieldset class="switch" aria-label="Filtrar por sexo">
+<label><input name="sex" type="radio" value="0" checked><span>Todos</span></label>
+<label><input name="sex" type="radio" value="1"><span>Hombres</span></label>
+<label><input name="sex" type="radio" value="2"><span>Mujeres</span></label>
+</fieldset><b id="population" aria-live="polite"></b></div>
+<div class="liveGrid">
+<section><h2>Riesgo de juego por gasto en cajas de botín</h2>
+<div id="bands"></div><p class="note">Porcentaje con riesgo bajo o moderado en el cribado PGSI. Los tramos con pocas respuestas son menos precisos.</p></section>
+<section><h2>¿Qué cambia al comprar cajas?</h2>
+<div id="compare"></div><p class="note">Con gasto incluye cualquier importe. La encuesta mide gasto, sin registrar cuántas cajas se abrieron.</p></section>
+<section><h2>Mapa de calor · Correlaciones en directo</h2>
+<div id="matrix"></div>
+<p class="note">ρ de Spearman · <b style="color:#a63d22">−1 inversa</b> · 0 sin tendencia clara · <b style="color:#155a89">+1 directa</b>. Una asociación no demuestra causalidad.</p></section>
+<section><div class="heading"><h2>Define tu calidad de vida</h2><button id="equal">Pesos iguales</button></div>
+<p class="note">Ajusta cuánto cuenta cada área. Los porcentajes suman el 100 % antes del redondeo.</p>
+<div id="balance"></div><p id="liveStatus" aria-live="polite"></p>
+<p class="note">La nota personalizada es una media ponderada de las cinco áreas. Los pesos no cambian la nota de la encuesta. El diccionario no detalla sus pesos.</p></section>
+</div></div>
+<details id="advanced"><summary>Explorar otros indicadores, ajustar pesos y exportar gráficas</summary><details class="fold" open><summary>1 · Elegir la comparación</summary><nav><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6m4 0h8M3 18h11m4 0h3M9 3h4v6H9z M14 15h4v6h-4z"/></svg> Relación inicial · preset<select id="preset"></select></label><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg> Comparar por · grupos<select id="group"><option>Gasto en cajas de botín ($)</option><option>Micropagos en videojuegos (€)</option><option>Apertura de cajas gratis</option><option>Cribado de redes positivo (SMD-9)</option><option>Última apuesta en línea</option><option>Última apuesta presencial</option></select></label><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Medir en cada grupo<select id="measure"></select></label></nav></details>
+<details class="fold" open><summary>2 · Ver la gráfica y exportar</summary><section style="margin-top:12px;padding:12px">
+<div class="heading"><h2>Gráfica en directo</h2>
+<div><button id="save">＋ Guardar prefab</button> <button id="remove">Eliminar prefab</button>
+<button id="folder">Elegir carpeta</button> <button id="export">↓ Exportar SVG</button></div></div>
+<div id="status" role="status" class="note"></div>
+<div style="overflow:auto"><div id="preview" style="min-width:720px;max-width:1320px;margin:auto"></div></div>
+<p class="note">La correlación usa las respuestas individuales y el criterio seleccionado. La matriz usa las categorías originales y una muestra común. Los pesos solo cambian la serie naranja.</p>
+</section></details>
+<details class="fold" open><summary>3 · Mayores diferencias</summary><p id="target"></p>
+<div id="ranking" aria-live="polite"></div>
+<p class="note">Solo respuestas válidas. Escalas divididas por la mediana. Asociación sin ajuste por otros factores.</p><button id="more" hidden></button></details>
+<details class="fold"><summary>4 · Ajustar indicadores y pesos</summary><div class="controls"><div class="grid">
+<section><div class="heading"><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6m4 0h8M3 18h11m4 0h3M9 3h4v6H9z M14 15h4v6h-4z"/></svg> Importancia de cada indicador</h2><button id="reset">Restablecer</button></div>
+<p class="note">0× lo excluye. 2× le da el doble de importancia que 1×. Los pesos positivos activan indicadores en el ranking. Su magnitud solo cambia el índice naranja. Se desactiva el indicador usado para formar los grupos.</p>
+<div id="weights"></div></section>
+<section><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Índice exploratorio · 0 a 100</h2>
+<p class="note">Sube con más apuestas, señales de malestar o de uso problemático de redes, más uso del móvil y con menor bienestar. Puedes cambiar esta combinación.</p>
+<div id="mix" aria-live="polite"></div>
+<p class="note">Usamos los porcentajes de cada grupo y convertimos las medias de bienestar con (10 − media) × 10. Multiplicamos cada valor por su peso y dividimos la suma por el total de pesos activos.</p>
+<p class="note">Es una comparación entre grupos sin validación clínica. Algunos indicadores se solapan. El uso del móvil por sí solo no implica daño.</p></section>
+</div></div></details>
+<details class="fold"><summary>5 · Consultar recuentos y cálculos</summary><div class="formula"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18 M11 5h2v2h-2z M11 17h2v2h-2z"/></svg> <span id="formula" aria-live="polite"></span> <span id="count"></span></div><div class="controls"><section>
+<h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Resultados observados</h2>
+
+<p class="note" id="scale"></p>
+<div id="observed"></div>
+<p id="reading" aria-live="polite"></p>
+</section></div></details>
+<details class="fold"><summary>6 · Gráficas fijas de la muestra completa</summary><div class="figures">
+<div><section><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Gasto y riesgo bajo o superior</h2>
+<img src="gasto_y_juego_problematico.png" alt="Con algún riesgo en PGSI, del 4,9 % sin gasto al 37,5 % en el tramo superior de cajas">
+<p class="note">5.592 respuestas válidas en cada cruce. Solo 72 en el tramo superior de cajas.</p></section>
+<section style="margin-top:12px"><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3a4 4 0 1 0 .01 0M2 21v-2a6 6 0 0 1 12 0v2M16 4a4 4 0 0 1 0 8M17 15q5 1 5 6"/></svg> Bienestar psicológico y vínculos sociales</h2>
+<img src="dispersion.png" alt="Dispersión del bienestar psicológico frente a vida familiar y apoyo social">
+<p class="note">Cada hexágono agrupa respuestas próximas. El amarillo indica mayor concentración. Escala logarítmica.</p></section></div></div></details>
+<details class="fold"><summary>Cómo interpretar los datos</summary><footer><b>Cómo leer los datos.</b> ESO, Bachillerato y FP. Cada respuesta cuenta igual. Se omiten los vacíos y «No aplica» por indicador, así que las bases pueden variar. Los tramos y monedas siguen el diccionario. Los grupos pequeños son más sensibles a unas pocas respuestas.
+<p>El PGSI evalúa señales de juego problemático. El código 1 indica riesgo bajo y el 2 moderado. No hay registros con código 3. Los cribados no son diagnósticos. Las diferencias no demuestran causalidad y pueden reflejar otras características como la edad.</p>
+<p>Las cajas de botín son recompensas aleatorias en videojuegos. Las apuestas se refieren a dinero apostado en persona o en línea. Las modalidades pueden coincidir. La conexión social se explora mediante apoyo social, vida familiar y entorno escolar. El SMD-9 es un cribado de uso problemático de redes, no una medida de tiempo en redes.</p>Fuente · Encuesta CodeGym, microdatos anonimizados con una pequeña parte sintética.</footer></details>
+</details></main><dialog id="helpDialog" aria-labelledby="helpTitle" aria-describedby="helpText"><form method="dialog"><h2 id="helpTitle"></h2><p id="helpText"></p><button autofocus>Cerrar</button></form></dialog>
+<script>
+const {indicators,live,cohorts}=/*DATOS*/
+let {data,correlations,contrasts}=cohorts[0]
+const el=id=>document.getElementById(id)
+const fmt=(x,d=0)=>x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:true})
+// Cada preset elige agrupación, indicador visible y multiplicadores iniciales.
+const presets=[
+  ['Cajas de botín y apuestas',0,0,{0:1,1:1,2:1}],
+  ['Micropagos y apuestas',1,0,{0:1,1:1,2:1}],
+  ['Cajas gratuitas y bienestar',2,4,{4:1,5:1,6:1,7:1}],
+  ['Cajas de botín y hábitos digitales',0,14,{9:1,10:1,11:1,14:1}],
+  ['Redes y conexión social',3,12,{5:1,12:1,13:1}],
+  ['Redes y salud mental',3,8,{6:1,8:1,9:1}],
+  ['Apuestas en línea y conexión social',4,5,{5:1,12:1,13:1}],
+  ['Apuestas presenciales y bienestar',5,4,{4:1,5:1,6:1,7:1}]
+]
+const preset=el('preset')
+presets.forEach(([title],i)=>preset.add(new Option(title,i)))
+const measure=el('measure'), group=el('group')
+indicators.forEach(([,label],i)=>{
+  measure.add(new Option(label,i))
+  el('weights').insertAdjacentHTML('beforeend','<label>'+label+'<input type="range" min="0" max="4" step="0.25" value="'+0+'"><output></output></label>')
+})
+const sliders=[...document.querySelectorAll('#weights input')]
+const families=[
+  ['Apuestas y riesgo de juego',[0,1,2,3]],
+  ['Bienestar y relaciones',[4,5,6,7,12,13]],
+  ['Salud mental',[8,9]],
+  ['Móvil y redes',[10,11,14]]
+]
+const panels=families.map(([label,ids],i)=>{
+  const panel=document.createElement('details')
+  panel.open=i===0
+  panel.append(document.createElement('summary'))
+  ids.forEach(id=>panel.append(sliders[id].parentElement))
+  el('weights').append(panel)
+  return panel
+})
+function render(){
+  el('remove').disabled=preset.selectedIndex<builtins
+  const k=group.selectedIndex, j=measure.selectedIndex, rows=data[k]
+  const labels=k>=4?['Nunca','Hace más de un año','Último año, salvo 30 días','Últimos 30 días']:k>=2?['No','Sí']:['Nada','Menos de 10','11 a 30','31 a 50','Más de 50']
+  const percent=!!indicators[j][2]
+  const weights=sliders.map((input,i)=>{
+    input.disabled=[14,2,1][k-3]===i
+    if(input.disabled){
+      input.nextElementSibling.textContent='—'
+      return 0
+    }
+    input.nextElementSibling.textContent=fmt(+input.value,2)+'×'
+    return +input.value
+  })
+  panels.forEach((panel,i)=>{
+    const [label,ids]=families[i]
+    panel.firstChild.textContent=label+' · '+ids.filter(id=>weights[id]>0).length+' activos'
+    addHelp(panel.firstChild,familyHelp[i])
+  })
+  const total=weights.reduce((a,b)=>a+b)
+  el('count').textContent=fmt(rows.reduce((a,r)=>a+r.total,0))+' respuestas al criterio de agrupación'
+  el('scale').textContent=percent?'Escala de 0 a 100 %. Se muestran casos y respuestas válidas.':'Media de 0 a 10 y número de respuestas válidas.'
+  function bar(i,width,value,base){
+    return '<div class="row"><span>'+labels[i]+'<em>'+base+'</em></span><div class="track"><div style="width:'+width+'%"></div></div><b>'+value+'</b></div>'
+  }
+  const metric=indicators[j][1]
+  const grouping=group.options[k].text
+  drawRanking(k,j,weights,grouping,metric,percent)
+  const scores=[]
+  const values=rows.map(({stats})=>{
+    const [sum,n]=stats[j]
+    return n?fmt(sum/n*(percent?100:1),percent?1:2)+(percent?' %':''):'Sin datos'
+  })
+  el('formula').innerHTML='<b>'+grouping+' → '+metric+'</b><table><thead><tr><th>Grupo</th><th>'+
+    (percent?'Casos':'Suma de puntuaciones')+'</th><th>Respuestas válidas</th><th>'+
+    (percent?'Casos ÷ válidas × 100':'Suma ÷ válidas')+'</th></tr></thead><tbody>'+
+    rows.map(({stats},i)=>{
+      const [sum,n]=stats[j]
+      return '<tr><td>'+labels[i]+'</td><td>'+fmt(sum,percent?0:3)+'</td><td>'+fmt(n)+'</td><td><b>'+values[i]+'</b></td></tr>'
+    }).join('')+'</tbody></table>'
+  el('observed').innerHTML=rows.map(({stats},i)=>{
+    const [sum,n]=stats[j]
+    return bar(i,n?sum/n*(percent?100:10):0,values[i],percent?fmt(sum)+' / '+fmt(n):'n = '+fmt(n))
+  }).join('')
+  el('reading').textContent=indicators[j][1]+' · '+labels[0]+': '+values[0]+' · '+labels.at(-1)+': '+values.at(-1)+'. Compara también los grupos intermedios cuando los haya.'
+  el('mix').innerHTML=total?rows.map(({stats,total:n},i)=>{
+    const score=stats.reduce((sum,[s,count],m)=>sum+(weights[m]?weights[m]*(indicators[m][2]?100*s/count:100-10*s/count):0),0)/total
+    scores.push(score)
+    return bar(i,score,fmt(score,2),'Grupo: '+fmt(n))
+  }).join(''):'Activa al menos un indicador para calcular el índice.'
+  drawChart(k,j,labels,values,scores,weights,grouping,metric)
+}
+/*PREFABS*/
+function applyPreset(){
+  const [,g,m,w]=presets[preset.selectedIndex]
+  group.selectedIndex=g
+  measure.selectedIndex=m
+  sliders.forEach((s,i)=>s.value=w[i]??0)
+  render()
+}
+preset.onchange=applyPreset
+el('reset').onclick=applyPreset
+document.addEventListener('input',event=>{if(event.target!==preset && !event.target.closest('#livePanel'))render()})
+applyPreset()
+/*LIVE*/
+</script>
+</html>
