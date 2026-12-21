@@ -1,23 +1,11 @@
 # Educación afectivo-sexual y pornografía por etapas
 
-> Análisis generado automáticamente por `notebooks/08_educacion_sexual_pornografia.py` sobre `data/microdatos.csv` (`N = 11.435`).
-> Gráficos generados por `notebooks/08_graficos_educacion_sexual.py` en `notebooks/figuras/`.
 
 ## Síntesis ejecutiva
 
 - **Pregunta:** ¿qué relación hay entre recibir educación afectivo-sexual (`EDU_SEXUAL_01`, `EDU_SEXUAL_03`) y la relación con la pornografía a lo largo de las etapas? ¿Es realmente efectiva?
 - **Respuesta breve:** **no se observa prevención ni retraso del primer contacto**, pero **sí una asociación sólida con la mirada crítica** sobre la desigualdad de género en la pornografía y una **asociación moderada con menor uso problemático (BPS)** cuando existe conversación ocasional en casa.
 - **Limitaciones clave:** encuesta transversal, autoinformada y sin pesos; registros parcialmente sintéticos; `USO_PROBLEMÁTICO_PORNO` es un **cribado (BPS), no un diagnóstico**; `EDU_SEXUAL_01` solo pregunta por el *curso anterior* (sin duración, enfoque ni calidad). **Asociación ≠ causalidad.**
-
-```text
-¿Qué se asocia con la educación afectivo-sexual (ajustado por curso y sexo)?
-├── Primer contacto / edad de inicio ... SIN efecto protector visible (llega tarde + sesgo de recuerdo/reactividad)
-├── Percepción crítica (peor trato muj.) SÍ, fuerte y consistente (centro OR 1,60 · casa OR 1,47–1,60)
-├── Cribado BPS entre consumidores ..... PARCIAL (centro ns salvo 2º ESO; casa ocasional OR 0,81 en sec. / 0,75 en ESO)
-├── Contraste digital (NORMAS_07) ...... Leve menor exposición (OR 0,89*), suma crítica (OR 1,34***), NO baja BPS
-└── Demanda de más formación ........... ALTA (66%–68% entre consumidores vs. 40% en no consumidores)
-```
-
 ---
 
 ## 1. Panorama por etapa y curso
@@ -110,32 +98,7 @@ Porcentaje que considera que la pornografía **trata peor a las mujeres**, segú
 
 ---
 
-## 6. Modelos multivariantes ajustados por `CURSO` y `SEXO`
-
-Regresiones logísticas (`OR [IC 95%]`) y lineal (`β` en años para `PORNO_02`).
-
-| Resultado (muestra) | N | Edu. centro | Casa: ocasional | Casa: frecuente | Mujer vs. hombre |
-|---|---:|---:|---:|---:|---:|
-| Ha visto porno (global) | 10.594 | OR 1,32 [1,18–1,47]*** | OR 1,35 [1,22–1,50]*** | OR 1,98 [1,59–2,48]*** | OR 0,19 [0,17–0,21]*** |
-| 1.er acceso intencionado (cons.) | 2.676 | OR 0,95 [0,79–1,14] | OR 1,29 [1,10–1,53]** | OR 1,41 [1,03–1,94]* | OR 0,63 [0,54–0,75]*** |
-| Consumo semanal+ (cons.) | 3.724 | OR 0,95 [0,80–1,13] | OR 1,13 [0,97–1,32] | OR 1,47 [1,07–2,02]* | OR 0,14 [0,11–0,17]*** |
-| Consumo diario+ (cons.) | 3.724 | OR 0,81 [0,63–1,02] | OR 0,96 [0,77–1,21] | OR 1,83 [1,22–2,75]** | OR 0,19 [0,13–0,27]*** |
-| Cribado BPS (sec. total) | 8.574 | OR 1,11 [0,92–1,33] | OR 0,96 [0,81–1,14] | OR 1,25 [0,87–1,78] | OR 0,12 [0,09–0,14]*** |
-| Cribado BPS \| cons. (sec.) | 3.544 | OR 0,93 [0,77–1,13] | OR 0,81 [0,68–0,96]* | OR 0,92 [0,64–1,33] | OR 0,27 [0,21–0,34]*** |
-| Cribado BPS \| cons. (ESO) | 2.359 | OR 0,83 [0,65–1,06] | OR 0,75 [0,60–0,93]** | OR 0,91 [0,57–1,44] | OR 0,30 [0,23–0,40]*** |
-| Peor trato mujeres (sec. cons.) | 3.545 | OR 1,60 [1,35–1,91]*** | OR 1,47 [1,25–1,72]*** | OR 1,60 [1,14–2,26]** | OR 3,12 [2,61–3,74]*** |
-| Peor trato mujeres (ESO cons.) | 2.360 | OR 1,71 [1,38–2,12]*** | OR 1,55 [1,29–1,86]*** | OR 1,71 [1,13–2,59]* | OR 2,52 [2,05–3,10]*** |
-| *Contraste:* conoce OnlyFans (ESO) | 6.633 | OR 1,78 [1,57–2,02]*** | OR 1,81 [1,58–2,06]*** | OR 2,30 [1,59–3,33]*** | OR 0,86 [0,76–0,96]** |
-| *Contraste:* recibe *sexting* (ESO) | 6.633 | OR 1,39 [1,21–1,59]*** | OR 1,23 [1,10–1,39]*** | OR 2,31 [1,78–3,00]*** | OR 0,78 [0,70–0,87]*** |
-| **Edad 1.er contacto (OLS, cons.)** | 3.724 | β −0,04 [−0,21, +0,12] a | β +0,07 [−0,08, +0,22] a | β −0,79 [−1,09, −0,48] a*** | β +0,30 [+0,15, +0,46] a*** |
-
-- **Interpretación de la paradoja en `PORNO_01`:** la educación escolar también se asocia positivamente con **conocer OnlyFans** y **recibir *sexting*** → apunta a **causalidad inversa / intervención reactiva**, **madurez** o **sesgo de recuerdo y franqueza**, no a que la charla provoque el consumo.
-
-![Forest plot de odds ratios ajustados](figuras/03_forest_plot_or.png)
-
----
-
-## 7. Demanda de más educación (`EDU_SEXUAL_02`)
+## 6. Demanda de más educación (`EDU_SEXUAL_02`)
 
 | Perfil del alumnado | N | Quiere más edu. (`EDU_SEXUAL_02`) |
 |---|---:|---:|
@@ -150,7 +113,7 @@ Regresiones logísticas (`OR [IC 95%]`) y lineal (`β` en años para `PORNO_02`)
 
 ---
 
-## 8. Ampliación: mediación digital familiar (`NORMAS_07`) como contraste
+
 
 `NORMAS_07` mide si la familia habla de **riesgos de Internet** en general (`baja` = nunca / a veces; `alta` = a menudo / siempre; se excluye «no aplica»). Sirve para separar la conversación específica sobre sexualidad (`EDU_SEXUAL_03`) de la mediación digital genérica.
 
@@ -161,23 +124,7 @@ Regresiones logísticas (`OR [IC 95%]`) y lineal (`β` en años para `PORNO_02`)
 | **Bachillerato** | 47,1% | 61,1% → 57,5% | 17,3% → 22,6% | 81,3% → 82,8% |
 | **FP bás./GM** | 33,3% | 65,5% → 64,8% | 20,6% → 21,4% | 58,4% → 75,7% |
 
-**Modelos ajustados por `CURSO`, `SEXO`, `EDU_SEXUAL_01`, `EDU_SEXUAL_03` y `NORMAS_07` (a menudo/siempre vs. nunca/a veces):**
 
-| Resultado (muestra) | N | Edu. centro | Casa: ocasional | Casa: frecuente | `NORMAS_07` alta |
-|---|---:|---:|---:|---:|---:|
-| Ha visto porno (global) | 9.494 | OR 1,32 [1,17–1,48]*** | OR 1,37 [1,23–1,53]*** | OR 1,93 [1,52–2,46]*** | OR 0,89 [0,80–0,99]* |
-| Consumo semanal+ (cons.) | 3.280 | OR 0,93 [0,77–1,11] | OR 1,18 [1,00–1,39] | OR 1,44 [1,02–2,04]* | OR 0,91 [0,77–1,07] |
-| Cribado BPS \| cons. (sec.) | 3.120 | OR 0,94 [0,76–1,16] | OR 0,73 [0,60–0,89]** | OR 0,73 [0,48–1,10] | OR 1,24 [1,03–1,48]* |
-| Cribado BPS \| cons. (ESO) | 2.037 | OR 0,84 [0,64–1,10] | OR 0,67 [0,53–0,85]** | OR 0,68 [0,39–1,17] | OR 1,15 [0,92–1,43] |
-| Peor trato mujeres (sec. cons.) | 3.120 | OR 1,52 [1,26–1,83]*** | OR 1,39 [1,17–1,65]*** | OR 1,47 [1,01–2,14]* | OR 1,34 [1,13–1,57]*** |
-| Peor trato mujeres (ESO cons.) | 2.037 | OR 1,61 [1,27–2,04]*** | OR 1,48 [1,21–1,81]*** | OR 1,60 [1,01–2,54]* | OR 1,37 [1,13–1,66]** |
-| *Contraste:* conoce OnlyFans (ESO) | 5.870 | OR 1,76 [1,54–2,02]*** | OR 1,86 [1,61–2,14]*** | OR 1,99 [1,35–2,92]*** | OR 0,96 [0,85–1,09] |
-
-- **Qué aporta `NORMAS_07`:** a diferencia de `EDU_SEXUAL_*`, **no tiene sesgo positivo con OnlyFans** (`OR = 0,96` ns) y muestra una ligera asociación inversa con `PORNO_01` (`OR = 0,89*`). Suma percepción crítica (`OR = 1,34***`), pero **no reduce el cribado BPS** entre consumidores (`OR = 1,24*`, compatible con reacción familiar ante uso problemático). El efecto protector específico en BPS sigue apareciendo en **hablar ocasionalmente de sexualidad en casa** (`OR = 0,73**` en sec.; `0,67**` en ESO).
-
-![Efecto combinado en ESO y contraste con NORMAS_07](figuras/04_combinada_y_normas07.png)
-
----
 
 ## Conclusiones operativas
 
