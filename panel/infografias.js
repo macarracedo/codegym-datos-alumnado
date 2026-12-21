@@ -20,6 +20,7 @@ function answerLabel(key,code,label){
   return label
 }
 function outcomeTitle(key,rule){
+  if(intervals(key,rule))return vars[key].label+' · Distribución por tramos'
   if(rule==='mean')return key==='PORNO_02'?'Edad media del primer contacto con pornografía':vars[key].label+' · Media'
   if(rule.includes('|'))return key==='NIVELES_SATISFACCIÓN'?'¿Cómo se distribuye la satisfacción vital?':vars[key].label
   if(rule==='3'&&['JUEGO_ONLINE','JUEGO_PRESENCIAL'].includes(key))
@@ -42,8 +43,8 @@ function explain(result,y){
     'Los registros sin respuesta válida en cualquiera de las dos preguntas quedan fuera.'
   const selected=result.multiple?' · '+item.label:''
   $('calculation').innerHTML='<b>Cómo leer la gráfica</b><p>'+escapeText(rule)+'</p>'+
-    '<div>'+escapeText(first.label+selected)+'<strong>'+equation+' = '+item.text+'</strong></div>'+
-    '<p>'+base+(result.multiple?' Ocultar una categoría no cambia el denominador.':'')+
+    '<div>'+escapeText(first.label+selected)+'<strong>'+equation+(result.distribution?' ≈ ':' = ')+item.text+'</strong></div>'+
+    '<p>'+base+' '+result.reading+
     (result.omitted?' Grupos omitidos por falta de datos: '+result.omitted+'.':'')+'</p>'
 }
 function drawPoster(result,[x,vx,y,vy]){
@@ -75,7 +76,7 @@ function drawPoster(result,[x,vx,y,vy]){
   <rect width="1200" height="${height}" fill="white"/><rect width="1200" height="165" fill="#202523"/>
   ${svgText('CODEGYM    /    '+filterTitle(),44,47,24,'#cef35a',700)}
   ${svgText(outcomeTitle(y,vy),44,99,34,'white',700)}
-  ${svgText(result.mean?'Media en '+meanUnit(y)+' entre quienes respondieron en cada grupo':'Porcentaje de respuestas válidas dentro de cada grupo',44,140,22,'white')}
+  ${svgText(result.distribution?'Distribución · 100 % de las respuestas válidas de cada grupo':result.mean?'Media en '+meanUnit(y)+' entre quienes respondieron en cada grupo':'Porcentaje de respuestas válidas dentro de cada grupo',44,140,22,'white')}
   ${svgText('Comparamos por · '+vars[x].label,44,223,25,'#202523',700)}
   ${lines}<rect x="44" y="${bottom}" width="1112" height="66" fill="#e5f4c7"/>
   ${svgText(result.summary,63,bottom+43,26,'#202523',700)}

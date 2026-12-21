@@ -24,6 +24,7 @@ const presets=[
   ['08 · Conversación en casa y primer contacto','EDU_SEXUAL_03','0|1|2','PORNO_02','mean'],
   ['08 · Trato percibido por sexo','SEXO',0,'PORNO_TRATO','0|1|2'],
   ['08 · Primer contacto por etapa','NIVEL_EDUCATIVO','0|1|2|3','PORNO_04','0|1|2'],
+  ['Bienestar físico por sexo · Distribución por tramos','SEXO',0,'BIENESTAR_FÍSICO','bands'],
   ['08 · Formación en el centro y conversación en casa','EDU_SEXUAL_01',1,'EDU_SEXUAL_03','0|1|2']
 ]
 

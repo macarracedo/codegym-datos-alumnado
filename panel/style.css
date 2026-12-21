@@ -243,3 +243,8 @@ summary{cursor:pointer;color:var(--blue);font-weight:600;padding:7px 0}
 #dashboard:not(.analysis) #builder .pair>div{align-self:start}
 
 .srOnly{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#baseNote{margin:8px 0;font-size:13px}
+.stack{display:flex;height:17px;gap:0;margin:9px 0}
+.swatch{display:inline-block;width:11px;height:11px;margin-right:6px;border-radius:1px}
+#comparison .bar:has(.stack) strong{font-size:17px}
+#comparison .bar:has(.stack) .line{margin-top:8px}

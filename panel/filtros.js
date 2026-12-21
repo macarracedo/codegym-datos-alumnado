@@ -122,6 +122,13 @@ function describeSelection([x,vx,y,vy]){
     }
     const group=axis==='x'
     const multiple=!$(group?'profileValues':'outcomeValues').hidden
+    const bands=intervals(key,rule)
+    if(bands){
+      const labels=bands.join(' · ')
+      hint.textContent=labels+'. Cada respuesta pertenece a un solo tramo.'
+      summaries.push('<span><b>'+(group?'Grupos':'Resultado')+'</b> '+escapeText(labels)+'</span>')
+      continue
+    }
     const names=rule.replace(/^set:/,'').split('|').map(code=>describe(key,code))
     if(group&&!multiple)names.push(describeOther(key,rule))
     if(group&&multiple&&rule==='positive')names.push(describeOther(key,rule))

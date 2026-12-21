@@ -9,7 +9,7 @@ dictionary.forEach(([key,block,label,values],i)=>{
     const pos=v.indexOf('=')
     return [Number(v.slice(0,pos)),v.slice(pos+1).trim().replace('Vívctimas','Víctimas').replace(/^Si$/,'Sí')]
   }))
-  vars[key]={key,block,label,options,i}
+  vars[key]={key,block,label,options,i,tenPoint:values.startsWith('numérica 0.0–10.0')}
 })
 // Dos indicadores binarios completos. 1 = presencial, 2 = en línea, 3 = ambos.
 vars.SOLAPAMIENTO={key:'SOLAPAMIENTO',block:'Violencia y acoso',label:'Victimización semanal por ámbito',
@@ -38,21 +38,37 @@ function choices(key){
   if(v.options)return Object.entries(v.options).filter(([,label])=>label!=='No aplica')
   return v.levels.map(n=>[n,key==='EDAD'&&n===17?'17 o más':String(n)])
 }
+// Cada valor válido entra en un único tramo, incluidos los extremos 5 y 10.
+const scoreBands=['Menos de 5','De 5 a menos de 10','Exactamente 10']
+function splitLabels(key,rule){
+  const n=Number(rule)
+  const cut=n.toLocaleString('es-ES',{maximumFractionDigits:5})
+  return ['Menos de '+cut,vars[key].tenPoint&&n===10?'Exactamente 10':cut+' o más']
+}
+function intervals(key,rule){
+  if(vars[key].options||rule==='mean')return null
+  return rule==='bands'?scoreBands:splitLabels(key,rule)
+}
+function bandIndex(n,rule){
+  if(rule==='bands')return n<5?0:n<10?1:2
+  return Number(n>=Number(rule))
+}
 function rules(axis){
   const key=$(axis).value
   const out=$('v'+axis)
   if(!key){out.replaceChildren();configureCategories(axis);return}
   let items=choices(key)
   if(!vars[key].options){
-    items=items.map(([n,label])=>[n,key==='EDAD'&&n===17?label:'≥ '+label])
+    items=items.slice(1).map(([n])=>[n,splitLabels(key,n).join(' / ')])
     if(axis==='y')items.unshift(['mean','Media de las respuestas'])
+    if(vars[key].tenPoint)items.unshift(['bands','Tres tramos · menos de 5 / de 5 a menos de 10 / 10'])
   }else if(['GASTO_LOOTBOX','MICROPAGOS','JUEGO_PROBLEMÁTICO','JUEGO_ONLINE','JUEGO_PRESENCIAL'].includes(key)){
     items.unshift(['positive',key==='JUEGO_PROBLEMÁTICO'?'Algún riesgo':key.startsWith('JUEGO')?'Alguna vez':'Con gasto'])
   }
-  if(axis==='x')$('xRule').textContent=!vars[key].options?'Umbral para dividir los grupos':items.length===2?'Primer grupo · se compara con el otro':'Grupos que se muestran por separado'
-  else $('yRule').textContent=vars[key].options?'Respuestas que se cuentan en cada grupo':'Media o porcentaje por encima de un umbral'
+  if(axis==='x')$('xRule').textContent=!vars[key].options?'Tramos que se comparan':items.length===2?'Primer grupo · se compara con el otro':'Grupos que se muestran por separado'
+  else $('yRule').textContent=vars[key].options?'Respuestas que se cuentan en cada grupo':'Cómo mostrar los resultados'
   fill(out,items.map(([id,label])=>[id,answerLabel(key,id,label)]))
-  if(!vars[key].options && axis==='x')out.selectedIndex=Math.floor(items.length/2)
+  if(!vars[key].options && !vars[key].tenPoint && axis==='x')out.selectedIndex=Math.floor(items.length/2)
   if(vars[key].options && items.length===2 && items[0][0]==='0')out.selectedIndex=1
   configureCategories(axis)
 }
@@ -106,28 +122,41 @@ function describeOther(key,rule){
   const rest=choices(key).filter(([id])=>!rule.split('|').includes(id))
   return rest.length===1?answerLabel(key,...rest[0]):'Resto de respuestas'
 }
+// Redondeo por restos mayores. Solo cambia las etiquetas de distribuciones completas.
+function roundDistribution(group){
+  const shares=group.series.map(item=>({
+    item, tenths:Math.floor(item.sum*1000/group.n), remainder:(item.sum*1000)%group.n
+  }))
+  const missing=1000-shares.reduce((sum,part)=>sum+part.tenths,0)
+  shares.sort((a,b)=>b.remainder-a.remainder||a.item.label.localeCompare(b.item.label,'es'))
+  shares.forEach(({item,tenths},i)=>item.text=fmt((tenths+Number(i<missing))/10,1)+' %')
+}
 // Las categorías seleccionadas en X son grupos distintos. En Y comparten denominador.
 function compare(list,[x,vx,y,vy]){
   const mean=vy==='mean'
   const outcomes=vy.split('|')
+  const xBands=intervals(x,vx),yBands=intervals(y,vy)
   const separate=vx.startsWith('set:')
   const codes=separate?vx.slice(4).split('|'):null
-  const labels=separate?codes.map(code=>describe(x,code)):
-    [describe(x,vx),describeOther(x,vx)]
-  const groups=labels.map(label=>({label,n:0,series:outcomes.map(rule=>({label:describe(y,rule),sum:0}))}))
+  const labels=xBands||(separate?codes.map(code=>describe(x,code)):
+    [describe(x,vx),describeOther(x,vx)])
+  const responses=yBands||outcomes.map(rule=>describe(y,rule))
+  const groups=labels.map(label=>({label,n:0,series:responses.map(label=>({label,sum:0}))}))
   for(const row of list){
     const a=value(row,x),b=value(row,y)
     if(!valid(a,x)||!valid(b,y))continue
     if(y==='PORNO_02' && value(row,'PORNO_01')!==1)continue
-    const index=separate?codes.indexOf(String(a)):Number(!matches(a,x,vx))
+    const index=xBands?bandIndex(a,vx):separate?codes.indexOf(String(a)):Number(!matches(a,x,vx))
     if(index<0)continue
     const group=groups[index]
     group.n++
-    outcomes.forEach((rule,i)=>group.series[i].sum+=mean?b:Number(matches(b,y,rule)))
+    if(yBands)group.series[bandIndex(b,vy)].sum++
+    else outcomes.forEach((rule,i)=>group.series[i].sum+=mean?b:Number(matches(b,y,rule)))
   }
-  if(!separate&&groups.some(g=>g.n<minimum))return null
+  if(!separate&&!xBands&&groups.some(g=>g.n<minimum))return null
   const visible=groups.filter(g=>g.n>=minimum)
   if(!visible.length)return null
+  const fullDistribution=!!yBands||(outcomes.length>1&&outcomes.length===choices(y).length)
   for(const g of visible){
     for(const item of g.series){
       item.score=item.sum/g.n*(mean?1:100)
@@ -135,10 +164,11 @@ function compare(list,[x,vx,y,vy]){
       item.text=fmt(item.score,mean?2:1)+(mean?'':' %')
       item.base=mean?'n = '+fmt(g.n):fmt(item.sum)+' de '+fmt(g.n)
     }
+    if(fullDistribution)roundDistribution(g)
     const {score,width,text,base}=g.series[0]
     Object.assign(g,{score,width,text,base})
   }
-  const multiple=outcomes.length>1
+  const multiple=responses.length>1
   const total=visible.reduce((n,g)=>n+g.n,0)
   const omitted=groups.length-visible.length
   let gap=''
@@ -149,7 +179,11 @@ function compare(list,[x,vx,y,vy]){
   }
   const summary=gap?'Primer grupo − segundo grupo · '+gap:fmt(total)+' respuestas válidas'+
     (multiple?' · Porcentajes dentro de cada grupo':'')
-  return {groups:visible,mean,multiple,total,gap,summary,omitted}
+  const reading=mean?'Cada media se calcula dentro de su grupo.':
+    fullDistribution?'Cada respuesta se cuenta una vez. Los porcentajes se redondean para sumar el 100 % de cada grupo.':
+    multiple?'Cada grupo tiene su propia base. Si ocultas categorías, el total visible puede ser inferior al 100 %.':
+    'Cada porcentaje usa el total de su propio grupo. Los porcentajes de grupos distintos no se suman.'
+  return {groups:visible,mean,multiple,total,gap,summary,omitted,reading,distribution:fullDistribution}
 }
 const palette=['#17677a','#ae461e','#7551a0','#397537','#854463','#62572e']
 const color=i=>palette[i%palette.length]
@@ -257,11 +291,18 @@ function render(){
     drawPoster(result,config)
     return
   }
-  $('comparison').innerHTML=result.groups.map((g,i)=>
-    '<div class="bar"><b>'+escapeText(g.label)+'</b>'+g.series.map((item,k)=>
-      '<div class="line"><span>'+(result.multiple?escapeText(item.label):'')+'</span><strong>'+item.text+'</strong></div>'+
-      '<div class="track"><i style="width:'+item.width+'%;background:'+color(result.multiple?k:i)+'"></i></div><small>'+item.base+'</small>').join('')+'</div>'
-  ).join('')
+  $('baseNote').textContent=result.reading
+  $('comparison').innerHTML=result.groups.map((g,i)=>{
+    const stack=result.distribution?'<div class="stack" aria-hidden="true">'+g.series.map((item,k)=>
+      '<i style="width:'+item.width+'%;background:'+color(k)+'"></i>').join('')+'</div>':''
+    const items=g.series.map((item,k)=>{
+      const swatch=result.distribution?'<i class="swatch" style="background:'+color(k)+'"></i>':''
+      const track=result.distribution?'':'<div class="track"><i style="width:'+item.width+'%;background:'+color(result.multiple?k:i)+'"></i></div>'
+      return '<div class="line"><span>'+swatch+(result.multiple?escapeText(item.label):'')+'</span><strong>'+item.text+'</strong></div>'+
+        track+'<small>'+item.base+'</small>'
+    }).join('')
+    return '<div class="bar"><b>'+escapeText(g.label)+'</b>'+stack+items+'</div>'
+  }).join('')
   $('gap').textContent=result.summary+(result.omitted?' · Grupos con base insuficiente: '+result.omitted:'')
   $('snapshot').innerHTML=snapshot(list,config,result.groups)||'<p>Sin indicadores adicionales para esta selección.</p>'
   breakdown(list,config,result)
