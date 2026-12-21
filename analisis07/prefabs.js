@@ -175,7 +175,7 @@ const sectionHelp=[
   'Cada fila compara dos grupos para el mismo resultado. Primero aparece la mayor diferencia en valor absoluto. Pulsa el nombre del indicador para ver los recuentos.',
   'Un peso positivo incluye el indicador en el índice. Un peso de 2 le da el doble de importancia que uno de 1. El ranking usa las diferencias observadas sin multiplicarlas.',
   'Los porcentajes se calculan dividiendo los casos entre las respuestas válidas del grupo y multiplicando por 100. Para una media se divide la suma de puntuaciones entre las respuestas válidas.',
-  'Estas gráficas resumen el estudio completo y permanecen fijas al cambiar los controles. La matriz usa las categorías originales de la encuesta.',
+  'Estas gráficas resumen el estudio completo y permanecen fijas al cambiar los controles. Los hexágonos agrupan respuestas con puntuaciones similares.',
   'Aquí puedes consultar a quién incluye la muestra, qué significan los cribados y qué límites tienen las comparaciones.'
 ]
 const familyHelp=[
@@ -206,3 +206,11 @@ document.querySelectorAll('.fold > summary').forEach((summary,i)=>addHelp(summar
 helpDialog.onclick=event=>{
   if(event.target===helpDialog)helpDialog.close()
 }
+const overviewHelp=[
+  'Incluimos alumnado de ESO, Bachillerato y FP con respuestas válidas en gasto, cribado de juego y bienestar. La calidad de vida ya viene calculada en el fichero.',
+  'Cada cifra es la media de un área en la misma muestra. La media simple de las cinco áreas no reproduce la nota original.',
+  'La correlación de Spearman va de −1 a 1. Un valor de 0,83 indica una asociación positiva fuerte. No significa que esa dimensión aporte el 83 % de la nota.',
+  'Con gasto agrupa todos los importes superiores a cero. Las barras muestran el porcentaje con riesgo bajo o moderado dentro de cada tramo. La encuesta mide gasto, sin registrar la frecuencia de apertura.'
+]
+document.querySelectorAll('.overview h2').forEach((heading,i)=>addHelp(heading,overviewHelp[i]))
+addHelp(document.querySelector('#heat summary'),'Busca una variable en la columna y otra en la fila. El azul indica que ambas tienden a aumentar juntas. El rojo indica que una tiende a disminuir cuando la otra aumenta. Cerca de cero la relación es débil. La matriz usa las categorías originales de la encuesta.')

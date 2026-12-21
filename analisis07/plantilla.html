@@ -84,11 +84,47 @@ dialog::backdrop{background:#09292c70}
 dialog form{padding:22px}
 dialog p{margin:14px 0 20px}
 dialog button{display:block;margin-left:auto;background:#125b53;color:white;padding:7px 18px}
+.overview{display:grid;grid-template-columns:0.72fr 1fr 1.28fr;gap:14px;margin:16px 0}
+.overview h2{font-size:19px;line-height:1.3}
+.overview section{padding:20px}
+.summary{background:#dff1e8;display:flex;flex-direction:column;justify-content:center}
+.big{font-size:clamp(48px,4.6vw,84px);font-weight:750;color:#09685d;line-height:1.2;margin:14px 0}
+.big span{font-size:22px;font-weight:500}
+.area,.relation,.band{display:grid;align-items:center;font-size:15px;gap:12px}
+.area{grid-template-columns:1fr auto;border-top:1px solid #e6eeeb;padding:6px 0}
+.relation{grid-template-columns:minmax(155px,1.3fr) 1fr auto;margin:15px 0}
+.risk{grid-column:1/-1}
+.comparison{display:grid;grid-template-columns:1fr 1.25fr;gap:4%;margin-top:16px}
+.comparison td,.comparison th{font-size:15px;padding:8px 4px;white-space:normal}
+.comparison tbody th{text-align:left}
+.band{grid-template-columns:110px 1fr 60px 100px;margin:11px 0}
+.band .track div{background:#b85125}
+.band b,.band em{text-align:right}
+#advanced>summary{background:#163937;color:white;border-radius:10px;padding:13px 18px}
+@media(max-width:1100px){.overview{grid-template-columns:1fr 1fr}.summary{grid-column:1/-1}.comparison{grid-template-columns:1fr;gap:12px}}
+@media(max-width:760px){.overview{grid-template-columns:1fr}.overview section{padding:14px}.band{grid-template-columns:94px 1fr 55px;gap:4px}.band em{grid-column:1/-1;text-align:left}.relation,.band,.comparison td,.comparison th{font-size:13px}}
+#heat{margin-bottom:10px;border-radius:12px;background:white;border:1px solid #d5e0dc}
+#heat summary{padding:12px 18px}
+#heat section{border:0;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,1fr);gap:10px 24px;align-content:start;grid-template-rows:auto auto auto 1fr}
+#heat img{width:100%;grid-column:1;grid-row:1/5}
+#heat section>:not(img){grid-column:2}
+.figures{display:block}
+.figures>div{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.figures section{margin:0!important}
+@media(max-width:850px){#heat section,.figures>div{display:block}#heat section{padding:10px}#heat h2{margin-bottom:10px}}
 </style>
 <main>
 <header><small>CODEGYM &nbsp; / &nbsp; ESTUDIO 07</small>
-<h1>Cajas de botín, apuestas y bienestar</h1>
-<p>¿Qué diferencias hay entre quienes gastan y quienes no? La encuesta recoge el importe gastado y si se abrieron cajas gratis. No mide la frecuencia de apertura.</p></header><details class="fold" open><summary>1 · Elegir la comparación</summary><nav><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6m4 0h8M3 18h11m4 0h3M9 3h4v6H9z M14 15h4v6h-4z"/></svg> Relación inicial · preset<select id="preset"></select></label><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg> Comparar por · grupos<select id="group"><option>Gasto en cajas de botín ($)</option><option>Micropagos en videojuegos (€)</option><option>Apertura de cajas gratis</option><option>Cribado de redes positivo (SMD-9)</option><option>Última apuesta en línea</option><option>Última apuesta presencial</option></select></label><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Medir en cada grupo<select id="measure"></select></label></nav></details>
+<h1>Calidad de vida, cajas de botín y apuestas</h1>
+</header>
+<!--RESUMEN-->
+<details id='heat'><summary>Ver mapa de calor · Correlaciones entre indicadores</summary>
+<section><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l7-8 4 4 7-10 M15 4h6v6"/></svg> Correlaciones entre respuestas</h2>
+<img src="correlaciones.png" alt="Matriz de correlaciones de Spearman entre gasto, apuestas, redes y bienestar">
+<p><b>Gasto en cajas.</b> La asociación con las apuestas en línea (ρ = 0,24) es mayor que con la calidad de vida (ρ = −0,01).</p>
+<p class="note">ρ va de −1 a 1. Cerca de cero hay poca relación monotónica. Las apuestas se ordenan de nunca a más recientes. Redes indica cribado positivo. La raya marca el cruce de una variable consigo misma.</p>
+<p class="note">Cada cruce usa todas sus respuestas válidas, sin ponderar. El número de estudiantes puede variar respecto a los 5.592 de la portada. El tamaño de cada cruce se recoge en spearman.csv.</p></section></details>
+<details id="advanced"><summary>Explorar otros indicadores, ajustar pesos y exportar gráficas</summary><details class="fold" open><summary>1 · Elegir la comparación</summary><nav><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h6m4 0h8M3 18h11m4 0h3M9 3h4v6H9z M14 15h4v6h-4z"/></svg> Relación inicial · preset<select id="preset"></select></label><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v7H3z M14 4h7v7h-7z M3 15h7v6H3z M14 15h7v6h-7z"/></svg> Comparar por · grupos<select id="group"><option>Gasto en cajas de botín ($)</option><option>Micropagos en videojuegos (€)</option><option>Apertura de cajas gratis</option><option>Cribado de redes positivo (SMD-9)</option><option>Última apuesta en línea</option><option>Última apuesta presencial</option></select></label><label><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Medir en cada grupo<select id="measure"></select></label></nav></details>
 <details class="fold" open><summary>2 · Ver la gráfica y exportar</summary><section style="margin-top:12px;padding:12px">
 <div class="heading"><h2>Gráfica en directo</h2>
 <div><button id="save">＋ Guardar prefab</button> <button id="remove">Eliminar prefab</button>
@@ -117,12 +153,7 @@ dialog button{display:block;margin-left:auto;background:#125b53;color:white;padd
 <div id="observed"></div>
 <p id="reading" aria-live="polite"></p>
 </section></div></details>
-<details class="fold"><summary>6 · Matriz de correlaciones y gráficas del estudio</summary><div class="figures">
-<section><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18l7-8 4 4 7-10 M15 4h6v6"/></svg> Correlaciones entre respuestas</h2>
-<img src="correlaciones.png" alt="Matriz de correlaciones de Spearman entre gasto, apuestas, redes y bienestar">
-<p><b>Gasto en cajas.</b> La asociación con las apuestas en línea (ρ = 0,24) es mayor que con la calidad de vida (ρ = −0,01).</p>
-<p class="note">ρ va de −1 a 1. Cerca de cero hay poca relación monotónica. Las apuestas se ordenan de nunca a más recientes. Redes indica cribado positivo. La raya marca el cruce de una variable consigo misma.</p>
-<p class="note">Se usan pares válidos, sin ponderar. El tamaño de cada cruce se recoge en spearman.csv.</p></section>
+<details class="fold"><summary>6 · Gráficas de gasto y bienestar</summary><div class="figures">
 <div><section><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Gasto y riesgo bajo o superior</h2>
 <img src="gasto_y_juego_problematico.png" alt="Con algún riesgo en PGSI, del 4,9 % sin gasto al 37,5 % en el tramo superior de cajas">
 <p class="note">5.592 respuestas válidas en cada cruce. Solo 72 en el tramo superior de cajas.</p></section>
@@ -132,7 +163,7 @@ dialog button{display:block;margin-left:auto;background:#125b53;color:white;padd
 <details class="fold"><summary>Cómo interpretar los datos</summary><footer><b>Cómo leer los datos.</b> ESO, Bachillerato y FP. Cada respuesta cuenta igual. Se omiten los vacíos y «No aplica» por indicador, así que las bases pueden variar. Los tramos y monedas siguen el diccionario. Los grupos pequeños son más sensibles a unas pocas respuestas.
 <p>El PGSI evalúa señales de juego problemático. El código 1 indica riesgo bajo y el 2 moderado. No hay registros con código 3. Los cribados no son diagnósticos. Las diferencias no demuestran causalidad y pueden reflejar otras características como la edad.</p>
 <p>Las cajas de botín son recompensas aleatorias en videojuegos. Las apuestas se refieren a dinero apostado en persona o en línea. Las modalidades pueden coincidir. La conexión social se explora mediante apoyo social, vida familiar y entorno escolar. El SMD-9 es un cribado de uso problemático de redes, no una medida de tiempo en redes.</p>Fuente · Encuesta CodeGym, microdatos anonimizados con una pequeña parte sintética.</footer></details>
-</main><dialog id="helpDialog" aria-labelledby="helpTitle" aria-describedby="helpText"><form method="dialog"><h2 id="helpTitle"></h2><p id="helpText"></p><button autofocus>Cerrar</button></form></dialog>
+</details></main><dialog id="helpDialog" aria-labelledby="helpTitle" aria-describedby="helpText"><form method="dialog"><h2 id="helpTitle"></h2><p id="helpText"></p><button autofocus>Cerrar</button></form></dialog>
 <script>
 const {indicators,data,correlations,contrasts}=/*DATOS*/
 const el=id=>document.getElementById(id)

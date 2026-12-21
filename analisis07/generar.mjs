@@ -1,3 +1,4 @@
+import {overview} from './resumen.mjs'
 import {readFileSync, writeFileSync} from 'node:fs'
 const path = name => new URL(name, import.meta.url)
 const [header,...lines] = readFileSync(path('../data/microdatos.csv'),'utf8').trimEnd().split(/\r?\n/)
@@ -97,12 +98,8 @@ function spearman(rows){
 }
 const correlations=pairs.map(row=>row.map(spearman))
 const template = readFileSync(path('plantilla.html'),'utf8')
+  .replace('<!--RESUMEN-->',()=>overview(sample,indicators,spearman))
   .replace('/*PREFABS*/',()=>readFileSync(path('prefabs.js'),'utf8'))
   .replace(/src="([a-z_]+\.png)"/g, (_,file) =>
     'src="data:image/png;base64,' + readFileSync(path('../resultados/07_videojuegos/'+file)).toString('base64') + '"')
 writeFileSync(path('index.html'),template.replace('/*DATOS*/',JSON.stringify({indicators,data,correlations,contrasts})))
-
-
-
-
-
