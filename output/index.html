@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tarea 06 · Bullying y cyberbullying</title>
+  <style>
+    :root {
+      --bg: #f6f7f9;
+      --surface: #ffffff;
+      --text: #1c1f24;
+      --muted: #5f6672;
+      --border: #e4e7ec;
+      --accent: #d55e00;
+      --shadow: 0 2px 10px rgba(16, 24, 40, 0.05);
+      --shadow-hover: 0 8px 24px rgba(16, 24, 40, 0.09);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px 32px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.6rem, 3vw, 2.1rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    .hint {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+    }
+
+    main {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-hover);
+      transform: translateY(-2px);
+    }
+
+    .card-header {
+      padding: 18px 24px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-header h2 {
+      margin: 0 0 4px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .card-header p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .chart-wrapper {
+      padding: 20px;
+      background: #ffffff;
+      display: flex;
+      justify-content: center;
+    }
+
+    .chart-wrapper img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    /* Lightbox */
+    dialog#lightbox {
+      padding: 0;
+      border: none;
+      border-radius: 12px;
+      max-width: 95vw;
+      max-height: 95vh;
+      background: transparent;
+      overflow: visible;
+    }
+
+    dialog#lightbox::backdrop {
+      background: rgba(16, 20, 26, 0.82);
+      backdrop-filter: blur(3px);
+    }
+
+    .lightbox-content {
+      position: relative;
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 12px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox-content img {
+      max-width: 90vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1.25rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .lightbox-close:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding: 24px 12px 24px;
+      }
+
+      .card-header {
+        padding: 14px 16px 10px;
+      }
+
+      .chart-wrapper {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Tarea 06 · Bullying y cyberbullying</h1>
+      <p>Visualización de gráficas generadas por <code>src/bullying.py</code></p>
+      <span class="hint">Haz clic en una gráfica para ampliarla</span>
+    </header>
+
+    <main>
+      <article class="card">
+        <div class="card-header">
+          <h2>Solapamiento de victimización por curso y sexo</h2>
+          <p>Barras apiladas al 100&nbsp;% con el porcentaje de alumnado en cada categoría: ambos, solo bullying, solo cyberbullying o ninguno.</p>
+        </div>
+        <div class="chart-wrapper">
+          <img
+            src="06_bullying_solapamiento.png"
+            alt="Solapamiento de victimización por curso y sexo"
+            loading="lazy"
+          >
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Calidad de vida media según perfil de victimización</h2>
+          <p>Puntuación media de calidad de vida (0–10, KIDSCREEN-27) por grupo de solapamiento, tamaño muestral y media global.</p>
+        </div>
+        <div class="chart-wrapper">
+          <img
+            src="06_calidad_vida.png"
+            alt="Calidad de vida media según perfil de victimización"
+            loading="lazy"
+          >
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-header">
+          <h2>Cruce de perfiles: bullying × cyberbullying</h2>
+          <p>Mapa de calor que relaciona los perfiles de bullying (EBIP-Q) y cyberbullying (ECIP-Q) con porcentaje por fila y recuento.</p>
+        </div>
+        <div class="chart-wrapper">
+          <img
+            src="06_cruce_perfiles.png"
+            alt="Cruce de perfiles: bullying por cyberbullying"
+            loading="lazy"
+          >
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      Fuente: microdatos CodeGym (n = 11.435) · Cribados semanales EBIP-Q / ECIP-Q (no diagnósticos) · Sin pesos · Asociación, no causalidad.
+    </footer>
+  </div>
+
+  <dialog id="lightbox" aria-label="Vista ampliada de la gráfica">
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" aria-label="Cerrar">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </dialog>
+
+  <script>
+    const dialog = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightbox-img");
+    const lightboxCaption = document.getElementById("lightbox-caption");
+    const closeBtn = dialog.querySelector(".lightbox-close");
+
+    document.querySelectorAll(".chart-wrapper img").forEach((img) => {
+      img.addEventListener("click", () => {
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightboxCaption.textContent = img.alt;
+        dialog.showModal();
+      });
+    });
+
+    closeBtn.addEventListener("click", () => dialog.close());
+
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) {
+        dialog.close();
+      }
+    });
+  </script>
+</body>
+</html>
