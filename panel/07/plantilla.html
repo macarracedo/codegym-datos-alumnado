@@ -2,18 +2,16 @@
 <html lang="es">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../guia.css">
 <title>Cajas de botín y apuestas | CodeGym 07</title>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#202523;--line:#c6cbc7;--accent:#d2f260;--sans:"Google Sans","Google Sans Text","Segoe UI Variable","Segoe UI",Roboto,Arial,sans-serif}
 body{margin:0;background:#e8ebe7;color:var(--ink);font:16px/1.45 var(--sans);font-variant-numeric:tabular-nums}
 main{max-width:1720px;margin:auto;padding:16px 2%}
-header{display:grid;grid-template-columns:auto 1fr auto;gap:4px 16px;align-items:center;background:var(--ink);color:white;padding:18px 22px;border-radius:3px}
-header svg{grid-row:1/3;color:var(--accent)}
-small{grid-area:1/3/3/4;font:600 14px var(--sans);letter-spacing:.3px;color:var(--accent);border:1px solid #788076;padding:7px 10px}
 h1{font-weight:600;font-size:clamp(23px,2.1vw,34px);line-height:1.15;letter-spacing:-.6px;margin:0}
 p{margin:10px 0}
-header p{margin:0;color:#d0d5d0;font-size:14px}
 select,button{font:inherit;color:inherit;background:white;border:1px solid var(--line);border-radius:3px;padding:9px;max-width:100%}
 button{cursor:pointer}
 nav,.heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -148,10 +146,6 @@ input[type=range]::-moz-range-thumb{width:15px;height:23px;background:var(--ink)
 #advanced>summary::marker{color:var(--accent)}
 @media(max-width:720px){
 main{padding:8px}
-header{padding:14px;grid-template-columns:34px 1fr;gap:8px}
-header svg{width:34px;height:34px;grid-row:auto}
-header small{display:none}
-header p{grid-column:1/-1}
 .liveGrid{gap:9px}
 .liveGrid h2{font-size:17px}
 #population{font-size:12px}
@@ -161,10 +155,14 @@ header p{grid-column:1/-1}
 #matrix td,#matrix th{font-size:11px;padding:4px 1px;overflow-wrap:anywhere}
 #matrix table{border-spacing:2px}#matrix thead th{overflow-wrap:normal}#matrix th:first-child{max-width:96px}
 }
+#suite:not([hidden]){display:flex;align-items:center;gap:12px}
+#suite a{font-size:22px;color:var(--ink);text-decoration:none}
+#suite h1{font-size:20px}
+main:has(#suite[hidden]){padding-top:0}
+#suite,button,summary,.switch,#matrix,#balance label,#weights label{user-select:none;-webkit-user-select:none}
 </style>
 <main>
-<header><svg aria-hidden="true" width="50" height="50" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="bevel"><path d="M4 17 10 8h28l6 9v23H4zM4 18h40M12 18v22m24-22v22M4 25h15m10 0h15M17 8l-3 10m17-10 3 10"/><path d="M19 21h10v10H19z" fill="currentColor"/><path d="M24 24v4" stroke="#202523"/></svg><small>CODEGYM · 07</small> <h1>Cajas de botín y riesgo de juego</h1>
-<p>¿Cómo se relaciona el gasto en videojuegos con las apuestas y la calidad de vida?</p></header>
+<header id="suite"><a href="../../index.html#cajas-y-apuestas" aria-label="Todas las herramientas">☰</a><h1>Cajas de botín y apuestas</h1><button id="tourStart" aria-label="Iniciar tutorial interactivo" title="Tutorial interactivo"></button></header>
 <div id="livePanel">
 <div class="filters"><fieldset class="switch" aria-label="Filtrar por sexo">
 <label><input name="sex" type="radio" value="0" checked><span>Todos</span></label>
@@ -215,16 +213,17 @@ header p{grid-column:1/-1}
 </section></div></details>
 <details class="fold"><summary>6 · Gráficas fijas de la muestra completa</summary><div class="figures">
 <div><section><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v17h17 M8 16v-4 M13 16V5 M18 16V9"/></svg> Gasto y riesgo bajo o superior</h2>
-<img src="gasto_y_juego_problematico.png" alt="Con algún riesgo en PGSI, del 4,9 % sin gasto al 37,5 % en el tramo superior de cajas">
+<img src="../../resultados/07_videojuegos/gasto_y_juego_problematico.png" alt="Con algún riesgo en PGSI, del 4,9 % sin gasto al 37,5 % en el tramo superior de cajas">
 <p class="note">5.592 respuestas válidas en cada cruce. Solo 72 en el tramo superior de cajas.</p></section>
 <section style="margin-top:12px"><h2><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3a4 4 0 1 0 .01 0M2 21v-2a6 6 0 0 1 12 0v2M16 4a4 4 0 0 1 0 8M17 15q5 1 5 6"/></svg> Bienestar psicológico y vínculos sociales</h2>
-<img src="dispersion.png" alt="Dispersión del bienestar psicológico frente a vida familiar y apoyo social">
+<img src="../../resultados/07_videojuegos/dispersion.png" alt="Dispersión del bienestar psicológico frente a vida familiar y apoyo social">
 <p class="note">Cada hexágono agrupa respuestas próximas. El amarillo indica mayor concentración. Escala logarítmica.</p></section></div></div></details>
 <details class="fold"><summary>Cómo interpretar los datos</summary><footer><b>Cómo leer los datos.</b> ESO, Bachillerato y FP. Cada respuesta cuenta igual. Se omiten los vacíos y «No aplica» por indicador, así que las bases pueden variar. Los tramos y monedas siguen el diccionario. Los grupos pequeños son más sensibles a unas pocas respuestas.
 <p>El PGSI evalúa señales de juego problemático. El código 1 indica riesgo bajo y el 2 moderado. No hay registros con código 3. Los cribados no son diagnósticos. Las diferencias no demuestran causalidad y pueden reflejar otras características como la edad.</p>
 <p>Las cajas de botín son recompensas aleatorias en videojuegos. Las apuestas se refieren a dinero apostado en persona o en línea. Las modalidades pueden coincidir. La conexión social se explora mediante apoyo social, vida familiar y entorno escolar. El SMD-9 es un cribado de uso problemático de redes, no una medida de tiempo en redes.</p>Fuente · Encuesta CodeGym, microdatos anonimizados con una pequeña parte sintética.</footer></details>
 </details></main><dialog id="helpDialog" aria-labelledby="helpTitle" aria-describedby="helpText"><form method="dialog"><h2 id="helpTitle"></h2><p id="helpText"></p><button autofocus>Cerrar</button></form></dialog>
 <script>
+document.getElementById('suite').hidden=window!==parent
 const {indicators,live,cohorts}=/*DATOS*/
 let {data,correlations,contrasts}=cohorts[0]
 const el=id=>document.getElementById(id)
@@ -328,4 +327,5 @@ document.addEventListener('input',event=>{if(event.target!==preset && !event.tar
 applyPreset()
 /*LIVE*/
 </script>
+<script src="../guia.js"></script>
 </html>

@@ -1,6 +1,6 @@
 import {readFileSync, writeFileSync} from 'node:fs'
 const path = name => new URL(name, import.meta.url)
-const [header,...lines] = readFileSync(path('../data/microdatos.csv'),'utf8').trimEnd().split(/\r?\n/)
+const [header,...lines] = readFileSync(path('../../data/microdatos.csv'),'utf8').trimEnd().split(/\r?\n/)
 const columns = header.split(';')
 const groups = ['GASTO_LOOTBOX','MICROPAGOS','FREE_LOOTBOX','SOCIAL_MEDIA_DISORDER','JUEGO_ONLINE','JUEGO_PRESENCIAL']
 const indicators = [
@@ -110,5 +110,5 @@ const template = readFileSync(path('plantilla.html'),'utf8')
   .replace('/*LIVE*/',()=>ranks.toString()+'\n'+readFileSync(path('resumen.mjs'),'utf8'))
   .replace('/*PREFABS*/',()=>readFileSync(path('prefabs.js'),'utf8'))
   .replace(/src="([a-z_]+\.png)"/g, (_,file) =>
-    'src="data:image/png;base64,' + readFileSync(path('../resultados/07_videojuegos/'+file)).toString('base64') + '"')
+    'src="data:image/png;base64,' + readFileSync(path('../../resultados/07_videojuegos/'+file)).toString('base64') + '"')
 writeFileSync(path('index.html'),template.replace('/*DATOS*/',JSON.stringify({indicators,live,cohorts})))

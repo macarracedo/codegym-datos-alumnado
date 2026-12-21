@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="696" viewBox="0 0 1200 696" role="img" aria-label="Comparación de grupos" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="1200" height="696" fill="white"/><rect width="1200" height="165" fill="#202523"/>
+  <text x="44" y="47" font-size="24" font-weight="700" fill="#cef35a">CODEGYM    /    Sin filtros demográficos</text>
+  <text x="44" y="99" font-size="34" font-weight="700" fill="white" textLength="1110" lengthAdjust="spacingAndGlyphs">¿Qué porcentaje mostró algún riesgo de juego en el PGSI?</text>
+  <text x="44" y="140" font-size="22" font-weight="500" fill="white">Porcentaje de respuestas válidas dentro de cada grupo</text>
+  <text x="44" y="223" font-size="25" font-weight="700" fill="#202523">Comparamos por · Gasto en cajas de botín</text>
+  <text x="44" y="288" font-size="25" font-weight="700" fill="#202523">Con gasto</text><text x="44" y="317" font-size="19" font-weight="500" fill="#212824">149 de 739</text><rect x="44" y="328" width="884" height="23" fill="#e1e6e2"/><rect x="44" y="328" width="178.24" height="23" fill="#17677a"/><text x="944" y="350" font-size="35" font-weight="700" fill="#17677a">20,2 %</text><text x="44" y="424" font-size="25" font-weight="700" fill="#202523">Sin gasto</text><text x="44" y="453" font-size="19" font-weight="500" fill="#212824">236 de 4.853</text><rect x="44" y="464" width="884" height="23" fill="#e1e6e2"/><rect x="44" y="464" width="42.99" height="23" fill="#ae461e"/><text x="944" y="486" font-size="35" font-weight="700" fill="#ae461e">4,9 %</text><rect x="44" y="530" width="1112" height="66" fill="#e5f4c7"/>
+  <text x="63" y="573" font-size="26" font-weight="700" fill="#202523">Primer grupo − segundo grupo · +15,30 puntos porcentuales</text>
+  <text x="44" y="635" font-size="20" font-weight="500" fill="#212824">Fuente · Encuesta CodeGym. Respuestas válidas sin ponderar. Incluye registros sintéticos.</text>
+  <text x="44" y="667" font-size="20" font-weight="500" fill="#212824">Asociación descriptiva entre grupos. No predice casos individuales ni demuestra causalidad.</text>
+  </svg>

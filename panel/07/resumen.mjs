@@ -81,6 +81,7 @@ function updateScores(){
 }
 function selectCohort(){
   const choice=Number(document.querySelector('input[name=sex]:checked').value)
+  if(parent!==window)parent.postMessage({type:'cg07-filter',sex:choice?String(choice-1):''},'*')
   records=live.filter(r=>!choice||r[0]===choice-1)
   fixedRanks=records[0].slice(1).map((_,i)=>unitRanks(records.map(r=>r[i+1])))
   spendingGroups=[[],[]]
