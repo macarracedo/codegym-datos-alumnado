@@ -281,7 +281,8 @@ function route(){
   const target=location.hash.slice(1)
   const previous=page
   page=Object.hasOwn(titles,target)?target:'perfiles'
-  $('current').textContent=$('title').textContent=titles[page]
+  $('current').textContent=page==='07'?'Cajas y apuestas':''
+  $('title').textContent=titles[page]
   document.title=titles[page]+' · CodeGym'
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+page)a.setAttribute('aria-current','page')
